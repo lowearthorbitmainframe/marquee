@@ -861,6 +861,10 @@
 "linksVersion": 2,
 "name": "2 Truths & a Lie"
 },
+"30yearsofswag": {
+"checked": "2026-11-30T13:40:55+00:00",
+"name": "30 years of swag"
+},
 "320": {
 "appleUrl": "https://music.apple.com/us/artist/the-320/1845170877?uo=4",
 "checked": "2026-11-14T04:55:38+00:00",
@@ -18924,6 +18928,10 @@
 },
 "bellarayneband": {
 "checked": "2026-11-30T08:08:12+00:00",
+"links": {
+"instagram": "https://www.instagram.com/bella_rayne/",
+"website": "https://www.bella-rayne.com/"
+},
 "linksChecked": "2026-11-30T08:08:24+00:00",
 "linksMatch": "no match",
 "linksVersion": 2,
@@ -33164,6 +33172,10 @@
 "linksMatch": "no match",
 "linksVersion": 2,
 "name": "Cedric The Entertainer"
+},
+"celebratechucknegron": {
+"checked": "2026-11-30T13:40:55+00:00",
+"name": "CELEBRATE CHUCK NEGRON"
 },
 "celebrating50yearsofbuzzcocks": {
 "checked": "2026-11-05T13:47:57+00:00",
@@ -100459,6 +100471,13 @@
 "Kill The Noise"
 ]
 },
+"joytotheworld": {
+"checked": "2026-11-30T13:40:55+00:00",
+"fans": 104,
+"image": "https://cdn-images.dzcdn.net/images/artist/3e16878d607611199cca4b58d9060a0c/250x250-000000-80-0-0.jpg",
+"name": "JOY TO THE WORLD",
+"related": []
+},
 "jr": {
 "appleUrl": "https://music.apple.com/us/artist/jr/628511647?uo=4",
 "checked": "2026-11-06T01:43:20+00:00",
@@ -109432,7 +109451,8 @@
 "labiahead": {
 "checked": "2026-11-30T07:57:19+00:00",
 "links": {
-"instagram": "https://www.instagram.com/labiahead_band/"
+"instagram": "https://www.instagram.com/labiahead_band/",
+"website": "https://www.labiahead.com/"
 },
 "linksChecked": "2026-11-30T08:00:50+00:00",
 "linksMatch": "only",
@@ -119289,6 +119309,10 @@
 "name": "LUIS CONTE",
 "related": []
 },
+"luiscoronelandkevinortiz": {
+"checked": "2026-11-30T13:46:48+00:00",
+"name": "Luis Coronel & Kevin Ortiz"
+},
 "luisjgomez": {
 "checked": "1970-01-01T00:00:00+00:00",
 "linksChecked": "2026-11-05T22:01:58+00:00",
@@ -124795,6 +124819,13 @@
 "Michael Angelo Batio",
 "Cacophony"
 ]
+},
+"martyrobbinsghost": {
+"checked": "2026-11-30T13:45:36+00:00",
+"linksChecked": "2026-11-30T13:45:48+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
+"name": "Marty Robbins Ghost"
 },
 "martystuart": {
 "appleUrl": "https://music.apple.com/us/artist/marty-stuart/27422?uo=4",
@@ -132136,6 +132167,31 @@
 "linksVersion": 2,
 "name": "Monk",
 "related": []
+},
+"monkey": {
+"appleUrl": "https://music.apple.com/us/artist/monkey/1734398787?uo=4",
+"checked": "2026-11-30T13:45:36+00:00",
+"fans": 1781,
+"genre": "Rock",
+"image": "https://cdn-images.dzcdn.net/images/artist/1a8b19c3699b88b35fd4b23300df7e00/250x250-000000-80-0-0.jpg",
+"linksChecked": "2026-11-30T13:45:48+00:00",
+"linksMatch": "ambiguous",
+"linksVersion": 2,
+"name": "Monkey",
+"related": [
+"The Flaming Lips",
+"Blonde Redhead",
+"Animal Collective",
+"TV on the Radio",
+"The Good, The Bad & The Queen",
+"The Go! Team",
+"of Montreal",
+"Why?",
+"Young Fathers",
+"Grizzly Bear",
+"Atoms For Peace",
+"The Beta Band"
+]
 },
 "monlaferte": {
 "appleUrl": "https://music.apple.com/us/artist/mon-laferte/447436990?uo=4",
@@ -155623,6 +155679,10 @@
 },
 "ramonesx": {
 "checked": "2026-11-30T07:57:19+00:00",
+"links": {
+"instagram": "https://www.instagram.com/ramonesxla/",
+"youtube": "https://www.youtube.com/watch"
+},
 "linksChecked": "2026-11-30T08:00:50+00:00",
 "linksMatch": "only",
 "linksVersion": 2,
@@ -208211,6 +208271,15 @@
 "Smoakland",
 "Subtronics"
 ]
+},
+"zoefitzgeraldcarter": {
+"appleUrl": "https://music.apple.com/us/artist/zoe-fitzgerald-carter/1421921718?uo=4",
+"checked": "2026-11-30T13:45:36+00:00",
+"fans": 13,
+"genre": "Alternative Folk",
+"image": "https://cdn-images.dzcdn.net/images/artist/52f9d8505dfc9ebd2045e169cca52c00/250x250-000000-80-0-0.jpg",
+"name": "Zoe Fitzgerald Carter",
+"related": []
 },
 "zoezakson": {
 "checked": "1970-01-01T00:00:00+00:00",
