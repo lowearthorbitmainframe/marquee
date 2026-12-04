@@ -8,6 +8,7 @@ normalizes them. Adapters raise on layout changes so the last good data is kept.
 """
 import html
 import json
+import math
 import os
 import re
 import time
@@ -751,14 +752,28 @@ def parse_ticketmaster(item):
     }
 
 
+def within(info, center, miles):
+    """Whether a venue is inside the circle. A venue without coordinates is trusted, since
+    Ticketmaster's own radius search already chose it."""
+    if info.get("lat") is None or info.get("lon") is None:
+        return True
+    lat1, lon1, lat2, lon2 = map(math.radians, (center[0], center[1], info["lat"], info["lon"]))
+    a = math.sin((lat2 - lat1) / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin((lon2 - lon1) / 2) ** 2
+    return 3958.8 * 2 * math.asin(math.sqrt(a)) <= miles + 2
+
+
 def ticketmaster(source, fetch, today):
     """Ticketmaster's Discovery API. Needs a free key in TM_API_KEY."""
     key = os.environ.get("TM_API_KEY")
     if not key:
         raise Skip()
-    cities = set(source["cities"])
-    # Each search is a market number, or a city and state for markets whose number isn't known.
-    if source.get("places"):
+    cities = set(source.get("cities") or [])
+    # Each search is a circle around a city center (newer regions: everything within `radius`
+    # miles), a market number, or a city and state for markets whose number isn't known.
+    center = source.get("center")
+    if center:
+        searches = [{"latlong": "%s,%s" % center, "radius": source.get("radius", 50), "unit": "miles"}]
+    elif source.get("places"):
         searches = [{"city": city, "stateCode": state} for city, state in source["places"]]
     else:
         searches = [{"dmaId": d} for d in (source["dma"] if isinstance(source["dma"], list) else [source["dma"]])]
@@ -787,7 +802,9 @@ def ticketmaster(source, fetch, today):
                 raise ValueError(type(error).__name__ + ": " + str(error).replace(key, "***"))
             for item in (data.get("_embedded") or {}).get("events") or []:
                 event = parse_ticketmaster(item)
-                if event and event["venue_info"]["city"] in cities and item.get("id") not in seen:
+                inside = (within(event["venue_info"], center, source.get("radius", 50)) if center
+                          else event and event["venue_info"]["city"] in cities)
+                if event and inside and item.get("id") not in seen:
                     seen.add(item.get("id"))
                     events.append(event)
             info = data.get("page") or {}

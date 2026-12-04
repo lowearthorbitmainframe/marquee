@@ -1,0 +1,39 @@
+name: Refresh listings (new cities)
+
+# The 31 regions added in December 2026 ("group": 3 in scraper/venues.py), twice a day.
+# Shares the "listings" queue with the other two refreshes, so they never run at once
+# (all three update data/artists.json). Ticketmaster searches six months ahead for these
+# cities, which keeps the three refreshes together inside the key's 5,000 requests a day.
+on:
+  schedule:
+    - cron: "37 1,13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: listings
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scrape.py --group 3 --budget 150 --minutes 6 --link-minutes 4
+        working-directory: scraper
+        env:
+          TM_API_KEY: ${{ secrets.TM_API_KEY }}
+      - name: Publish
+        run: |
+          git config user.name "marquee-bot"
+          git config user.email "marquee-bot@users.noreply.github.com"
+          git add data/*.json
+          git diff --cached --quiet || git commit -m "Refresh listings (new cities)"
+          git pull --rebase -X theirs origin main
+          git push

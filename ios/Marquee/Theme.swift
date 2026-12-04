@@ -571,7 +571,9 @@ struct CenteredScreenTitle: View {
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { frame in
                     scroll?.update(frame: frame)
                 }
-                .onAppear { scroll?.settle() }
+                // Coming back (say, after a filter rebuilds the list) recomputes the fade from where
+                // the title actually is, instead of keeping the "scrolled away" from onDisappear.
+                .onAppear { scroll?.settle(); scroll?.refresh() }
                 // Lazy lists drop rows that scroll far off screen, so disappearing counts as scrolled away.
                 .onDisappear { scroll?.progress = 1 }
                 .id(Self.topID)
@@ -607,6 +609,13 @@ final class TitleScrollState: ObservableObject {
 
     /// Remembers where the title sits once the screen has finished laying out. Pulling down to
     /// refresh moves it lower than that, which simply counts as no scroll.
+    func refresh() {
+        DispatchQueue.main.async { [weak self] in
+            guard let self, let latest = self.latest else { return }
+            self.update(frame: latest)
+        }
+    }
+
     func settle() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
             guard let self, self.restingTop == nil, let latest = self.latest else { return }

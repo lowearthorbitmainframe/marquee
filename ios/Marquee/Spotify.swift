@@ -11,7 +11,11 @@ import SwiftUI
 enum SpotifyImport {
     /// From developer.spotify.com. Empty until the Spotify app is set up, which hides the button.
     static var clientID: String { Bundle.main.object(forInfoDictionaryKey: "SpotifyClientID") as? String ?? "" }
-    static var isAvailable: Bool { !clientID.isEmpty }
+    /// Off until Spotify grants Scenester more than its 25 development-mode users. Switch it back on
+    /// to bring back "Import from Spotify" on the You page and in setup; everything else is still here.
+    static let isOffered = false
+
+    static var isAvailable: Bool { isOffered && !clientID.isEmpty }
 
     static let callbackScheme = "scenester-spotify"
     static let redirectURI = "scenester-spotify://callback"

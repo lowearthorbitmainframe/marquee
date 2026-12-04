@@ -3,9 +3,7 @@
 // check on the owner's Mac, which reads these rows.
 
 const REGIONS = {
-  "los-angeles": "Los Angeles", "bay-area": "Bay Area", "san-diego": "San Diego", "seattle": "Seattle",
-  "portland": "Portland", "las-vegas": "Las Vegas", "denver": "Denver", "austin": "Austin",
-  "phoenix": "Phoenix", "detroit": "Detroit", "new-york": "New York City",
+  "atlanta": "Atlanta", "austin": "Austin", "baltimore": "Baltimore", "boise": "Boise", "boston": "Boston", "charlotte": "Charlotte", "chicago": "Chicago", "cincinnati": "Cincinnati", "cleveland": "Cleveland", "columbus": "Columbus", "dallas": "Dallas–Fort Worth", "denver": "Denver", "detroit": "Detroit", "houston": "Houston", "indianapolis": "Indianapolis", "kansas-city": "Kansas City", "las-vegas": "Las Vegas", "los-angeles": "Los Angeles", "louisville": "Louisville", "memphis": "Memphis", "miami": "Miami", "milwaukee": "Milwaukee", "minneapolis": "Minneapolis–St. Paul", "nashville": "Nashville", "new-orleans": "New Orleans", "new-york": "New York City", "oklahoma-city": "Oklahoma City", "orlando": "Orlando", "philadelphia": "Philadelphia", "phoenix": "Phoenix", "pittsburgh": "Pittsburgh", "portland": "Portland", "raleigh-durham": "Raleigh–Durham", "bay-area": "SF Bay Area", "sacramento": "Sacramento", "salt-lake-city": "Salt Lake City", "san-antonio": "San Antonio", "san-diego": "San Diego", "seattle": "Seattle", "st-louis": "St. Louis", "tampa-bay": "Tampa Bay", "washington-dc": "Washington DC",
 };
 const FREE_MAIL = /@(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|icloud|me|mac|aol|proton|protonmail|gmx|mail)\./i;
 

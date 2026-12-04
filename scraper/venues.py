@@ -44,10 +44,6 @@ LOS_ANGELES = {
     "timezone": "America/Los_Angeles",
     "sources": [
         {"adapter": "troubadour", "url": "https://www.troubadour.com/", "venue": "troubadour"},
-        {"adapter": "live_nation", "url": "https://www.theecho.com/shows/rooms/echoplex", "venue": "echoplex"},
-        {"adapter": "live_nation", "url": "https://www.theecho.com/shows/rooms/the-echo", "venue": "the-echo"},
-        {"adapter": "live_nation", "url": "https://www.wiltern.com/shows", "venue": "the-wiltern"},
-        {"adapter": "live_nation", "url": "https://www.hollywoodpalladium.com/shows", "venue": "hollywood-palladium"},
         {"adapter": "greek", "url": "https://www.lagreektheatre.com/", "venue": "greek-theatre"},
         {
             "adapter": "aeg",
@@ -63,9 +59,6 @@ LOS_ANGELES = {
         {"adapter": "eventbrite_organizer", "url": "https://www.eventbrite.com/o/npu-16532911902", "venue": "non-plus-ultra"},
         {"adapter": "squarespace_events", "url": "https://www.thesmell.org/events", "venue": "the-smell"},
         {"adapter": "squarespace_events", "url": "https://www.vibratogrilljazz.com/music", "venue": "vibrato-grill-jazz"},
-        {"adapter": "live_nation", "url": "https://www.thebelasco.com/shows", "venue": "the-belasco"},
-        {"adapter": "live_nation", "url": "https://www.peppermintclub.com/shows", "venue": "the-peppermint-club"},
-        {"adapter": "live_nation", "url": "https://www.observatoryoc.com/shows", "venue": "the-observatory"},
         {"adapter": "live_nation", "url": "https://www.theveniceWest.com/", "venue": "the-venice-west"},
         {"adapter": "ticketweb_plugin", "url": "https://themoroccan.com/", "venue": "the-moroccan-lounge"},
         {"adapter": "ticketweb_plugin", "url": "https://gardenamp.com/", "venue": "garden-amphitheatre"},
@@ -296,13 +289,11 @@ BAY_AREA_CITIES = [
 
 BAY_AREA = {
     "id": "bay-area",
-    "name": "Bay Area",
+    "name": "SF Bay Area",
     "timezone": "America/Los_Angeles",
     "ready": True,
     "sources": [
         # Music: San Francisco
-        {"adapter": "live_nation", "url": "https://www.thefillmore.com/shows", "venue": "the-fillmore"},
-        {"adapter": "live_nation", "url": "https://sfmasonic.com/", "venue": "the-masonic"},
         {"adapter": "ticketweb_plugin", "url": "https://www.theindependentsf.com/", "venue": "the-independent"},
         {"adapter": "ticketweb_plugin", "url": "https://www.augusthallsf.com/", "venue": "august-hall"},
         {"adapter": "ticketweb_plugin", "url": "https://www.neckofthewoodssf.com/", "venue": "neck-of-the-woods"},
@@ -311,9 +302,10 @@ BAY_AREA = {
         {"adapter": "seetickets_list", "url": "https://www.hotelutah.com/", "venue": "hotel-utah"},
         {"adapter": "rockhouse", "url": "https://boomboomroom.com/", "venue": "boom-boom-room"},
         {
-            "adapter": "dated_cards", "url": "https://www.cafedunord.com/", "venue": "cafe-du-nord",
-            "card": r'<li class="show-row', "title": "show-row__headliner",
-            "rooms": {"Cafe du Nord": "cafe-du-nord", "Swedish American Hall": "swedish-american-hall"},
+            # Redesigned Dec 2026: bill cards with a datetime and a room tag.
+            "adapter": "dated_cards", "url": "https://cafedunord.com/", "venue": "cafe-du-nord",
+            "card": r'<li class="bill-card ', "title": "poster-name bill-card__name",
+            "rooms": {"Cafe du Nord": "cafe-du-nord", "Café du Nord": "cafe-du-nord", "Swedish American Hall": "swedish-american-hall"},
         },
         {"adapter": "dated_cards", "url": "https://www.thecastro.com/", "venue": "the-castro", "card": r"wp-block-post-featured-image", "title": "show-title"},
         # Music: East Bay, Marin and the South Bay
@@ -329,8 +321,6 @@ BAY_AREA = {
         {"adapter": "ticketweb_plugin", "url": "https://www.moesalley.com/", "venue": "moes-alley"},
         {"adapter": "tribe_events", "url": "https://kuumbwajazz.org", "venue": "kuumbwa-jazz", "name": "Kuumbwa Jazz"},
         # Comedy
-        {"adapter": "live_nation", "url": "https://www.cobbscomedy.com/", "venue": "cobbs-comedy-club", "category": "comedy"},
-        {"adapter": "live_nation", "url": "https://www.punchlinecomedyclub.com/", "venue": "punch-line", "category": "comedy"},
         {"adapter": "improv", "url": "https://improv.com/sanjose/calendar/", "venue": "san-jose-improv", "category": "comedy"},
         {"adapter": "seatengine", "url": "https://rooster-t-feathers.seatengine-sites.com/events", "venue": "rooster-t-feathers", "category": "comedy"},
         # Film
@@ -418,8 +408,6 @@ SAN_DIEGO = {
     "ready": True,
     "sources": [
         # Music
-        {"adapter": "live_nation", "url": "https://www.observatorysd.com/shows", "venue": "observatory-north-park"},
-        {"adapter": "live_nation", "url": "https://www.houseofblues.com/sandiego", "venue": "house-of-blues-san-diego"},
         {"adapter": "ticketweb_index", "url": "https://bellyup.com/events/", "venue": "belly-up-tavern"},
         {"adapter": "tribe_events", "url": "https://www.theholdingcompanyob.com", "venue": "the-holding-company", "name": "The Holding Company"},
         {"adapter": "tribe_events", "url": "https://www.whistlestopbar.com", "venue": "whistle-stop", "name": "Whistle Stop"},
@@ -620,4 +608,66 @@ NEW_YORK = {
     },
 }
 
-CITIES = [LOS_ANGELES, BAY_AREA, SAN_DIEGO, SEATTLE, PORTLAND, LAS_VEGAS, DENVER, AUSTIN, PHOENIX, DETROIT, NEW_YORK]
+
+
+# ---------- Cities added Dec 2026: everything within 50 miles of each center ----------
+# Refreshed by the third workflow (refresh-new.yml, "group": 3) twice a day. Ticketmaster searches six months
+# ahead here (not twelve) to stay inside the key's 5,000 requests a day; big markets search each segment on its
+# own so the 1,000-result cap doesn't cut them off. Independent venues are added city by city as they're found.
+def new_city(id, name, lat, lon, timezone, area, dice=None, big=False, sources=(), venues=None):
+    tm = {"adapter": "ticketmaster", "url": TICKETMASTER_URL, "center": (lat, lon), "radius": 50, "months": 6}
+    if big:
+        tm["split_segments"] = True
+    found = list(sources)
+    if dice:
+        found.append({"adapter": "dice_city", "label": "dice.fm city", "url": "https://dice.fm/browse/" + dice, "categories": DICE_CATEGORIES})
+    return {"id": id, "name": name, "timezone": timezone, "ready": True, "group": 3, "area": area, "center": (lat, lon),
+            "sources": found + [tm], "venues": venues or {}}
+
+
+CHICAGO = new_city("chicago", "Chicago", 41.8781, -87.6298, "America/Chicago", "Midwest", dice='chicago-5b238ca66e4bcd93783835b0', big=True)
+SALT_LAKE_CITY = new_city("salt-lake-city", "Salt Lake City", 40.7608, -111.891, "America/Denver", "Mountain & Desert", dice=None, big=False)
+ST_LOUIS = new_city("st-louis", "St. Louis", 38.627, -90.1994, "America/Chicago", "Midwest", dice=None, big=False)
+KANSAS_CITY = new_city("kansas-city", "Kansas City", 39.0997, -94.5786, "America/Chicago", "Midwest", dice=None, big=False)
+ATLANTA = new_city("atlanta", "Atlanta", 33.749, -84.388, "America/New_York", "South", dice='atlanta-5d8a48ddb2b23e9f85bd478d', big=True)
+NEW_ORLEANS = new_city("new-orleans", "New Orleans", 29.9511, -90.0715, "America/Chicago", "South", dice=None, big=False)
+DALLAS = new_city("dallas", "Dallas–Fort Worth", 32.7767, -96.797, "America/Chicago", "Texas & Oklahoma", dice=None, big=True)
+HOUSTON = new_city("houston", "Houston", 29.7604, -95.3698, "America/Chicago", "Texas & Oklahoma", dice=None, big=True)
+PHILADELPHIA = new_city("philadelphia", "Philadelphia", 39.9526, -75.1652, "America/New_York", "Northeast", dice='philadelphia-60f5b88857fe332ef6268244', big=True)
+MINNEAPOLIS = new_city("minneapolis", "Minneapolis–St. Paul", 44.9778, -93.265, "America/Chicago", "Midwest", dice='minneapolis-5e3c2954136e51081e406ed7', big=False)
+BOISE = new_city("boise", "Boise", 43.615, -116.2023, "America/Boise", "Mountain & Desert", dice=None, big=False)
+WASHINGTON_DC = new_city("washington-dc", "Washington DC", 38.9072, -77.0369, "America/New_York", "Northeast", dice='washingtondc-5e3c290f136e51081e406ed6', big=True)
+MIAMI = new_city("miami", "Miami", 25.7617, -80.1918, "America/New_York", "South", dice='miami-5e3bf1b0fe75488ec46cdf9f', big=True)
+NASHVILLE = new_city("nashville", "Nashville", 36.1627, -86.7816, "America/Chicago", "South", dice='nashville-5e3c29a8136e51081e406ed8', big=False)
+CHARLOTTE = new_city("charlotte", "Charlotte", 35.2271, -80.8431, "America/New_York", "South", dice=None, big=False)
+INDIANAPOLIS = new_city("indianapolis", "Indianapolis", 39.7684, -86.1581, "America/Indiana/Indianapolis", "Midwest", dice=None, big=False)
+CLEVELAND = new_city("cleveland", "Cleveland", 41.4993, -81.6944, "America/New_York", "Midwest", dice=None, big=False)
+BOSTON = new_city("boston", "Boston", 42.3601, -71.0589, "America/New_York", "Northeast", dice=None, big=True)
+COLUMBUS = new_city("columbus", "Columbus", 39.9612, -82.9988, "America/New_York", "Midwest", dice=None, big=False)
+OKLAHOMA_CITY = new_city("oklahoma-city", "Oklahoma City", 35.4676, -97.5164, "America/Chicago", "Texas & Oklahoma", dice=None, big=False)
+BALTIMORE = new_city("baltimore", "Baltimore", 39.2904, -76.6122, "America/New_York", "Northeast", dice=None, big=False)
+SAN_ANTONIO = new_city("san-antonio", "San Antonio", 29.4241, -98.4936, "America/Chicago", "Texas & Oklahoma", dice=None, big=False)
+PITTSBURGH = new_city("pittsburgh", "Pittsburgh", 40.4406, -79.9959, "America/New_York", "Northeast", dice=None, big=False)
+MILWAUKEE = new_city("milwaukee", "Milwaukee", 43.0389, -87.9065, "America/Chicago", "Midwest", dice=None, big=False)
+TAMPA_BAY = new_city("tampa-bay", "Tampa Bay", 27.9506, -82.4572, "America/New_York", "South", dice=None, big=False)
+ORLANDO = new_city("orlando", "Orlando", 28.5383, -81.3792, "America/New_York", "South", dice=None, big=False)
+SACRAMENTO = new_city("sacramento", "Sacramento", 38.5816, -121.4944, "America/Los_Angeles", "West Coast", dice=None, big=False)
+RALEIGH_DURHAM = new_city("raleigh-durham", "Raleigh–Durham", 35.8992, -78.8636, "America/New_York", "South", dice=None, big=False)
+CINCINNATI = new_city("cincinnati", "Cincinnati", 39.1031, -84.512, "America/New_York", "Midwest", dice=None, big=False)
+LOUISVILLE = new_city("louisville", "Louisville", 38.2527, -85.7585, "America/Kentucky/Louisville", "South", dice=None, big=False)
+MEMPHIS = new_city("memphis", "Memphis", 35.1495, -90.049, "America/Chicago", "South", dice=None, big=False)
+NEW_CITIES = [CHICAGO, SALT_LAKE_CITY, ST_LOUIS, KANSAS_CITY, ATLANTA, NEW_ORLEANS, DALLAS, HOUSTON, PHILADELPHIA, MINNEAPOLIS, BOISE, WASHINGTON_DC, MIAMI, NASHVILLE, CHARLOTTE, INDIANAPOLIS, CLEVELAND, BOSTON, COLUMBUS, OKLAHOMA_CITY, BALTIMORE, SAN_ANTONIO, PITTSBURGH, MILWAUKEE, TAMPA_BAY, ORLANDO, SACRAMENTO, RALEIGH_DURHAM, CINCINNATI, LOUISVILLE, MEMPHIS]
+
+# Where the first eleven sit in the app's city picker, and their centers.
+for city, area, center in [
+    (LOS_ANGELES, "West Coast", (34.0522, -118.2437)), (BAY_AREA, "West Coast", (37.7749, -122.4194)),
+    (SAN_DIEGO, "West Coast", (32.7157, -117.1611)), (SEATTLE, "West Coast", (47.6062, -122.3321)),
+    (PORTLAND, "West Coast", (45.5152, -122.6784)), (LAS_VEGAS, "Mountain & Desert", (36.1699, -115.1398)),
+    (DENVER, "Mountain & Desert", (39.7392, -104.9903)), (AUSTIN, "Texas & Oklahoma", (30.2672, -97.7431)),
+    (PHOENIX, "Mountain & Desert", (33.4484, -112.0740)), (DETROIT, "Midwest", (42.3314, -83.0458)),
+    (NEW_YORK, "Northeast", (40.7128, -74.0060)),
+]:
+    city.setdefault("area", area)
+    city.setdefault("center", center)
+
+CITIES = [LOS_ANGELES, BAY_AREA, SAN_DIEGO, SEATTLE, PORTLAND, LAS_VEGAS, DENVER, AUSTIN, PHOENIX, DETROIT, NEW_YORK] + NEW_CITIES

@@ -104,25 +104,59 @@ struct RegionSection: View {
     /// Called just before switching cities.
     var willSwitch: () -> Void = {}
 
+    private enum Picking: String, Identifiable { case browse, home; var id: String { rawValue } }
+    @State private var picking: Picking?
+    /// Cities switched to recently, newest first, for one-tap switching back.
+    @AppStorage("regions.recent") private var recentIds = ""
+
+    private var recentRegions: [Region] {
+        recentIds.split(separator: ",").map(String.init).filter { $0 != store.regionId }
+            .compactMap { id in store.regions.first { $0.id == id } }.prefix(4).map { $0 }
+    }
+
+    private func switchTo(_ id: String) {
+        guard id != store.regionId else { return }
+        var ids = recentIds.split(separator: ",").map(String.init).filter { $0 != store.regionId && $0 != id }
+        ids.insert(store.regionId, at: 0)
+        recentIds = ids.prefix(6).joined(separator: ",")
+        willSwitch()
+        Task { await store.switchRegion(to: id) }
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             SectionHeader(title: "Browsing", subtitle: "Your artists, venues and saved shows come with you")
-            FlowLayout {
-                ForEach(store.regions) { region in
-                    Chip(title: region.name, isOn: region.id == store.regionId) {
-                        guard region.id != store.regionId else { return }
-                        willSwitch()
-                        Task { await store.switchRegion(to: region.id) }
+            Button {
+                picking = .browse
+            } label: {
+                HStack {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(store.regionName).font(.title3.weight(.bold))
+                        if let area = store.regions.first(where: { $0.id == store.regionId })?.area {
+                            Text(area).font(.footnote).foregroundStyle(.secondary)
+                        }
+                    }
+                    Spacer()
+                    Text("Change city").font(.subheadline.weight(.semibold)).foregroundStyle(Theme.accent)
+                    Image(systemName: "chevron.right").font(.footnote).foregroundStyle(.secondary)
+                }
+                .padding(14)
+                .background(Theme.card, in: RoundedRectangle(cornerRadius: 12))
+            }
+            .buttonStyle(.plain)
+            let recent = recentRegions
+            if !recent.isEmpty {
+                FlowLayout {
+                    ForEach(recent) { region in
+                        Chip(title: region.name, isOn: false) { switchTo(region.id) }
                     }
                 }
             }
             HStack {
                 Text("Home area").font(.subheadline.weight(.semibold))
                 Spacer()
-                Menu {
-                    ForEach(store.regions) { region in
-                        Button(region.name) { taste.profile.homeRegion = region.id }
-                    }
+                Button {
+                    picking = .home
                 } label: {
                     HStack(spacing: 4) {
                         Text(store.regions.first { $0.id == taste.profile.alertRegion }?.name ?? "Los Angeles")
@@ -135,6 +169,12 @@ struct RegionSection: View {
             Text("New show alerts only cover your home area.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+        }
+        .sheet(item: $picking) { mode in
+            CityPicker(title: mode == .home ? "Home area" : "Choose a city",
+                       selected: mode == .home ? taste.profile.alertRegion : store.regionId) { id in
+                if mode == .home { taste.profile.homeRegion = id } else { switchTo(id) }
+            }
         }
     }
 }
@@ -556,11 +596,21 @@ struct StatusSection: View {
 
     private var failed: [SourceStatus] { (store.feed?.sources ?? []).filter { !$0.ok } }
 
+    /// Venue names for sources that read one venue ("The Echo"), not their internal IDs; sources
+    /// covering many venues (a ticketing site) are counted instead.
+    private var olderListingsNote: String {
+        let names = failed.compactMap { store.venuesById[$0.source]?.name }
+        let others = failed.count - names.count
+        var parts = names
+        if others > 0 { parts.append(others == 1 ? "one ticketing site" : "\(others) ticketing sites") }
+        return "Showing the most recent listings we have for " + ListFormatter.localizedString(byJoining: parts) + "."
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             FreshnessFooter()
             if !failed.isEmpty {
-                Text("Older listings for: \(failed.map(\.source).joined(separator: ", "))")
+                Text(olderListingsNote)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity)

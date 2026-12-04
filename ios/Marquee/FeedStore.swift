@@ -20,6 +20,10 @@ enum FeedConfig {
 struct Region: Codable, Hashable, Identifiable {
     var id: String
     var name: String
+    /// Where the city sits in the picker ("West Coast", "Midwest"...); optional for older lists.
+    var area: String?
+    var lat: Double?
+    var lon: Double?
 }
 
 @MainActor

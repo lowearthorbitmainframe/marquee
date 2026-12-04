@@ -301,21 +301,26 @@ def main():
     parser.add_argument("--link-minutes", type=float, default=8, help="time limit for website and social lookups")
     parser.add_argument("--city", action="append", help="only scrape these region ids, even ones not marked ready")
     parser.add_argument("--second-run", action="store_true", help="scrape the regions refreshed by the second workflow")
+    parser.add_argument("--group", type=int, help="scrape the regions in this refresh group (3: the cities added Dec 2026)")
     options = parser.parse_args()
     DATA_DIR.mkdir(exist_ok=True)
     if options.city:
         cities = [c for c in CITIES if c["id"] in options.city]
+    elif options.group:
+        cities = [c for c in CITIES if c.get("group") == options.group and c.get("ready", True)]
     elif options.second_run:
-        cities = [c for c in CITIES if c.get("second_run")]
+        cities = [c for c in CITIES if c.get("second_run") and not c.get("group")]
     else:
-        cities = [c for c in CITIES if c.get("ready", True) and not c.get("second_run")]
+        cities = [c for c in CITIES if c.get("ready", True) and not c.get("second_run") and not c.get("group")]
     for index, city in enumerate(cities):
         # The first region gets the full lookup time; the rest get a share, so a
         # run fits GitHub's limit. Artist lookups are shared, so they add up.
         share = 1 if index == 0 else 0.3
         scrape_city(city, not options.no_enrich, options.budget, options.minutes * share, options.link_minutes * share)
     # The app reads this to offer a region picker.
-    regions = [{"id": c["id"], "name": c["name"]} for c in CITIES
+    # Area and center let the picker group cities and find the nearest one.
+    regions = [{"id": c["id"], "name": c["name"], "area": c.get("area"),
+                "lat": (c.get("center") or (None, None))[0], "lon": (c.get("center") or (None, None))[1]} for c in CITIES
                if c.get("ready", True) and (DATA_DIR / (c["id"] + ".json")).exists()]
     (DATA_DIR / "regions.json").write_text(json.dumps(regions, indent=1))
     return 0
