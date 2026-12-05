@@ -293,6 +293,15 @@ def scrape_city(city, run_enrich, budget, minutes, link_minutes=0):
     return feed
 
 
+def write_regions():
+    # The app reads this to offer a region picker.
+    # Area and center let the picker group cities and find the nearest one.
+    regions = [{"id": c["id"], "name": c["name"], "area": c.get("area"),
+                "lat": (c.get("center") or (None, None))[0], "lon": (c.get("center") or (None, None))[1]} for c in CITIES
+               if c.get("ready", True) and (DATA_DIR / (c["id"] + ".json")).exists()]
+    (DATA_DIR / "regions.json").write_text(json.dumps(regions, indent=1))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--no-enrich", action="store_true")
@@ -301,6 +310,7 @@ def main():
     parser.add_argument("--link-minutes", type=float, default=8, help="time limit for website and social lookups")
     parser.add_argument("--city", action="append", help="only scrape these region ids, even ones not marked ready")
     parser.add_argument("--second-run", action="store_true", help="scrape the regions refreshed by the second workflow")
+    parser.add_argument("--lookup-limit", type=float, help="minutes into the run after which cities skip artist lookups")
     parser.add_argument("--group", type=int, help="scrape the regions in this refresh group (3: the cities added Dec 2026)")
     options = parser.parse_args()
     DATA_DIR.mkdir(exist_ok=True)
@@ -312,17 +322,21 @@ def main():
         cities = [c for c in CITIES if c.get("second_run") and not c.get("group")]
     else:
         cities = [c for c in CITIES if c.get("ready", True) and not c.get("second_run") and not c.get("group")]
+    started = time.time()
     for index, city in enumerate(cities):
         # The first region gets the full lookup time; the rest get a share, so a
         # run fits GitHub's limit. Artist lookups are shared, so they add up.
         share = 1 if index == 0 else 0.3
-        scrape_city(city, not options.no_enrich, options.budget, options.minutes * share, options.link_minutes * share)
-    # The app reads this to offer a region picker.
-    # Area and center let the picker group cities and find the nearest one.
-    regions = [{"id": c["id"], "name": c["name"], "area": c.get("area"),
-                "lat": (c.get("center") or (None, None))[0], "lon": (c.get("center") or (None, None))[1]} for c in CITIES
-               if c.get("ready", True) and (DATA_DIR / (c["id"] + ".json")).exists()]
-    (DATA_DIR / "regions.json").write_text(json.dumps(regions, indent=1))
+        # Past the run's lookup limit, the remaining cities still get fresh listings,
+        # just no new artist lookups, so the job ends before GitHub's timeout.
+        lookups = not options.no_enrich
+        if options.lookup_limit and time.time() - started > options.lookup_limit * 60:
+            if lookups:
+                print("past %g minutes: skipping artist lookups for %s" % (options.lookup_limit, city["name"]))
+            lookups = False
+        scrape_city(city, lookups, options.budget, options.minutes * share, options.link_minutes * share)
+        # Saved after every city, so a run cut short still lists the cities it finished.
+        write_regions()
     return 0
 
 

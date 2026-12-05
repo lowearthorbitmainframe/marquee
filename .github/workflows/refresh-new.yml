@@ -25,11 +25,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scrape.py --group 3 --budget 150 --minutes 6 --link-minutes 4
+      # After 60 minutes the remaining cities skip artist lookups. The step stops at 105
+      # minutes either way, and Publish still runs, since each city's file is complete
+      # once written.
+      - run: python scrape.py --group 3 --budget 150 --minutes 6 --link-minutes 4 --lookup-limit 60
+        timeout-minutes: 105
         working-directory: scraper
         env:
           TM_API_KEY: ${{ secrets.TM_API_KEY }}
       - name: Publish
+        if: ${{ !cancelled() }}
         run: |
           git config user.name "marquee-bot"
           git config user.email "marquee-bot@users.noreply.github.com"

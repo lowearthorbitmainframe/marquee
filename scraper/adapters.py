@@ -802,9 +802,11 @@ def ticketmaster(source, fetch, today):
                 raise ValueError(type(error).__name__ + ": " + str(error).replace(key, "***"))
             for item in (data.get("_embedded") or {}).get("events") or []:
                 event = parse_ticketmaster(item)
+                if not event:
+                    continue
                 inside = (within(event["venue_info"], center, source.get("radius", 50)) if center
-                          else event and event["venue_info"]["city"] in cities)
-                if event and inside and item.get("id") not in seen:
+                          else event["venue_info"]["city"] in cities)
+                if inside and item.get("id") not in seen:
                     seen.add(item.get("id"))
                     events.append(event)
             info = data.get("page") or {}
