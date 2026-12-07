@@ -90,6 +90,21 @@ struct RootView: View {
     @EnvironmentObject private var store: FeedStore
     @ObservedObject private var router = AlertRouter.shared
     @State private var tab = 0
+    @State private var tonightReset = 0
+    /// The first-launch tour; setup follows it.
+    @AppStorage("introSeen") private var introSeen = false
+    /// Shown by explicit state, not a computed binding: SwiftUI can call a binding's setter
+    /// with false at launch, which once marked setup done before anyone saw it.
+    @State private var showsIntro = false
+    @State private var showsSetup = false
+
+    /// Tapping Tonight, from another tab or again while on it, goes back to today.
+    private var tabSelection: Binding<Int> {
+        Binding(get: { tab }, set: { new in
+            if new == 0 { tonightReset += 1 }
+            tab = new
+        })
+    }
 
     /// iOS colors tab icons itself unless an icon brings its own color, so themes with a
     /// separate unselected color draw each icon pre-colored.
@@ -104,8 +119,8 @@ struct RootView: View {
 
     var body: some View {
         // The tab bar takes its selected color from this tint; each screen gets the accent back.
-        TabView(selection: $tab) {
-            TonightView()
+        TabView(selection: tabSelection) {
+            TonightView(resetToken: tonightReset)
                 .tint(Theme.accent)
                 .tabItem { tabLabel("Tonight", "sparkles", 0) }
                 .tag(0)
@@ -132,7 +147,18 @@ struct RootView: View {
                 MarqueeApp.scheduleRefresh()
             }
         }
-        .sheet(isPresented: setupBinding) {
+        .task {
+            // iOS ignores a cover asked for on the very first frame.
+            try? await Task.sleep(for: .milliseconds(400))
+            if !introSeen && !taste.profile.finishedSetup { showsIntro = true }
+        }
+        .fullScreenCover(isPresented: $showsIntro, onDismiss: { introSeen = true }) {
+            IntroView()
+        }
+        .onChange(of: setupIsDue, initial: true) { _, due in
+            if due { showsSetup = true }
+        }
+        .sheet(isPresented: $showsSetup, onDismiss: { taste.profile.finishedSetup = true }) {
             SetupView()
         }
         .sheet(item: $router.opened) { opened in
@@ -175,11 +201,9 @@ struct RootView: View {
         )
     }
 
-    private var setupBinding: Binding<Bool> {
-        Binding(
-            get: { !taste.profile.finishedSetup && store.feed != nil },
-            set: { if !$0 { taste.profile.finishedSetup = true } }
-        )
+    /// After the tour, once listings are loaded, for anyone who hasn't set up yet.
+    private var setupIsDue: Bool {
+        introSeen && !showsIntro && !taste.profile.finishedSetup && store.feed != nil
     }
 }
 

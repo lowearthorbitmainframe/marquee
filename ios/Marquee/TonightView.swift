@@ -4,7 +4,12 @@ struct TonightView: View {
     @EnvironmentObject private var store: FeedStore
     @EnvironmentObject private var taste: TasteStore
 
+    /// Goes up each time the Tonight tab is tapped, which brings the screen back to today.
+    var resetToken = 0
+
     @State private var selectedDay: Date?
+    /// A date picked from the calendar starts the date strip there instead of today.
+    @State private var stripStart: Date?
     @AppStorage("tonight.category") private var savedCategory = ""
     // Browse's filters, folded in here.
     @State private var search = ""
@@ -21,7 +26,8 @@ struct TonightView: View {
     private var zone: TimeZone { store.city?.timeZone ?? .current }
     private var day: Date { selectedDay ?? store.today }
     private var upcomingDays: [Date] {
-        (0..<14).compactMap { store.calendar.date(byAdding: .day, value: $0, to: store.today) }
+        let start = stripStart.map { max($0, store.today) } ?? store.today
+        return (0...30).compactMap { store.calendar.date(byAdding: .day, value: $0, to: start) }
     }
     private var isSearching: Bool { !search.trimmingCharacters(in: .whitespaces).isEmpty }
 
@@ -59,6 +65,8 @@ struct TonightView: View {
                             .accessibilityLabel("Pick a date")
                         }
                         DayStrip(days: stripDays, selected: day) { selectedDay = $0 }
+                            // A new start scrolls the strip back to its first date.
+                            .id(stripStart)
                     }
                     CategoryChips(selection: category)
                     filters
@@ -86,10 +94,16 @@ struct TonightView: View {
             .searchable(text: $search, prompt: "Artist, show, venue or genre")
             .marqueeDestinations()
             .sheet(isPresented: $picksDate) { datePicker }
+            .onChange(of: resetToken) { _, _ in showToday() }
         }
     }
 
-    /// The next two weeks, plus a date picked further out so it shows as selected.
+    private func showToday() {
+        selectedDay = nil
+        stripStart = nil
+    }
+
+    /// 31 days from today, or from a date picked on the calendar, plus a selected day outside them.
     private var stripDays: [Date] {
         var days = upcomingDays
         if let picked = selectedDay, !days.contains(where: { store.calendar.isDate($0, inSameDayAs: picked) }) {
@@ -217,7 +231,13 @@ struct TonightView: View {
     private var datePicker: some View {
         NavigationStack {
             DatePicker("Date", selection: Binding(get: { day }, set: {
-                selectedDay = store.calendar.startOfDay(for: $0)
+                let picked = store.calendar.startOfDay(for: $0)
+                if store.calendar.isDate(picked, inSameDayAs: store.today) {
+                    showToday()
+                } else {
+                    selectedDay = picked
+                    stripStart = picked
+                }
                 picksDate = false
             }), in: store.today..., displayedComponents: .date)
                 .datePickerStyle(.graphical)
@@ -228,7 +248,7 @@ struct TonightView: View {
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) { Button("Cancel") { picksDate = false } }
                     ToolbarItem(placement: .confirmationAction) {
-                        Button("Today") { selectedDay = nil; picksDate = false }
+                        Button("Today") { showToday(); picksDate = false }
                     }
                 }
         }

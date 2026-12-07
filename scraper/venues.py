@@ -106,6 +106,7 @@ LOS_ANGELES = {
         },
         {"adapter": "live_nation", "url": "https://thewallis.org", "venue": "the-wallis"},
         {"adapter": "stagey", "url": "https://whitefire.stagey.net/schedule", "venue": "whitefire-theatre", "category": "theater"},
+        {"adapter": "onstage411", "label": "hudson theatres", "url": "https://www.onstage411.com/newsite/show/plays.asp?skin_show_id=32.6134&show_id=6134", "venue": "hudson-theatres", "category": "theater"},
         {
             "adapter": "spektrix", "label": "a noise within", "client": "anoisewithin", "rooms": ".",
             "site": "https://www.anoisewithin.org/", "venue": "a-noise-within", "category": "theater",
@@ -233,6 +234,7 @@ LOS_ANGELES = {
         "saban-theatre": {"name": "Saban Theatre", "neighborhood": "Beverly Hills", "address": "8440 Wilshire Blvd, Beverly Hills, CA 90211", "url": "https://wheremusicmeetsthesoul.com/"},
         "redondo-beach-performing-arts-center": {"name": "Redondo Beach Performing Arts Center", "neighborhood": "Redondo Beach", "address": "1935 Manhattan Beach Blvd, Redondo Beach, CA 90278", "url": "https://wheremusicmeetsthesoul.com/"},
         "the-wallis": {"name": "The Wallis", "neighborhood": "Beverly Hills", "address": "9390 N Santa Monica Blvd, Beverly Hills, CA 90210", "url": "https://thewallis.org/"},
+        "hudson-theatres": {"name": "Hudson Theatres", "neighborhood": "Hollywood", "address": "6539 Santa Monica Blvd, Los Angeles, CA 90038", "lat": 34.0909, "lon": -118.3323, "url": "https://www.hudsontheatre.com/"},
         "whitefire-theatre": {"name": "Whitefire Theatre", "neighborhood": "Sherman Oaks", "address": "13500 Ventura Blvd, Sherman Oaks, CA 91423", "url": "https://whitefire.stagey.net/"},
         "a-noise-within": {"name": "A Noise Within", "neighborhood": "Pasadena", "address": "3352 E Foothill Blvd, Pasadena, CA 91107", "url": "https://www.anoisewithin.org/"},
         "catalina-jazz-club": {"name": "Catalina Jazz Club", "neighborhood": "Hollywood", "address": "6725 Sunset Blvd, Los Angeles, CA 90028", "url": "https://catalinajazzclub.com/"},
@@ -671,3 +673,23 @@ for city, area, center in [
     city.setdefault("center", center)
 
 CITIES = [LOS_ANGELES, BAY_AREA, SAN_DIEGO, SEATTLE, PORTLAND, LAS_VEGAS, DENVER, AUSTIN, PHOENIX, DETROIT, NEW_YORK] + NEW_CITIES
+
+# Fever (feverup.com): music, comedy, theater and dance, Candlelight included. Listed after
+# Ticketmaster so its listing wins when both have the same show. Columbus has no Fever page.
+FEVER_CITIES = {
+    "los-angeles": "los-angeles", "bay-area": "san-francisco", "san-diego": "san-diego", "seattle": "seattle",
+    "portland": "portland", "las-vegas": "las-vegas", "denver": "denver", "austin": "austin", "phoenix": "phoenix",
+    "detroit": "detroit", "new-york": "new-york", "chicago": "chicago", "salt-lake-city": "salt-lake-city",
+    "st-louis": "st-louis", "kansas-city": "kansas-city", "atlanta": "atlanta", "new-orleans": "new-orleans",
+    "dallas": "dallas", "houston": "houston", "philadelphia": "philadelphia", "minneapolis": "minneapolis",
+    "boise": "boise", "washington-dc": "washington", "miami": "miami", "nashville": "nashville",
+    "charlotte": "charlotte", "indianapolis": "indianapolis", "cleveland": "cleveland", "boston": "boston",
+    "oklahoma-city": "oklahoma-city", "baltimore": "baltimore", "san-antonio": "san-antonio",
+    "pittsburgh": "pittsburgh", "milwaukee": "milwaukee", "tampa-bay": "tampa", "orlando": "orlando",
+    "sacramento": "sacramento", "raleigh-durham": "raleigh", "cincinnati": "cincinnati", "louisville": "louisville",
+    "memphis": "memphis",
+}
+for city in CITIES:
+    if city["id"] in FEVER_CITIES:
+        city["sources"].append({"adapter": "fever_city", "label": "fever", "city": FEVER_CITIES[city["id"]],
+                                "max_reads": 20})

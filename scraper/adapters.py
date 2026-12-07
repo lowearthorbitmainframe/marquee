@@ -1551,6 +1551,75 @@ def stagey(source, fetch, today):
     return events
 
 
+ONSTAGE411_GENRES = {"comedy": "comedy", "concert": "music", "music": "music", "other": None}
+
+
+def onstage411(source, fetch, today):
+    """Small theaters that sell through OnStage411 (the Hudson Theatres). The theater's show
+    list links each show; each show has a month calendar with one ticket link per performance.
+    Invitation-only events are skipped."""
+    base = "https://www.onstage411.com/newsite/show/"
+    listing = fetch(source["url"])
+    shows = list(dict.fromkeys(re.findall(r'play_info\.asp\?show_id=(\d+)', listing)))
+    events = []
+    for show in shows[: source.get("max_shows", 25)]:
+        skin = "&skin_show_id=32." + show
+        time.sleep(1)
+        info = fetch(base + "play_info.asp?show_id=" + show + skin)
+        title = re.search(r'class="head">(.*?)</span>', info, re.S)
+        if not title or re.search(r"invitation[- ]only|private event", info, re.I):
+            continue
+        genre = re.search(r'mediumtextboldgrey">\(([^)]+)\)', info)
+        genre = genre.group(1).strip().lower() if genre else ""
+        price = re.search(r'BUY TICKETS</a>\s*<BR>\s*(\$\d+(?:\.\d{2})?)', info, re.I)
+        image = re.search(r'og:image" content="([^"]+)"', info)
+        url = base + "play_info.asp?show_id=" + show + skin
+        page = fetch(base + "play_calendar.asp?show_id=" + show + skin)
+        # The calendar opens on the run's first month; follow "next" while months have shows.
+        for _ in range(source.get("months", 8)):
+            heading = re.search(r'mediumtextboldgreen">(\w+) (\d{4})<', page)
+            if not heading:
+                break
+            month, year = MONTHS[heading.group(1)[:3].lower()], int(heading.group(2))
+            found = 0
+            for cell in re.split(r'<div align="right"><strong>', page)[1:]:
+                day = int(re.match(r"(\d+)", cell).group(1))
+                cell = cell.split("</td>")[0]
+                # One price wraps the time in its ticket link; several list a link per price after it.
+                for match in re.finditer(r'calendartext1">(\d{1,2}:\d{2})', cell):
+                    clock = match.group(1)
+                    wrapped = re.search(r'href="([^"]+)"><span class = "$', cell[:match.start()])
+                    after = re.search(r'href="([^"]+)"', cell[match.end():])
+                    link = wrapped.group(1) if wrapped else (after.group(1) if after else url)
+                    hour, minute = map(int, clock.split(":"))
+                    # Times carry no am/pm; shows here run from midday into the evening.
+                    start = datetime(year, month, day, hour + 12 if hour < 11 else hour, minute)
+                    found += 1
+                    if start.date() < today:
+                        continue
+                    events.append({
+                        "venue": source["venue"],
+                        "title": clean_text(title.group(1)),
+                        "start": start,
+                        "url": url,
+                        "ticket_url": html.unescape(link),
+                        "image": image.group(1) if image else None,
+                        "category": ONSTAGE411_GENRES.get(genre),
+                        "price": price.group(1) if price else None,
+                        # Show titles here ("Chill Towards Enlightenment - A Stoke Seminar...")
+                        # aren't lineups.
+                        "artists": [],
+                    })
+            following = re.search(r'href="(\?request_month=[^"]+)">next<', page)
+            if not following or (not found and (year, month) > (today.year, today.month)):
+                break
+            time.sleep(1)
+            page = fetch(base + "play_calendar.asp" + html.unescape(following.group(1)))
+    # A time listed twice (two price levels) is one performance.
+    unique = {(e["title"], e["start"]): e for e in events}
+    return list(unique.values())
+
+
 MONTH_NAME = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?"
 DAY_TEXT = MONTH_NAME + r"\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+\d{4})?"
 DATE_RANGE = re.compile(r"(%s)[\s|]*(?:–|—|-|to)[\s|]*(%s|\d{1,2},?\s+\d{4})" % (DAY_TEXT, DAY_TEXT), re.I)
@@ -2009,6 +2078,123 @@ def fever(source, fetch, today):
         })
     return events
 
+
+FEVER_CACHE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "fever-cache.json")
+FEVER_CATEGORIES = {  # Fever's category pages, in the order a show is claimed by one.
+    "stand-up": "comedy", "the-jazz-room": "music", "candlelight": "music", "music-events": "music",
+    "theater-play": "theater", "dance-performance": "theater", "theater-comedy-shows": "theater",
+}
+FEVER_COMEDY = re.compile(r"\b(comedy|comedian|stand[- ]?up|improv|roast|crowd work|open mic|laugh)", re.I)
+
+
+def fever_plan(page):
+    """A Fever show ("plan") page: its name, picture, venue and every listed performance.
+    Pages with an Event in JSON-LD give one date; the page's embedded app state lists all of
+    them (time-of-day entries under each day), plus the venue's address and coordinates."""
+    plan = {"sessions": []}
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
+        try:
+            data = json.loads(block)
+        except ValueError:
+            continue
+        for item in data if isinstance(data, list) else [data]:
+            if item.get("@type") in ("Event", "Product"):
+                plan["name"] = plan.get("name") or clean_text(html.unescape(item.get("name") or ""))
+                image = item.get("image")
+                image = image.get("url") if isinstance(image, dict) else image
+                plan["image"] = plan.get("image") or (image if isinstance(image, str) else None)
+            if item.get("@type") == "Event" and item.get("startDate"):
+                plan["sessions"].append(item["startDate"])
+                place = item.get("location") or {}
+                plan.setdefault("venue", clean_text(place.get("name") or ""))
+    state = re.search(r'<script id="serverapp-state" type="application/json">(.*?)</script>', page, re.S)
+    if state:
+        text = state.group(1)
+        at = text.find('"places":[')
+        if at >= 0:
+            try:
+                places, _ = json.JSONDecoder().raw_decode(text, at + len('"places":'))
+                place = places[0] if places else {}
+                plan["venue"] = clean_text(place.get("name") or "") or plan.get("venue")
+                plan["address"] = place.get("address")
+                plan["lat"] = place.get("latitude")
+                plan["lon"] = place.get("longitude")
+            except (ValueError, IndexError, AttributeError):
+                pass
+        times = re.findall(r'"default_label":"\d{1,2}:\d\d\s?[ap]m","value":\{"from":"([^"]+)"', text)
+        plan["sessions"] = sorted(set(plan["sessions"]) | set(times))
+        if not plan["sessions"]:
+            first = re.search(r'"firstActiveSessionDate":"([^"]+)"', text)
+            if first:
+                plan["sessions"] = [first.group(1)]
+    return plan
+
+
+def fever_city(source, fetch, today):
+    """Fever (feverup.com) for one city: music, comedy, theater and dance from its category
+    pages (Candlelight, the Jazz Room, stand-up, plays and more). Show pages are kept in
+    data/fever-cache.json and read again after three days, so a daily run reads only new or
+    stale shows. robots.txt allows these pages."""
+    city = source["city"]
+    claimed = {}
+    for slug, category in FEVER_CATEGORIES.items():
+        try:
+            page = fetch(f"https://feverup.com/en/{city}/{slug}")
+        except Exception:
+            continue
+        for plan_id in re.findall(r'data-plan-id="(\d+)"', page):
+            claimed.setdefault(plan_id, category)
+        time.sleep(0.5)
+    if not claimed:
+        raise ValueError("no Fever category pages")
+    try:
+        cache = json.load(open(FEVER_CACHE))
+    except (OSError, ValueError):
+        cache = {}
+    now = time.time()
+    reads = 0
+    events = []
+    for plan_id, category in list(claimed.items())[: source.get("max_plans", 80)]:
+        entry = cache.get(plan_id)
+        if (not entry or now - entry.get("read", 0) > 3 * 86400) and reads < source.get("max_reads", 30):
+            time.sleep(1.2)
+            reads += 1
+            try:
+                entry = dict(fever_plan(fetch(f"https://feverup.com/m/{plan_id}")), read=now)
+                cache[plan_id] = entry
+            except Exception:
+                pass
+        if not entry:
+            continue
+        entry["seen"] = now
+        venue = entry.get("venue") or ""
+        if not venue or "secret" in venue.lower() or "secret" in (entry.get("address") or "").lower():
+            continue
+        kind = category
+        if category == "theater" and FEVER_COMEDY.search(entry.get("name") or ""):
+            kind = "comedy"
+        horizon = today + timedelta(days=source.get("days", 90))
+        starts = [s for s in entry["sessions"] if today.isoformat() <= s[:10] <= horizon.isoformat()]
+        for start in starts[: source.get("max_sessions", 40)]:
+            try:
+                when = datetime.fromisoformat(start)
+            except ValueError:
+                continue
+            events.append({
+                "venue": slugify(venue),
+                "venue_info": {"name": venue, "address": entry.get("address"), "lat": entry.get("lat"), "lon": entry.get("lon")},
+                "title": entry.get("name") or "",
+                "start": when,
+                "category": kind,
+                "url": f"https://feverup.com/m/{plan_id}",
+                "ticket_url": f"https://feverup.com/m/{plan_id}",
+                "image": entry.get("image"),
+            })
+    # Forget shows no city has listed for a month.
+    cache = {k: v for k, v in cache.items() if now - v.get("seen", v.get("read", 0)) < 30 * 86400}
+    with open(FEVER_CACHE, "w") as f:
+        json.dump(cache, f, separators=(",", ":"))
+    return events
 
 def event_booking(source, fetch, today):
     """Joomla's Event Booking plugin ("eb-event-container" listings), as on the Bowers Museum.

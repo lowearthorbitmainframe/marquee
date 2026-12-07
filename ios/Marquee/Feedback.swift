@@ -18,6 +18,7 @@ struct FeedbackSection: View {
     @State private var showsFeedback = false
     @State private var showsVenue = false
     @State private var showsListing = false
+    @State private var showsTour = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -36,7 +37,10 @@ struct FeedbackSection: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             wideButton("Change/Remove Listing", symbol: "pencil.and.list.clipboard") { showsListing = true }
+                .padding(.bottom, 8)
+            wideButton("How Scenester works", symbol: "questionmark.circle") { showsTour = true }
         }
+        .sheet(isPresented: $showsTour) { IntroView(isReplay: true) }
         .sheet(isPresented: $showsFeedback) { FeedbackView() }
         .sheet(isPresented: $showsVenue) { SuggestVenueView() }
         .sheet(isPresented: $showsListing) { ListingRequestView() }
