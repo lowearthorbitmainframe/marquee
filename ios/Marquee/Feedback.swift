@@ -140,6 +140,7 @@ struct FeedbackView: View {
             note: details.trimmingCharacters(in: .whitespacesAndNewlines),
             regionId: store.regionId)
         sent = true
+        Analytics.track("feedback_sent", ["kind": kind.rawValue])
         Task { await suggestions.submit(feedback) }
     }
 }

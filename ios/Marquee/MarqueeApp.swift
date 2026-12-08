@@ -102,6 +102,7 @@ struct RootView: View {
     private var tabSelection: Binding<Int> {
         Binding(get: { tab }, set: { new in
             if new == 0 { tonightReset += 1 }
+            if new != tab { Analytics.track("tab", ["tab": ["tonight", "", "venues", "you"][min(new, 3)]]) }
             tab = new
         })
     }
@@ -134,6 +135,14 @@ struct RootView: View {
                 .tag(3)
         }
         .tint(Theme.tabSelected)
+        .onChange(of: store.regionId, initial: true) { old, id in
+            Analytics.region = id
+            if old != id { Analytics.track("city", ["from": old]) }
+        }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            if phase == .active { Analytics.appBecameActive() }
+            if phase == .background { Analytics.appWentToBackground() }
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 Task {
@@ -158,13 +167,17 @@ struct RootView: View {
         .onChange(of: setupIsDue, initial: true) { _, due in
             if due { showsSetup = true }
         }
-        .sheet(isPresented: $showsSetup, onDismiss: { taste.profile.finishedSetup = true }) {
+        .sheet(isPresented: $showsSetup, onDismiss: {
+            if !taste.profile.finishedSetup { Analytics.track("setup_done", ["artists": String(taste.profile.favoriteArtists.count), "venues": String(taste.profile.followedVenues.count)]) }
+            taste.profile.finishedSetup = true
+        }) {
             SetupView()
         }
         .sheet(item: $router.opened) { opened in
             NewShowsView(eventIds: opened.eventIds)
         }
         .onChange(of: router.opened?.id) { _, _ in
+            if let opened = router.opened { Analytics.track("alert_opened", ["shows": String(opened.eventIds.count)]) }
             // Alerts are about your home area; show it so the new shows are there.
             if router.opened != nil, store.regionId != taste.profile.alertRegion {
                 Task { await store.switchRegion(to: taste.profile.alertRegion) }
@@ -173,9 +186,15 @@ struct RootView: View {
         // Asked once, after setup: testers didn't know alerts existed.
         .alert("Get alerts for new shows?", isPresented: alertsQuestion) {
             Button("Turn On") {
-                Task { taste.profile.alertsEnabled = await Alerts.requestPermission() }
+                Task {
+                    taste.profile.alertsEnabled = await Alerts.requestPermission()
+                    Analytics.track("alerts", ["on": taste.profile.alertsEnabled == true ? "1" : "0", "from": "prompt"])
+                }
             }
-            Button("Not Now", role: .cancel) { taste.profile.alertsEnabled = false }
+            Button("Not Now", role: .cancel) {
+                taste.profile.alertsEnabled = false
+                Analytics.track("alerts", ["on": "0", "from": "prompt"])
+            }
         } message: {
             Text("Scenester can let you know when artists from your music library, artists you follow, or bands from shows you've saved announce a new show in your home area. You can change this anytime on the You page.")
         }

@@ -38,3 +38,21 @@ CREATE TABLE IF NOT EXISTS listing_requests (
   status TEXT NOT NULL DEFAULT 'new'   -- new, done
 );
 CREATE INDEX IF NOT EXISTS listing_requests_ip ON listing_requests(ip, created);
+
+-- Scenester's own usage counter (functions/api/events.js), read by the private /stats page.
+-- Anonymous: "install" is a random ID made on the phone, never tied to a name or email, and no
+-- IP addresses are stored.
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ts TEXT NOT NULL,            -- when it happened on the phone (UTC ISO)
+  day TEXT NOT NULL,           -- ts's date, for grouping
+  install TEXT NOT NULL,
+  session TEXT NOT NULL,
+  name TEXT NOT NULL,          -- session_start, ticket, save, search, ...
+  region TEXT,                 -- city being browsed
+  props TEXT,                  -- JSON details (event, venue, category, host, seconds, ...)
+  app_version TEXT,
+  build TEXT                   -- store, testflight or debug
+);
+CREATE INDEX IF NOT EXISTS events_day_name ON events(day, name);
+CREATE INDEX IF NOT EXISTS events_install ON events(install, day);

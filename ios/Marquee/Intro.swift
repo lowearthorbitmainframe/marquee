@@ -69,6 +69,7 @@ struct IntroView: View {
     }
 
     private func finish() {
+        Analytics.track(isReplay ? "intro_replay_done" : "intro_done", ["page": String(page), "skipped": page < pageCount - 1 ? "1" : "0"])
         onFinish()
         dismiss()
     }

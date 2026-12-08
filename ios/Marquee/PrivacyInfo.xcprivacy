@@ -4,13 +4,27 @@
 <dict>
 	<!-- Scenester doesn't track people. Taste, saved shows and the Apple Music library
 	     stay on the phone. The only data sent is what people type into the feedback,
-	     venue-suggestion and change/remove-listing forms (name, email, message). -->
+	     venue-suggestion and change/remove-listing forms (name, email, message), plus
+	     anonymous usage counts (Analytics.swift: shows opened, ticket taps, searches, visit
+	     length) under a random install ID, not linked to anyone and switchable off. -->
 	<key>NSPrivacyTracking</key>
 	<false/>
 	<key>NSPrivacyTrackingDomains</key>
 	<array/>
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeProductInteraction</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypeName</string>

@@ -68,6 +68,7 @@ struct EventRow: View {
 
             Button {
                 taste.toggleSaved(event)
+                Analytics.track(isSaved ? "save" : "unsave", Analytics.show(event, venue: store.venue(for: event)).merging(["from": "list"]) { a, _ in a })
             } label: {
                 Image(systemName: isSaved ? "heart.fill" : "heart")
                     .font(.body)
@@ -188,6 +189,7 @@ struct EventDetailView: View {
 
                 if let ticket = event.ticketUrl.flatMap(URL.init(string:)) {
                     Button {
+                        Analytics.ticket(event, venue: venue, url: ticket)
                         openURL(ticket)
                     } label: {
                         Label(ticketLabel, systemImage: "ticket")
@@ -219,13 +221,16 @@ struct EventDetailView: View {
         }
         .screenBackground()
         .inlineTitle()
+        .onAppear { Analytics.track("event_open", Analytics.show(event, venue: venue)) }
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 shareButton
+                    .simultaneousGesture(TapGesture().onEnded { Analytics.track("share", Analytics.show(event, venue: venue)) })
             }
             ToolbarItem(placement: .primaryAction) {
                 Button {
                     taste.toggleSaved(event)
+                    Analytics.track(isSaved ? "save" : "unsave", Analytics.show(event, venue: venue).merging(["from": "show"]) { a, _ in a })
                 } label: {
                     Image(systemName: isSaved ? "heart.fill" : "heart")
                 }
@@ -314,6 +319,7 @@ struct ArtistCard: View {
                     HStack(spacing: 8) {
                         ForEach(pages, id: \.0) { kind, url in
                             Button {
+                                Analytics.link("artist_\(kind.label.lowercased())", url: url, ["artist": name])
                                 openURL(url)
                             } label: {
                                 Label(kind.label, systemImage: kind.symbol)
@@ -331,7 +337,10 @@ struct ArtistCard: View {
             HStack(spacing: 8) {
                 ForEach(MusicService.allCases) { service in
                     Button {
-                        if let url = service.url(for: name, info: info) { openURL(url) }
+                        if let url = service.url(for: name, info: info) {
+                            Analytics.link(service.rawValue.lowercased(), url: url, ["artist": name])
+                            openURL(url)
+                        }
                     } label: {
                         Label(service.rawValue, systemImage: service.symbol)
                             .font(.caption.weight(.semibold))
@@ -373,6 +382,7 @@ struct PerformerRow: View {
                     HStack(spacing: 8) {
                         ForEach(pages, id: \.0) { kind, url in
                             Button {
+                                Analytics.link("artist_\(kind.label.lowercased())", url: url, ["artist": name])
                                 openURL(url)
                             } label: {
                                 Label(kind.label, systemImage: kind.symbol)
@@ -390,7 +400,10 @@ struct PerformerRow: View {
             if isComedian { HStack(spacing: 8) {
                 ForEach(ComedyService.allCases) { service in
                     Button {
-                        if let url = service.url(for: name, info: info) { openURL(url) }
+                        if let url = service.url(for: name, info: info) {
+                            Analytics.link(service.rawValue.lowercased(), url: url, ["artist": name])
+                            openURL(url)
+                        }
                     } label: {
                         Label(service.rawValue, systemImage: service.symbol)
                             .font(.caption.weight(.semibold))
@@ -420,6 +433,7 @@ struct ArtistOpinionButtons: View {
             Button {
                 if taste.isDisliked(name) { taste.toggleDisliked(name) }
                 taste.toggleFavorite(name)
+                Analytics.track("follow_artist", ["artist": name, "on": taste.isFavorite(name) ? "1" : "0"])
             } label: {
                 Image(systemName: taste.isFavorite(name) ? "star.fill" : "star")
                     .foregroundStyle(taste.isFavorite(name) ? Theme.accent : Color.secondary)
@@ -431,6 +445,7 @@ struct ArtistOpinionButtons: View {
 
             Button {
                 taste.toggleDisliked(name)
+                Analytics.track("hide_artist", ["artist": name, "on": taste.isDisliked(name) ? "1" : "0"])
             } label: {
                 Image(systemName: taste.isDisliked(name) ? "hand.thumbsdown.fill" : "hand.thumbsdown")
                     .foregroundStyle(taste.isDisliked(name) ? Color.red.opacity(0.8) : Color.secondary)
@@ -455,7 +470,10 @@ struct ArtistNameButton: View {
 
     var body: some View {
         Button {
-            if let url = ArtistLink.primary(for: name, info: info, searchHint: searchHint) { openURL(url) }
+            if let url = ArtistLink.primary(for: name, info: info, searchHint: searchHint) {
+                Analytics.link("artist_name", url: url, ["artist": name])
+                openURL(url)
+            }
         } label: {
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Text(name).font(.headline).lineLimit(2).multilineTextAlignment(.leading)

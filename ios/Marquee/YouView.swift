@@ -76,6 +76,7 @@ struct YouView: View {
                     GenresEditor(collapsible: true)
                     HiddenArtistsSection()
                     FeedbackSection()
+                    AnalyticsToggle()
                     StatusSection()
                 }
                 .padding(16)
@@ -194,6 +195,7 @@ struct AlertsSection: View {
                 }
                 Task {
                     let allowed = await Alerts.requestPermission()
+                    Analytics.track("alerts", ["on": allowed ? "1" : "0", "from": "you"])
                     taste.profile.alertsEnabled = allowed
                     denied = !allowed
                 }
@@ -450,6 +452,7 @@ struct ArtistsEditor: View {
             let names = try await SpotifyImport.artists(using: webAuthenticationSession)
             taste.profile.spotifyArtists = names
             taste.profile.librarySyncedAt = Date()
+            Analytics.track("music_connect", ["service": "spotify", "artists": String(names.count)])
             importMessage = names.isEmpty ? "No artists found in that Spotify library." : nil
         } catch SpotifyImport.ImportError.cancelled {
             importMessage = nil
@@ -470,6 +473,7 @@ struct ArtistsEditor: View {
         let names = (MPMediaQuery.artists().collections ?? []).compactMap { $0.representativeItem?.artist }
         taste.profile.libraryArtists = Array(Set(names)).sorted()
         taste.profile.librarySyncedAt = Date()
+        Analytics.track("music_connect", ["service": "apple_music", "artists": String(Set(names).count)])
         importMessage = names.isEmpty ? "No artists found. Check that Sync Library is on in the Music section of Settings." : nil
     }
     #endif

@@ -55,12 +55,17 @@ private struct CalendarEventSheet: UIViewControllerRepresentable {
 
     func updateUIViewController(_ controller: EKEventEditViewController, context: Context) {}
 
-    func makeCoordinator() -> Coordinator { Coordinator(dismiss: { dismiss() }) }
+    func makeCoordinator() -> Coordinator {
+        let props = Analytics.show(event, venue: venue)
+        return Coordinator(dismiss: { dismiss() }, saved: { Analytics.track("calendar_add", props) })
+    }
 
     final class Coordinator: NSObject, EKEventEditViewDelegate {
         let dismiss: () -> Void
-        init(dismiss: @escaping () -> Void) { self.dismiss = dismiss }
+        let saved: () -> Void
+        init(dismiss: @escaping () -> Void, saved: @escaping () -> Void) { self.dismiss = dismiss; self.saved = saved }
         func eventEditViewController(_ controller: EKEventEditViewController, didCompleteWith action: EKEventEditViewAction) {
+            if action == .saved { saved() }
             dismiss()
         }
     }

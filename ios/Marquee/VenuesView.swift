@@ -204,14 +204,23 @@ struct VenueDetailView: View {
                     Text(address).font(.subheadline).foregroundStyle(.secondary)
                 }
                 HStack(spacing: 8) {
-                    Button(isFollowed ? "Following" : "Follow") { taste.toggleVenue(venue.id) }
+                    Button(isFollowed ? "Following" : "Follow") {
+                        taste.toggleVenue(venue.id)
+                        Analytics.track("follow_venue", ["venue": venue.name, "on": isFollowed ? "1" : "0"])
+                    }
                         .buttonStyle(.borderedProminent)
                         .foregroundStyle(Theme.onAccent)
                     if let maps = mapsURL {
-                        Button("Directions") { openURL(maps) }.buttonStyle(.bordered)
+                        Button("Directions") {
+                            Analytics.link("directions", url: maps, ["venue": venue.name])
+                            openURL(maps)
+                        }.buttonStyle(.bordered)
                     }
                     if let site = venue.url.flatMap(URL.init(string:)) {
-                        Button("Website") { openURL(site) }.buttonStyle(.bordered)
+                        Button("Website") {
+                            Analytics.link("venue_website", url: site, ["venue": venue.name])
+                            openURL(site)
+                        }.buttonStyle(.bordered)
                     }
                 }
                 .controlSize(.large)
@@ -224,6 +233,7 @@ struct VenueDetailView: View {
         .screenBackground()
         .navigationTitle(venue.name)
         .inlineTitle()
+        .onAppear { Analytics.track("venue_open", ["venue": venue.name]) }
     }
 
     private var mapsURL: URL? {

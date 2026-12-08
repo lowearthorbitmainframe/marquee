@@ -64,7 +64,10 @@ struct TonightView: View {
                             .buttonStyle(.plain)
                             .accessibilityLabel("Pick a date")
                         }
-                        DayStrip(days: stripDays, selected: day) { selectedDay = $0 }
+                        DayStrip(days: stripDays, selected: day) {
+                            selectedDay = $0
+                            Analytics.track("day", ["ahead": daysAhead($0)])
+                        }
                             // A new start scrolls the strip back to its first date.
                             .id(stripStart)
                     }
@@ -95,7 +98,23 @@ struct TonightView: View {
             .marqueeDestinations()
             .sheet(isPresented: $picksDate) { datePicker }
             .onChange(of: resetToken) { _, _ in showToday() }
+            .onChange(of: range) { _, new in Analytics.track("range", ["range": new.rawValue]) }
+            .onChange(of: savedCategory) { _, new in Analytics.track("category", ["category": new.isEmpty ? "all" : new]) }
+            .onChange(of: genre) { _, new in Analytics.track("genre", ["genre": new ?? "all"]) }
+            .onChange(of: myVenuesOnly) { _, on in Analytics.track("my_venues_only", ["on": on ? "1" : "0"]) }
+            .task(id: search) {
+                // Counted once typing pauses, so "rad", "radio", "radiohead" is one search.
+                let typed = search.trimmingCharacters(in: .whitespaces)
+                guard typed.count >= 2 else { return }
+                try? await Task.sleep(for: .seconds(2))
+                guard !Task.isCancelled else { return }
+                Analytics.track("search", ["q": typed.lowercased(), "screen": "tonight"])
+            }
         }
+    }
+
+    private func daysAhead(_ date: Date) -> String {
+        String(store.calendar.dateComponents([.day], from: store.today, to: store.calendar.startOfDay(for: date)).day ?? 0)
     }
 
     private func showToday() {
@@ -232,6 +251,7 @@ struct TonightView: View {
         NavigationStack {
             DatePicker("Date", selection: Binding(get: { day }, set: {
                 let picked = store.calendar.startOfDay(for: $0)
+                Analytics.track("calendar_date", ["ahead": daysAhead(picked)])
                 if store.calendar.isDate(picked, inSameDayAs: store.today) {
                     showToday()
                 } else {

@@ -151,6 +151,7 @@ struct ListingRequestView: View {
             let reply = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
             if reply?["ok"] as? Bool == true {
                 sent = true
+                Analytics.track("listing_request", ["kind": kind.rawValue])
             } else {
                 error = (reply?["error"] as? String) ?? "Something went wrong. Please try again, or email venues@heyscenester.app."
             }
