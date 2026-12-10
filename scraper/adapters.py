@@ -443,10 +443,17 @@ def ticketweb_plugin(source, fetch, today):
 
 
 def tessera(source, fetch, today):
-    """Lodge Room embeds each show as an eventObjects.push({...}) script."""
+    """Lodge Room embeds each show as an eventObjects.push({...}) script. A site that lists several rooms
+    (Schubas and Lincoln Hall share lh-st.com) names each show's room; "rooms" keeps the ones wanted."""
     events = []
     for block in re.findall(r"eventObjects\.push\((\{.*?\})\);", fetch(source["url"]), re.S):
-        item = json.loads(block)
+        # A stray backslash in a description ("\'") is not valid JSON; keep it as a plain backslash.
+        try:
+            item = json.loads(re.sub(r'\\(?!["\\/bfnrtu])', r"\\\\", block))
+        except ValueError:
+            continue
+        if source.get("rooms") and not re.match(source["rooms"], item.get("venue") or "", re.I):
+            continue
         start = datetime.strptime(item["eventDate"].upper(), "%m/%d/%Y %I:%M %p")
         doors_clock = parse_clock(item.get("doors"))
         main = [clean_text(a) for a in item.get("mainArtist") or []]
@@ -1984,6 +1991,33 @@ def events_api_list(source, fetch, today):
     return events
 
 
+def wp_event_manager(source, fetch, today):
+    """WordPress sites using WP Event Manager (The Royal Room): each listing card gives the title and
+    "Thursday, December 10, 2026 @ 08:00 PM"."""
+    events, seen = [], set()
+    for card in fetch(source["url"]).split('class="event_listing ')[1:]:
+        link = re.search(r'<a href="([^"]+)"', card)
+        title = re.search(r'wpem-event-title">\s*<h3[^>]*>(.*?)</h3>', card, re.S)
+        when = re.search(r'wpem-event-date-time-text">\s*([A-Za-z]+, [A-Za-z]+ \d{1,2}, \d{4})\s*(?:@\s*(\d{1,2}:\d{2}\s*[AP]M))?', card)
+        if not (link and title and when) or link.group(1) in seen:
+            continue
+        seen.add(link.group(1))
+        start = datetime.strptime(when.group(1), "%A, %B %d, %Y")
+        if when.group(2):
+            clock = datetime.strptime(when.group(2).replace(" ", ""), "%I:%M%p")
+            start = start.replace(hour=clock.hour, minute=clock.minute)
+        image = re.search(r'data-back="([^"]+)"', card)
+        events.append({
+            "venue": source["venue"],
+            "title": clean_text(html.unescape(re.sub(r"<[^>]+>", "", title.group(1)))),
+            "start": start,
+            "url": link.group(1),
+            "ticket_url": link.group(1),
+            "image": image.group(1) if image else None,
+        })
+    return events
+
+
 def ical_time(key, value):
     """One iCalendar date or date-time, with its TZID if it has one. A plain date comes back as
     midnight, which the app shows as "Time TBA"."""
@@ -2067,7 +2101,15 @@ def ical_feed(source, fetch, today):
     link (Continental Club, C-Boy's). Repeating entries, such as a Wednesday residency, are spelled
     out date by date for the next four months, leaving out the dates the calendar cancels or moves.
     With "title_times", an all-day entry's time is read from its title ("Kate Howard 7-9" is 7 p.m.)."""
-    text = fetch(source["url"])
+    url = source["url"]
+    if source.get("link"):
+        # The feed's address carries a code that changes (EventON's "Download all events as ICS
+        # file" at LaurelThirst), so read today's link from the calendar page.
+        found = re.search(r'href="([^"]*%s[^"]*)"' % source["link"], fetch(url))
+        if not found:
+            raise ValueError("no calendar download link on %s" % url)
+        url = urllib.parse.urljoin(url, html.unescape(found.group(1)))
+    text = fetch(url)
     # Long lines are folded onto the next line with a leading space.
     text = re.sub(r"\r?\n[ \t]", "", text)
     blocks = []
