@@ -1864,40 +1864,154 @@ def json_ld_exhibitions(source, fetch, today):
     return events
 
 
+ICAL_DAYS = {"MO": 0, "TU": 1, "WE": 2, "TH": 3, "FR": 4, "SA": 5, "SU": 6}
+
+
+def ical_time(key, value):
+    """One iCalendar date or date-time, with its TZID if it has one. A plain date comes back as
+    midnight, which the app shows as "Time TBA"."""
+    value = value.strip()
+    if value.endswith("Z"):
+        return datetime.strptime(value[:15], "%Y%m%dT%H%M%S").replace(tzinfo=timezone.utc)
+    if "T" in value:
+        moment = datetime.strptime(value[:15], "%Y%m%dT%H%M%S")
+        zone = re.search(r"TZID=([^;:]+)", key)
+        if zone:
+            try:
+                moment = moment.replace(tzinfo=ZoneInfo(zone.group(1)))
+            except Exception:
+                pass
+        return moment
+    return datetime.strptime(value[:8], "%Y%m%d")
+
+
+def ical_repeats(start, rule, skipped, first, last):
+    """The dates from first to last on which a repeating entry (its RRULE) falls, for the daily,
+    weekly, monthly and yearly rules venue calendars use: "every Wednesday", "the third Thursday",
+    "the 5th of each month". skipped holds the dates its EXDATE lines take out."""
+    parts = dict(p.split("=", 1) for p in rule.split(";") if "=" in p)
+    freq = parts.get("FREQ")
+    interval = int(parts.get("INTERVAL") or 1)
+    count = int(parts["COUNT"]) if parts.get("COUNT") else None
+    until = ical_time("", parts["UNTIL"]).date() if parts.get("UNTIL") else None
+    days = []
+    for item in filter(None, (parts.get("BYDAY") or "").split(",")):
+        match = re.fullmatch(r"([+-]?\d*)([A-Z]{2})", item)
+        if match and match.group(2) in ICAL_DAYS:
+            days.append((int(match.group(1)) if match.group(1) not in ("", "+", "-") else 0, ICAL_DAYS[match.group(2)]))
+    month_days = [int(d) for d in (parts.get("BYMONTHDAY") or "").split(",") if d.lstrip("-").isdigit()]
+    origin = start.date()
+    week_origin = origin - timedelta(days=origin.weekday())
+
+    def falls(day):
+        if freq == "DAILY":
+            return (day - origin).days % interval == 0
+        if freq == "WEEKLY":
+            if ((day - timedelta(days=day.weekday())) - week_origin).days // 7 % interval:
+                return False
+            return day.weekday() in ([d for _, d in days] or [origin.weekday()])
+        if freq == "MONTHLY":
+            if ((day.year - origin.year) * 12 + day.month - origin.month) % interval:
+                return False
+            if month_days:
+                length = ((day.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)).day
+                return any(day.day == (d if d > 0 else length + d + 1) for d in month_days)
+            if days:
+                length = ((day.replace(day=28) + timedelta(days=4)).replace(day=1) - timedelta(days=1)).day
+                for nth, weekday in days:
+                    if day.weekday() != weekday:
+                        continue
+                    if nth == 0 or nth == (day.day - 1) // 7 + 1 or (nth < 0 and -nth == (length - day.day) // 7 + 1):
+                        return True
+                return False
+            return day.day == origin.day
+        if freq == "YEARLY":
+            return (day.year - origin.year) % interval == 0 and (day.month, day.day) == (origin.month, origin.day)
+        return False
+
+    found = []
+    seen = 0
+    day = origin
+    stop = min(last, until) if until else last
+    while day <= stop:
+        if falls(day):
+            seen += 1
+            if count and seen > count:
+                break
+            if day >= first and day not in skipped:
+                found.append(day)
+        day += timedelta(days=1)
+    return found
+
+
 def ical_feed(source, fetch, today):
-    """A standard iCalendar (.ics) feed, as WordPress's Events Manager publishes at /events.ics
-    (Harvard & Stone)."""
+    """A standard iCalendar (.ics) feed: WordPress's Events Manager at /events.ics (Harvard & Stone),
+    a public Google Calendar (Little Longhorn Saloon, NeWorlDeli) or a Timely calendar's subscribe
+    link (Continental Club, C-Boy's). Repeating entries, such as a Wednesday residency, are spelled
+    out date by date for the next four months, leaving out the dates the calendar cancels or moves.
+    With "title_times", an all-day entry's time is read from its title ("Kate Howard 7-9" is 7 p.m.)."""
     text = fetch(source["url"])
     # Long lines are folded onto the next line with a leading space.
     text = re.sub(r"\r?\n[ \t]", "", text)
-    events = []
+    blocks = []
     for block in text.split("BEGIN:VEVENT")[1:]:
         block = block.split("END:VEVENT")[0]
-        fields = {}
+        fields, skipped = {}, set()
         for line in block.splitlines():
             key, _, value = line.partition(":")
-            fields.setdefault(key.split(";")[0].upper(), (key, value.strip()))
-        if "DTSTART" not in fields or "SUMMARY" not in fields:
+            name = key.split(";")[0].upper()
+            fields.setdefault(name, (key, value.strip()))
+            if name == "EXDATE":
+                for item in value.split(","):
+                    try:
+                        skipped.add(ical_time(key, item).date())
+                    except ValueError:
+                        pass
+        if "DTSTART" in fields and "SUMMARY" in fields:
+            blocks.append((fields, skipped))
+    # An entry with a RECURRENCE-ID replaces (or cancels) one date of a repeating entry.
+    moved = {}
+    for fields, _ in blocks:
+        if "RECURRENCE-ID" in fields and "UID" in fields:
+            try:
+                moved.setdefault(fields["UID"][1], set()).add(ical_time(*fields["RECURRENCE-ID"]).date())
+            except ValueError:
+                pass
+    events = []
+    last = today + timedelta(days=120)
+    for fields, skipped in blocks:
+        if fields.get("STATUS", ("", ""))[1].upper() == "CANCELLED":
             continue
-        key, value = fields["DTSTART"]
-        if value.endswith("Z"):
-            start = datetime.strptime(value, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
-        elif "T" in value:
-            start = datetime.strptime(value[:15], "%Y%m%dT%H%M%S")
-            zone = re.search(r"TZID=([^;:]+)", key)
-            if zone:
-                start = start.replace(tzinfo=ZoneInfo(zone.group(1)))
-        else:
-            start = datetime.strptime(value[:8], "%Y%m%d")
-        title = fields["SUMMARY"][1].replace("\\,", ",").replace("\;", ";").replace("\\n", " ")
+        try:
+            start = ical_time(*fields["DTSTART"])
+        except ValueError:
+            continue
+        title = html.unescape(fields["SUMMARY"][1].replace("\\,", ",").replace("\\;", ";").replace("\\n", " "))
+        if source.get("title_times") and "T" not in fields["DTSTART"][1]:
+            clock = re.search(r"[\s.,]+(\d{1,2})(?::(\d{2}))?\s*(am|pm)?\s*-\s*\d{1,2}(?::\d{2})?\s*(am|pm)?\s*$", title, re.I)
+            if clock:
+                hour, minute = int(clock.group(1)), int(clock.group(2) or 0)
+                meridian = (clock.group(3) or clock.group(4) or "").lower()
+                if meridian == "pm" and hour < 12 or not meridian and hour < 11:
+                    hour += 12
+                if hour < 24:
+                    start = start.replace(hour=hour, minute=minute)
+                    title = title[:clock.start()].rstrip(" .,-")
         url = fields.get("URL", ("", ""))[1] or None
-        events.append({
-            "venue": source["venue"],
-            "title": html.unescape(title),
-            "start": start,
-            "url": url,
-            "ticket_url": url,
-        })
+        if "RRULE" in fields and "RECURRENCE-ID" not in fields:
+            skipped = skipped | moved.get(fields.get("UID", ("", ""))[1], set())
+            dates = ical_repeats(start, fields["RRULE"][1], skipped, today, last)
+            starts = [start.replace(year=d.year, month=d.month, day=d.day) for d in dates]
+        else:
+            starts = [start]
+        for moment in starts:
+            events.append({
+                "venue": source["venue"],
+                "title": title,
+                "start": moment,
+                "url": url,
+                "ticket_url": url,
+            })
     return events
 
 

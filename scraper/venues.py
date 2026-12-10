@@ -528,7 +528,7 @@ AUSTIN = {
         {"adapter": "live_nation", "url": "https://donnsdepot.com/", "venue": "donns-depot"},
         {"adapter": "tribe_events", "url": "https://flamingocantina.com", "venue": "flamingo-cantina", "name": "Flamingo Cantina"},
         {"adapter": "ical_feed", "label": "little longhorn saloon",
-         "url": "https://calendar.google.com/calendar/ical/littlelonghorncalendar%40gmail.com/public/basic.ics", "venue": "little-longhorn-saloon"},
+         "url": "https://calendar.google.com/calendar/ical/littlelonghorncalendar%40gmail.com/public/basic.ics", "venue": "little-longhorn-saloon", "skip": "^(pending|tba|tbd)$"},
         {"adapter": "live_nation", "url": "https://eastaustincomedy.com/", "venue": "east-austin-comedy-club", "category": "comedy"},
         {"adapter": "live_nation", "url": "https://the-velveeta-room-the-velveeta-room.seatengine.com/calendar", "venue": "velveeta-room", "category": "comedy"},
         {"adapter": "tribe_events", "url": "https://thecontemporaryaustin.org", "venue": "the-contemporary-austin", "name": "The Contemporary Austin", "category": "museum"},
@@ -679,10 +679,43 @@ CITIES = [LOS_ANGELES, BAY_AREA, SAN_DIEGO, SEATTLE, PORTLAND, LAS_VEGAS, DENVER
 # Each city gets these on top of its regional feeds. Venue names, towns and addresses come from the
 # venues' own listings where the feed carries them.
 FOUND_VENUES = {
+    "memphis": [
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["the-green-room-at-crosstown-arts-7gk6"], "venue": "the-green-room-at-crosstown-arts"}, {"name": "The Green Room at Crosstown Arts", "neighborhood": "Memphis", "address": "1350 Concourse Avenue, Memphis, Tennessee 38104", "url": "https://dice.fm/venue/the-green-room-at-crosstown-arts-7gk6"}),
+    ],
+    "louisville": [
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["portal-q7eo"], "venue": "portal"}, {"name": "PORTAL", "neighborhood": "Louisville", "address": "1512 Portland Avenue, Louisville, Kentucky 40203", "url": "https://dice.fm/venue/portal-q7eo"}),
+    ],
+    "sacramento": [
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["the-flamingo-house-xnka"], "venue": "the-flamingo-house"}, {"name": "The Flamingo House ", "neighborhood": "Sacramento", "address": "2315 K St, Sacramento, CA 95816", "url": "https://dice.fm/venue/the-flamingo-house-xnka"}),
+    ],
+    "orlando": [
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["elixir-orlando-m5pr"], "venue": "elixir-orlando"}, {"name": "Elixir Orlando", "neighborhood": "Orlando", "address": "9 W Washington St, Orlando, FL 32801", "url": "https://dice.fm/venue/elixir-orlando-m5pr"}),
+    ],
+    "tampa-bay": [
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["armature-works-riverfront-nver5"], "venue": "armature-works-riverfront"}, {"name": "Armature Works Riverfront", "neighborhood": "Tampa", "address": "1910 North Ola Avenue, Tampa, Florida 33603", "url": "https://dice.fm/venue/armature-works-riverfront-nver5"}),
+    ],
+    "boise": [
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["visual-arts-collective-3rdp"], "venue": "visual-arts-collective"}, {"name": "Visual Arts Collective", "neighborhood": "Garden City", "address": "3638 North Osage Street, Garden City, Idaho 83714", "url": "https://dice.fm/venue/visual-arts-collective-3rdp"}),
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["the-shredder-5m5y"], "venue": "the-shredder"}, {"name": "The Shredder ", "neighborhood": "Boise", "address": "430 South 10th Street, Boise, Idaho 83702", "url": "https://dice.fm/venue/the-shredder-5m5y"}),
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["julia-davis-park-5mnl"], "venue": "julia-davis-park"}, {"name": "Julia Davis Park", "neighborhood": "Boise", "address": "Julia Davis Park, 700 S Capitol Blvd, Boise, Idaho 83702", "url": "https://dice.fm/venue/julia-davis-park-5mnl"}),
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["hap-hap-lounge-2nva"], "venue": "hap-hap-lounge"}, {"name": "Hap Hap Lounge", "neighborhood": "Boise", "address": "722 West Broad Street Second Floor, Boise, Idaho 83702", "url": "https://dice.fm/venue/hap-hap-lounge-2nva"}),
+    ],
+    "phoenix": [
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["skysill-rooftop-lounge---the-westin-tempe-dkn6o"], "venue": "skysill-rooftop-lounge-the-westin-tempe"}, {"name": "Skysill Rooftop Lounge - The Westin Tempe", "neighborhood": "Tempe", "address": "11 East 7th Street, Tempe, Arizona 85281", "url": "https://dice.fm/venue/skysill-rooftop-lounge---the-westin-tempe-dkn6o"}),
+    ],
+    "seattle": [
+        ({"adapter": "seatengine", "url": "https://www-tacomacomedyclub-com.seatengine.com/events", "venue": "tacoma-comedy-club", "category": "comedy"}, {"name": "Tacoma Comedy Club", "neighborhood": "Tacoma", "address": "933 Market St, Tacoma, WA 98402", "url": "https://www.tacomacomedyclub.com/"}),
+    ],
+    "bay-area": [
+        ({"adapter": "venuepilot", "accounts": [1228], "venue": "ashkenaz", "site": "https://www.ashkenaz.com/", "url": "https://www.ashkenaz.com/"}, {"name": "Ashkenaz Music & Dance Community Center", "neighborhood": "Berkeley", "address": "1317 San Pablo Ave, Berkeley, CA 94702", "url": "https://www.ashkenaz.com/"}),
+    ],
     "san-antonio": [
+        ({"adapter": "tribe_events", "url": "https://brauntex.org", "name": "Brauntex Theatre", "venue": "brauntex-theatre"}, {"name": "Brauntex Theatre", "neighborhood": "New Braunfels", "address": "290 W San Antonio St, New Braunfels, TX", "url": "https://brauntex.org/"}),
         ({"adapter": "turntable", "url": "https://jazztx.turntabletickets.com", "venue": "jazz-tx", "category": "music"}, {"name": "Jazz TX", "neighborhood": "Pearl District", "address": "312 Pearl Pkwy, Bldg 6, Suite 6001, San Antonio, TX 78215", "url": "https://jazztx.com/"}),
     ],
     "houston": [
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["wonky-power-g57ma"], "venue": "wonky-power"}, {"name": "Wonky Power", "neighborhood": "Houston", "address": "3534 Navigation Boulevard, Houston, Texas 77003", "url": "https://dice.fm/venue/wonky-power-g57ma"}),
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["axelrad-w5wn"], "venue": "axelrad"}, {"name": "AXELRAD", "neighborhood": "Houston", "address": "1517 Alabama St, Houston, TX 77004", "url": "https://dice.fm/venue/axelrad-w5wn"}),
         ({"adapter": "turntable", "url": "https://docs-montrose.turntabletickets.com", "venue": "docs-houston", "category": "music"}, {"name": "Doc's Houston", "neighborhood": "Montrose", "address": "1201 Westheimer Rd, Houston, TX 77006", "url": "https://docsjazzclub.com/"}),
         ({"adapter": "prekindle", "url": "https://www.prekindle.com/events/oldquarteracousticcafe", "venue": "old-quarter-acoustic-cafe"}, {"name": "Old Quarter Acoustic Cafe", "neighborhood": "Galveston", "url": "https://oldquarteracousticcafe.com/"}),
     ],
@@ -690,16 +723,27 @@ FOUND_VENUES = {
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/Atlanta/events.ics", "venue": "city-winery-atlanta", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery Atlanta", "neighborhood": "Old Fourth Ward", "address": "650 North Ave NE, Atlanta, GA 30308", "url": "https://citywinery.com/atlanta"}),
     ],
     "austin": [
+        ({"adapter": "rockhouse", "url": "https://kingdomnightclub.com/", "venue": "kingdom-nightclub", "category": "music"}, {"name": "Kingdom Nightclub", "neighborhood": "Downtown", "address": "505 E 7th St, Austin, TX 78701", "url": "https://kingdomnightclub.com/"}),
+        ({"adapter": "tribe_events", "url": "https://gueros.com", "name": "Guero's Taco Bar", "venue": "gueros-taco-bar", "category": "music", "skip": "closed"}, {"name": "Guero's Taco Bar", "neighborhood": "South Congress", "address": "1412 S Congress Ave, Austin, TX 78704", "url": "https://gueros.com/"}),
+        ({"adapter": "ical_feed", "url": "https://calendar.google.com/calendar/ical/nwdbooking%40gmail.com/public/basic.ics", "venue": "neworldeli", "category": "music", "title_times": True, "skip": "closed for|^closed"}, {"name": "NeWorlDeli", "neighborhood": "Hyde Park", "address": "4101 Guadalupe St, Austin, TX 78751", "url": "https://neworldeli.com/music"}),
+        ({"adapter": "tribe_events", "url": "https://carousellounge.com", "name": "Carousel Lounge", "venue": "carousel-lounge", "category": "music"}, {"name": "Carousel Lounge", "neighborhood": "Windsor Park", "address": "1110 E 52nd St, Austin, TX 78723", "url": "https://carousellounge.com/"}),
+        ({"adapter": "prekindle", "url": "https://www.prekindle.com/events/hole-in-the-wall", "venue": "hole-in-the-wall"}, {"name": "Hole in the Wall", "neighborhood": "West Campus", "address": "2538 Guadalupe St, Austin, TX 78705", "url": "https://www.theholeinthewallaustin.com/"}),
+        ({"adapter": "ical_feed", "url": "https://timelyapp.time.ly/api/calendars/54714969/export?format=ics&target=copy", "venue": "c-boys-heart-and-soul", "category": "music", "skip": "private party|club is closed|^closed"}, {"name": "C-Boy's Heart & Soul", "neighborhood": "South Congress", "address": "2008 S Congress Ave, Austin, TX 78704", "url": "https://www.cboys.com/"}),
+        ({"adapter": "ical_feed", "url": "https://timelyapp.time.ly/api/calendars/54714987/export?format=ics&target=copy&venues=678194628&nofilters=1", "venue": "continental-club", "category": "music", "skip": "private party|club is closed|^closed"}, {"name": "Continental Club", "neighborhood": "South Congress", "address": "1315 S Congress Ave, Austin, TX 78704", "url": "https://www.continentalclub.com/austin"}),
         ({"adapter": "turntable", "url": "https://monks-jazz.turntabletickets.com", "venue": "monks-jazz-club", "category": "music"}, {"name": "Monks Jazz Club", "neighborhood": "St. Elmo", "address": "310 E St Elmo Rd, Austin, TX 78745", "url": "https://www.monksjazz.com/"}),
         ({"adapter": "tribe_events", "url": "https://www.bucksbackyard.com", "name": "Buck's Backyard", "venue": "bucks-backyard"}, {"name": "Buck's Backyard", "neighborhood": "Buda", "address": "1750 FM 1626, Buda, TX 78610", "url": "https://www.bucksbackyard.com/"}),
         ({"adapter": "wix_events", "url": "https://www.thelostwell.com/events", "venue": "the-lost-well", "skip": "\\$\\d+ drafts|happy hour"}, {"name": "The Lost Well", "neighborhood": "East Austin", "address": "2424 Webberville Rd, Austin, TX 78702", "url": "https://www.thelostwell.com/"}),
         ({"adapter": "tribe_events", "url": "https://gruenehall.com", "name": "Gruene Hall", "venue": "gruene-hall"}, {"name": "Gruene Hall", "neighborhood": "New Braunfels", "address": "1281 Gruene Rd, New Braunfels, TX 78130", "url": "https://gruenehall.com/"}),
     ],
     "baltimore": [
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["the-worthington-92887"], "venue": "the-worthington"}, {"name": "The Worthington", "neighborhood": "Baltimore", "address": "2900 O'donnell Street, Baltimore, Maryland 21224", "url": "https://dice.fm/venue/the-worthington-92887"}),
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["metro-baltimore-xaya"], "venue": "metro-baltimore"}, {"name": "Metro Baltimore", "neighborhood": "Baltimore", "address": "1700 North Charles Street, Baltimore, Maryland 21201", "url": "https://dice.fm/venue/metro-baltimore-xaya"}),
         ({"adapter": "live_nation", "url": "https://www.the8x10.com/", "venue": "the-8x10"}, {"name": "The 8x10", "neighborhood": "Federal Hill", "address": "10 E Cross St, Baltimore, MD 21230", "url": "https://www.the8x10.com/"}),
         ({"adapter": "live_nation", "url": "https://www.magoobys.com/", "category": "comedy", "venue": "magoobys-joke-house"}, {"name": "Magooby's Joke House", "neighborhood": "Timonium", "address": "9603 Deereco Rd, Timonium, MD 21093", "url": "https://www.magoobys.com/"}),
     ],
     "boston": [
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["underbones-92dq6"], "venue": "underbones"}, {"name": "Underbones", "neighborhood": "Somerville", "address": "55 Chester Street, Somerville, Massachusetts 02144", "url": "https://dice.fm/venue/underbones-92dq6"}),
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["deep-cuts-nd6q"], "venue": "deep-cuts"}, {"name": "Deep Cuts", "neighborhood": "Medford", "address": "21 Main Street, Medford, Massachusetts 02155", "url": "https://dice.fm/venue/deep-cuts-nd6q"}),
         ({"adapter": "squarespace_events", "url": "https://as220.org/calendar", "venue": "as220"}, {"name": "AS220", "neighborhood": "Providence", "address": "95 Mathewson St, Providence, RI 02903", "url": "https://as220.org/"}),
         ({"adapter": "squarespace_events", "url": "https://www.thewordbarn.com/events", "venue": "the-word-barn"}, {"name": "The Word Barn", "neighborhood": "Exeter, NH", "address": "66 Newfields Rd, Exeter, NH 03833", "url": "https://www.thewordbarn.com/"}),
         ({"adapter": "rockhouse", "url": "https://spirecenter.org/events/", "venue": "spire-center"}, {"name": "Spire Center for Performing Arts", "neighborhood": "Plymouth", "address": "25 1/2 Court St, Plymouth, MA 02360", "url": "https://spirecenter.org/"}),
@@ -707,11 +751,13 @@ FOUND_VENUES = {
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/Boston/events.ics", "venue": "city-winery-boston", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery Boston", "neighborhood": "West End", "address": "80 Beverly St, Boston, MA 02114", "url": "https://citywinery.com/boston"}),
     ],
     "charlotte": [
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["the-music-yard-6o97"], "venue": "the-music-yard"}, {"name": "The Music Yard", "neighborhood": "Charlotte", "address": "2433 South Boulevard, Charlotte, North Carolina 28203", "url": "https://dice.fm/venue/the-music-yard-6o97"}),
         ({"adapter": "live_nation", "url": "https://www.cltcomedyzone.com/", "category": "comedy", "venue": "the-comedy-zone"}, {"name": "The Comedy Zone", "neighborhood": "NC Music Factory", "address": "900 NC Music Factory Blvd, Charlotte, NC 28206", "url": "https://www.cltcomedyzone.com/"}),
         ({"adapter": "tribe_events", "url": "https://www.petrasbar.com", "name": "Petra's", "venue": "petras", "skip": "karaoke"}, {"name": "Petra's", "neighborhood": "Plaza Midwood", "address": "1919 Commonwealth Ave, Charlotte, NC 28205", "url": "https://www.petrasbar.com/"}),
         ({"adapter": "squarespace_events", "url": "https://themilestone.club/calendar", "venue": "the-milestone"}, {"name": "The Milestone Club", "neighborhood": "West Charlotte", "address": "3400 Tuckaseegee Rd, Charlotte, NC 28208", "url": "https://themilestone.club/"}),
     ],
     "chicago": [
+        ({"adapter": "seatengine", "url": "https://riddlescomedy.seatengine.com/events", "venue": "riddles-comedy-club", "category": "comedy"}, {"name": "Riddles Comedy Club", "neighborhood": "Alsip", "address": "5055 W 111th St, Alsip, IL 60803", "url": "https://riddlescomedy.seatengine.com/"}),
         ({"adapter": "turntable", "url": "https://le-piano.turntabletickets.com", "venue": "le-piano", "category": "music"}, {"name": "Le Piano", "neighborhood": "Rogers Park", "address": "6970 N Glenwood Ave, Chicago, IL 60626", "url": "https://www.lepianochicago.com/"}),
         ({"adapter": "webflow_shows", "url": "https://www.hideoutchicago.com/shows", "venue": "hideout", "card": "uui-layout88_item w-dyn-item", "title": "uui-heading-xxsmall-2"}, {"name": "Hideout", "neighborhood": "Goose Island", "address": "1354 W Wabansia Ave, Chicago, IL 60642", "url": "https://www.hideoutchicago.com/"}),
         ({"adapter": "live_nation", "url": "https://www.rosaslounge.com/", "venue": "rosas-lounge"}, {"name": "Rosa's Lounge", "neighborhood": "Logan Square", "address": "3420 W Armitage Ave, Chicago, IL 60647", "url": "https://www.rosaslounge.com/"}),
@@ -719,12 +765,14 @@ FOUND_VENUES = {
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/Chicago/events.ics", "venue": "city-winery-chicago", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery Chicago", "neighborhood": "West Loop", "address": "1200 W Randolph St, Chicago, IL 60607", "url": "https://citywinery.com/chicago"}),
     ],
     "cleveland": [
+        ({"adapter": "webflow_shows", "url": "https://app.opendate.io/v/happy-dog-1767?layout=iframe", "venue": "happy-dog", "card": "confirm-card", "heading": "strong", "link": "app\\.opendate\\.io/e/", "skip": "trivia|bingo|karaoke"}, {"name": "Happy Dog", "neighborhood": "Gordon Square", "address": "5801 Detroit Ave, Cleveland, OH 44102", "url": "https://www.happydogcleveland.com/"}),
         ({"adapter": "turntable", "url": "https://blu-jazz.turntabletickets.com", "venue": "blu-jazz", "category": "music"}, {"name": "BLU Jazz+", "neighborhood": "Akron", "address": "47 E Market St, Akron, OH 44308", "url": "https://blujazzakron.com/"}),
         ({"adapter": "webflow_shows", "url": "https://musicboxcle.com/schedule/", "venue": "music-box-supper-club", "card": "class=\"event-archive", "heading": "h2", "link": "musicboxcle\\.com/event/", "first_clock": True}, {"name": "Music Box Supper Club", "neighborhood": "The Flats", "address": "1148 Main Ave, Cleveland, OH 44113", "url": "https://musicboxcle.com/"}),
         ({"adapter": "live_nation", "url": "https://www.jillysmusicroom.com/", "venue": "jillys-music-room"}, {"name": "Jilly's Music Room", "neighborhood": "Akron", "address": "111 N Main St, Akron, OH 44308", "url": "https://www.jillysmusicroom.com/"}),
         ({"adapter": "tribe_events", "url": "https://www.wolsteincenter.com", "name": "Wolstein Center", "venue": "wolstein-center", "skip": "commencement|graduation"}, {"name": "Wolstein Center", "neighborhood": "Downtown", "address": "2000 Prospect Ave E, Cleveland, OH 44115", "url": "https://www.wolsteincenter.com/"}),
     ],
     "dallas": [
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["shyboy-hi-fi-oeobm"], "venue": "shyboy-hi-fi"}, {"name": "SHYBOY HI FI", "neighborhood": "Dallas", "address": "1313 Main Street, Dallas, Texas 75202", "url": "https://dice.fm/venue/shyboy-hi-fi-oeobm"}),
         ({"adapter": "turntable", "url": "https://scat.turntabletickets.com", "venue": "scat-jazz-lounge", "category": "music"}, {"name": "Scat Jazz Lounge", "neighborhood": "Downtown Fort Worth", "address": "111 W 4th St #11, Fort Worth, TX 76102", "url": "https://www.scatjazzlounge.com/"}),
         ({"adapter": "prekindle", "url": "https://www.prekindle.com/events/poordavidspub", "venue": "poor-davids-pub"}, {"name": "Poor David's Pub", "neighborhood": "The Cedars", "url": "https://poordavidspub.com/"}),
         ({"adapter": "prekindle", "url": "https://www.prekindle.com/events/hoots-hall", "venue": "hoots-hall", "skip": "dance lessons"}, {"name": "Hoots Hall", "neighborhood": "Burleson", "url": "https://www.hootshall.com/"}),
@@ -755,6 +803,7 @@ FOUND_VENUES = {
         ({"adapter": "squarespace_events", "url": "https://www.blackcirclebrewing.com/events", "venue": "black-circle-brewing"}, {"name": "Black Circle Brewing Co.", "neighborhood": "Meridian-Kessler", "address": "2201 E 46th St, Indianapolis, IN 46205", "url": "https://www.blackcirclebrewing.com/"}),
     ],
     "kansas-city": [
+        ({"adapter": "seatengine", "url": "https://www-thecomedyclubkc-com.seatengine.com/events", "venue": "comedy-club-of-kansas-city", "category": "comedy"}, {"name": "The Comedy Club of Kansas City", "neighborhood": "South Kansas City", "address": "1130 W 103rd St, Kansas City, MO 64114", "url": "https://www.thecomedyclubkc.com/"}),
         ({"adapter": "live_nation", "url": "https://www.theshipkc.com/", "venue": "the-ship"}, {"name": "The Ship", "neighborhood": "West Bottoms", "address": "1221 Union Ave, Kansas City, MO 64101", "url": "https://www.theshipkc.com/"}),
         ({"adapter": "tribe_events", "url": "https://www.replaylounge.com", "name": "Replay Lounge", "venue": "replay-lounge"}, {"name": "Replay Lounge", "neighborhood": "Lawrence", "address": "946 Massachusetts St, Lawrence, KS 66044", "url": "https://www.replaylounge.com/"}),
         ({"adapter": "squarespace_events", "url": "https://vinestbrewing.com/calendar", "venue": "vine-street-brewing"}, {"name": "Vine Street Brewing", "neighborhood": "18th & Vine", "address": "2010 Vine St, Kansas City, MO 64108", "url": "https://vinestbrewing.com/"}),
@@ -777,6 +826,8 @@ FOUND_VENUES = {
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/Nashville/events.ics", "venue": "city-winery-nashville", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery Nashville", "neighborhood": "Downtown", "address": "609 Lafayette St, Nashville, TN 37203", "url": "https://citywinery.com/nashville"}),
     ],
     "new-orleans": [
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["siberia-arv2"], "venue": "siberia"}, {"name": "Siberia", "neighborhood": "New Orleans", "address": "2227 Saint Claude Avenue, New Orleans, Louisiana 70117", "url": "https://dice.fm/venue/siberia-arv2"}),
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["saturn-bar-nen8"], "venue": "saturn-bar"}, {"name": "Saturn Bar", "neighborhood": "New Orleans", "address": "3067 St Claude Ave, New Orleans, LA 70117", "url": "https://dice.fm/venue/saturn-bar-nen8"}),
         ({"adapter": "wix_events", "url": "https://www.mapleleafbar.com/calendar", "venue": "maple-leaf"}, {"name": "Maple Leaf Bar", "neighborhood": "Carrollton", "address": "8316 Oak St, New Orleans, LA 70118", "url": "https://www.mapleleafbar.com/"}),
         ({"adapter": "live_nation", "url": "https://www.marignyoperahouse.org/", "venue": "marigny-opera-house"}, {"name": "Marigny Opera House", "neighborhood": "Marigny", "address": "725 St Ferdinand St, New Orleans, LA 70117", "url": "https://www.marignyoperahouse.org/"}),
         ({"adapter": "squarespace_events", "url": "https://nolajazzmuseum.org/events", "venue": "new-orleans-jazz-museum"}, {"name": "New Orleans Jazz Museum", "neighborhood": "French Quarter", "address": "400 Esplanade Ave, New Orleans, LA 70116", "url": "https://nolajazzmuseum.org/"}),
@@ -817,6 +868,12 @@ FOUND_VENUES = {
         ({"adapter": "tribe_events", "url": "https://aceshighsaloon.com", "name": "Aces High Saloon", "venue": "aces-high-saloon"}, {"name": "Aces High Saloon", "neighborhood": "South Salt Lake", "address": "1588 S State St, Salt Lake City, UT 84115", "url": "https://aceshighsaloon.com/"}),
     ],
     "san-diego": [
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["the-che-cafe-collective-3omvx"], "venue": "the-che-cafe-collective"}, {"name": "The Che Cafe Collective", "neighborhood": "La Jolla", "address": "3035 Theatre District Drive, La Jolla, California 92093", "url": "https://dice.fm/venue/the-che-cafe-collective-3omvx"}),
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["the-banshee-eo5d6"], "venue": "the-banshee"}, {"name": "The Banshee", "neighborhood": "San Diego", "address": "3519 El Cajon Boulevard, San Diego, California 92104", "url": "https://dice.fm/venue/the-banshee-eo5d6"}),
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["salvatores-nightclub-92gbd"], "venue": "salvatore-s-nightclub"}, {"name": "Salvatore's Nightclub", "neighborhood": "San Diego", "address": "750 Front Street, San Diego, California 92101", "url": "https://dice.fm/venue/salvatores-nightclub-92gbd"}),
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["quartyard-7lm7"], "venue": "quartyard"}, {"name": "Quartyard", "neighborhood": "San Diego", "address": "1301 Market St, San Diego, CA 92101", "url": "https://dice.fm/venue/quartyard-7lm7"}),
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["phantom-nightclub-l8n2p"], "venue": "phantom-nightclub"}, {"name": "Phantom Nightclub", "neighborhood": "San Diego", "address": "1014 5th Avenue #140, San Diego, California 92101", "url": "https://dice.fm/venue/phantom-nightclub-l8n2p"}),
+        ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["3oz-dive-club-v33yg"], "venue": "3oz-dive-club"}, {"name": "3OZ Dive Club", "neighborhood": "San Diego", "address": "1060 Garnet Avenue, San Diego, California 92109", "url": "https://dice.fm/venue/3oz-dive-club-v33yg"}),
         ({"adapter": "turntable", "url": "https://loulous.turntabletickets.com", "venue": "lou-lous-jungle-room", "category": "music"}, {"name": "Lou Lou's Jungle Room", "neighborhood": "North Park", "address": "2223 El Cajon Blvd, San Diego, CA 92104", "url": "https://www.loulousclub.com/"}),
         ({"adapter": "squarespace_events", "url": "https://www.pourhouseoceanside.com/events", "venue": "pour-house-oceanside"}, {"name": "The Pour House", "neighborhood": "Oceanside", "address": "1903 S Coast Hwy, Oceanside, CA 92054", "url": "https://www.pourhouseoceanside.com/"}),
     ],
