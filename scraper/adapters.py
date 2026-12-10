@@ -1867,6 +1867,122 @@ def json_ld_exhibitions(source, fetch, today):
 ICAL_DAYS = {"MO": 0, "TU": 1, "WE": 2, "TH": 3, "FR": 4, "SA": 5, "SU": 6}
 
 
+def astro_shows(source, fetch, today):
+    """Venue sites built with Astro from their Opendate listings (Tuffy's Music Box): each page carries
+    its shows as the props of an <astro-island>, in Astro's own [type, value] encoding."""
+    def decode(value):
+        if isinstance(value, list) and len(value) == 2 and isinstance(value[0], int):
+            kind, inner = value
+            if kind == 1 and isinstance(inner, list):
+                return [decode(v) for v in inner]
+            return decode(inner) if kind == 0 else inner
+        if isinstance(value, dict):
+            return {k: decode(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [decode(v) for v in value]
+        return value
+
+    def shows(value):
+        if isinstance(value, dict):
+            if value.get("title") and value.get("date"):
+                yield value
+            for v in value.values():
+                yield from shows(v)
+        elif isinstance(value, list):
+            for v in value:
+                yield from shows(v)
+
+    events, seen = [], set()
+    for props in re.findall(r'<astro-island[^>]*\sprops="([^"]*)"', fetch(source["url"])):
+        try:
+            data = decode(json.loads(html.unescape(props)))
+        except ValueError:
+            continue
+        for item in shows(data):
+            start = parse_iso(item["date"])
+            key = (item["title"], item["date"])
+            if not start or key in seen:
+                continue
+            seen.add(key)
+            link = item.get("publicTicketingUrl") or item.get("venuePermalink")
+            events.append({
+                "venue": source["venue"],
+                "title": clean_text(html.unescape(item["title"])),
+                "start": start,
+                "url": item.get("venuePermalink") or link,
+                "ticket_url": link,
+                "image": item.get("image") if isinstance(item.get("image"), str) else None,
+            })
+    return events
+
+
+def etix_venue_page(source, fetch, today):
+    """A venue site's show list built from Etix (Mississippi Studios and Polaris Hall share one): each
+    card has the date, the title linked to Etix, the support acts and "Doors: 8PM / Show: 9 PM".
+    "venue_id" keeps the cards of one room when a site lists several."""
+    events, seen = [], set()
+    for card in fetch(source["url"]).split('class="event__item')[1:]:
+        room = re.search(r'data-venue-id="(\d+)"', card)
+        if not room or (source.get("venue_id") and room.group(1) != str(source["venue_id"])):
+            continue
+        title = re.search(r'class="event-title">\s*<a href="([^"]+)"[^>]*>(.*?)</a>', card, re.S)
+        day = re.search(r"<h5>\s*([A-Za-z]+, [A-Za-z]+ \d{1,2}, \d{4})", card)
+        if not (title and day) or title.group(1) in seen:
+            continue
+        seen.add(title.group(1))
+        base = datetime.strptime(day.group(1), "%A, %B %d, %Y")
+        times = re.search(r'event-doors-showtime"[^>]*>([^<]*)', card)
+        text = times.group(1) if times else ""
+        show = re.search(r"Show:\s*(\d{1,2})(?::(\d{2}))?\s*([AP]M)", text, re.I)
+        doors = re.search(r"Doors:\s*(\d{1,2})(?::(\d{2}))?\s*([AP]M)", text, re.I)
+
+        def at(match):
+            hour = int(match.group(1)) % 12 + (12 if match.group(3).upper() == "PM" else 0)
+            return base.replace(hour=hour, minute=int(match.group(2) or 0))
+        support = re.search(r"</h2>\s*<h4>\s*(.*?)\s*</h4>", card, re.S)
+        image = re.search(r'class="event__image">\s*<img src="([^"]+)"', card)
+        name = clean_text(html.unescape(re.sub(r"<[^>]+>", "", title.group(2))))
+        sold = "event-status--sold-out" in card or bool(re.match(r"sold out\s*[:!-]", name, re.I))
+        name = re.sub(r"^sold out\s*[:!-]\s*", "", name, flags=re.I)
+        events.append({
+            "venue": source["venue"],
+            "title": name,
+            "artists": [a.strip() for a in clean_text(html.unescape(support.group(1))).split(",") if a.strip()] if support else [],
+            "start": at(show) if show else (at(doors) if doors else base),
+            "doors": at(doors) if doors and show else None,
+            "url": title.group(1),
+            "ticket_url": title.group(1),
+            "image": image.group(1) if image else None,
+            "sold_out": sold,
+        })
+    return events
+
+
+def events_api_list(source, fetch, today):
+    """A venue's own JSON list of shows at /api/events (Holocene): title, start, doors, image, price."""
+    events = []
+    for item in json.loads(fetch(source["url"])):
+        start = parse_iso(item.get("dateTime"))
+        title = item.get("displayTitle") or item.get("name")
+        if not (start and title):
+            continue
+        status = ((item.get("availability") or {}).get("status") or "").lower()
+        events.append({
+            "venue": source["venue"],
+            "title": clean_text(html.unescape(title)),
+            "start": start,
+            "doors": parse_iso(item.get("doorsDateTime")),
+            "url": item.get("ticketUrl") or source.get("site"),
+            "ticket_url": item.get("ticketUrl"),
+            "image": item.get("imageUrl"),
+            "age": item.get("ageRestriction"),
+            "price": item.get("priceDisplay"),
+            "sold_out": "sold" in status,
+            "cancelled": "cancel" in status,
+        })
+    return events
+
+
 def ical_time(key, value):
     """One iCalendar date or date-time, with its TZID if it has one. A plain date comes back as
     midnight, which the app shows as "Time TBA"."""

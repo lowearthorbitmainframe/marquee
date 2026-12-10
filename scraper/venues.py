@@ -476,7 +476,7 @@ PORTLAND_CITIES = ["Portland", "Beaverton", "Hillsboro", "Gresham", "Lake Oswego
 PORTLAND = {
     "id": "portland", "name": "Portland", "timezone": "America/Los_Angeles", "ready": True, "second_run": True,
     "sources": [
-        {"adapter": "dice_venues", "label": "dice.fm venues", "url": "https://dice.fm/venue/", "venues": ["holocene-xql3", "swan-dive-k6xx8"]},
+        {"adapter": "dice_venues", "label": "dice.fm venues", "url": "https://dice.fm/venue/", "venues": ["swan-dive-k6xx8"]},
         *aeg_feeds([23], PORTLAND_CITIES),
         {"adapter": "ticketmaster", "url": TICKETMASTER_URL, "cities": PORTLAND_CITIES,
          "places": [("Portland", "OR"), ("Beaverton", "OR"), ("Hillsboro", "OR"), ("Vancouver", "WA")]},
@@ -689,6 +689,7 @@ FOUND_VENUES = {
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["the-flamingo-house-xnka"], "venue": "the-flamingo-house"}, {"name": "The Flamingo House ", "neighborhood": "Sacramento", "address": "2315 K St, Sacramento, CA 95816", "url": "https://dice.fm/venue/the-flamingo-house-xnka"}),
     ],
     "orlando": [
+        ({"adapter": "astro_shows", "url": "https://www.tuffysmusicbox.com/events/", "venue": "tuffys-music-box", "category": "music", "skip": "dance fusion class|class$"}, {"name": "Tuffy's Music Box", "neighborhood": "Sanford", "address": "200 Myrtle Ave, Sanford, FL 32771", "url": "https://www.tuffysmusicbox.com/"}),
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["elixir-orlando-m5pr"], "venue": "elixir-orlando"}, {"name": "Elixir Orlando", "neighborhood": "Orlando", "address": "9 W Washington St, Orlando, FL 32801", "url": "https://dice.fm/venue/elixir-orlando-m5pr"}),
     ],
     "tampa-bay": [
@@ -757,6 +758,7 @@ FOUND_VENUES = {
         ({"adapter": "squarespace_events", "url": "https://themilestone.club/calendar", "venue": "the-milestone"}, {"name": "The Milestone Club", "neighborhood": "West Charlotte", "address": "3400 Tuckaseegee Rd, Charlotte, NC 28208", "url": "https://themilestone.club/"}),
     ],
     "chicago": [
+        ({"adapter": "webflow_shows", "url": "https://app.opendate.io/v/9b0e6bf4-83b5-4058-86c3-84c1781f75e1?layout=iframe", "venue": "coles-bar", "card": "confirm-card", "heading": "strong", "link": "app\\.opendate\\.io/e/", "skip": "trivia|bingo|karaoke"}, {"name": "Cole's Bar", "neighborhood": "Logan Square", "address": "2338 N Milwaukee Ave, Chicago, IL 60647", "url": "https://www.colesbarchicago.com/"}),
         ({"adapter": "seatengine", "url": "https://riddlescomedy.seatengine.com/events", "venue": "riddles-comedy-club", "category": "comedy"}, {"name": "Riddles Comedy Club", "neighborhood": "Alsip", "address": "5055 W 111th St, Alsip, IL 60803", "url": "https://riddlescomedy.seatengine.com/"}),
         ({"adapter": "turntable", "url": "https://le-piano.turntabletickets.com", "venue": "le-piano", "category": "music"}, {"name": "Le Piano", "neighborhood": "Rogers Park", "address": "6970 N Glenwood Ave, Chicago, IL 60626", "url": "https://www.lepianochicago.com/"}),
         ({"adapter": "webflow_shows", "url": "https://www.hideoutchicago.com/shows", "venue": "hideout", "card": "uui-layout88_item w-dyn-item", "title": "uui-heading-xxsmall-2"}, {"name": "Hideout", "neighborhood": "Goose Island", "address": "1354 W Wabansia Ave, Chicago, IL 60642", "url": "https://www.hideoutchicago.com/"}),
@@ -815,6 +817,8 @@ FOUND_VENUES = {
         ({"adapter": "tribe_events", "url": "https://artsgarage.org", "name": "Arts Garage", "venue": "arts-garage"}, {"name": "Arts Garage", "neighborhood": "Delray Beach", "address": "94 NE 2nd Ave, Delray Beach, FL 33444", "url": "https://artsgarage.org/"}),
     ],
     "minneapolis": [
+        ({"adapter": "squarespace_events", "url": "https://hellskitcheninc.com/new-events", "venue": "hells-kitchen", "category": "music", "skip": "^closed|private event"}, {"name": "Hell's Kitchen", "neighborhood": "Downtown", "address": "80 S 9th St, Minneapolis, MN 55402", "url": "https://hellskitcheninc.com/"}),
+        ({"adapter": "squarespace_events", "url": "https://www.berlinmpls.com/calendar", "venue": "berlin-minneapolis", "category": "music", "skip": "^closed|private event"}, {"name": "Berlin", "neighborhood": "North Loop", "address": "204 N 1st St, Minneapolis, MN 55401", "url": "https://www.berlinmpls.com/"}),
         ({"adapter": "turntable", "url": "https://icehouse.turntabletickets.com", "venue": "icehouse", "category": "music"}, {"name": "Icehouse", "neighborhood": "Whittier", "address": "2528 Nicollet Ave S, Minneapolis, MN 55404", "url": "https://www.icehousempls.com/"}),
         ({"adapter": "squarespace_events", "url": "https://theparkwaytheater.com/all-events", "venue": "parkway-theater"}, {"name": "Parkway Theater", "neighborhood": "Standish", "address": "4814 Chicago Ave, Minneapolis, MN 55417", "url": "https://theparkwaytheater.com/"}),
         ({"adapter": "tribe_events", "url": "https://www.dakotacooks.com", "name": "Dakota", "venue": "dakota", "skip": "private event"}, {"name": "Dakota", "neighborhood": "Downtown", "address": "1010 Nicollet Mall, Minneapolis, MN 55403", "url": "https://www.dakotacooks.com/"}),
@@ -857,6 +861,10 @@ FOUND_VENUES = {
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/Pittsburgh/events.ics", "venue": "city-winery-pittsburgh", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery Pittsburgh", "neighborhood": "Strip District", "url": "https://citywinery.com/pittsburgh"}),
     ],
     "portland": [
+        ({"adapter": "squarespace_events", "url": "https://www.albertastreetpub.com/music", "venue": "alberta-street-pub", "category": "music"}, {"name": "Alberta Street Pub", "neighborhood": "Alberta Arts District", "address": "1036 NE Alberta St, Portland, OR 97211", "url": "https://www.albertastreetpub.com/"}),
+        ({"adapter": "events_api_list", "url": "https://www.holocene.org/api/events", "venue": "holocene", "site": "https://www.holocene.org/", "category": "music", "skip": "^postponed|^cancel"}, {"name": "Holocene", "neighborhood": "Central Eastside", "address": "1001 SE Morrison St, Portland, OR 97214", "url": "https://www.holocene.org/"}),
+        ({"adapter": "etix_venue_page", "url": "https://mississippistudios.com/calendar/", "venue": "polaris-hall", "venue_id": 16900, "category": "music", "skip": "^postponed|^cancel"}, {"name": "Polaris Hall", "neighborhood": "North Portland", "address": "635 N Killingsworth Ct, Portland, OR 97217", "url": "https://www.polarishall.com/"}),
+        ({"adapter": "etix_venue_page", "url": "https://mississippistudios.com/calendar/", "venue": "mississippi-studios", "venue_id": 16896, "category": "music", "skip": "^postponed|^cancel"}, {"name": "Mississippi Studios", "neighborhood": "North Portland", "address": "3939 N Mississippi Ave, Portland, OR 97227", "url": "https://mississippistudios.com/"}),
         ({"adapter": "rockhouse", "url": "https://mississippipizza.com/calendar/", "venue": "mississippi-pizza", "skip": "trivia|quiz|bingo|karaoke|chess"}, {"name": "Mississippi Pizza & Atlantis Lounge", "neighborhood": "North Portland", "address": "3552 N Mississippi Ave, Portland, OR 97227", "url": "https://mississippipizza.com/"}),
         ({"adapter": "webflow_shows", "url": "https://app.opendate.io/v/turn-turn-turn-3116?layout=iframe", "venue": "turn-turn-turn", "card": "confirm-card", "heading": "strong", "link": "app\\.opendate\\.io/e/"}, {"name": "Turn! Turn! Turn!", "neighborhood": "Northeast Portland", "address": "8 NE Killingsworth St, Portland, OR 97211", "url": "https://www.turnturnturnpdx.com/"}),
         ({"adapter": "rockhouse", "url": "https://dougfirlounge.com/events/", "venue": "doug-fir"}, {"name": "Doug Fir Lounge", "neighborhood": "Central Eastside", "address": "301 SE Morrison St, Portland, OR 97214", "url": "https://dougfirlounge.com/"}),
