@@ -212,7 +212,8 @@ def live_nation(source, fetch, today):
             "category_guess": JSON_LD_CATEGORIES.get(item.get("@type")),
             "venue_info": {"address": json_ld_address(item.get("location"))},
             "title": item["name"],
-            "start": parse_iso(item["startDate"]),
+            # Some WordPress calendars stamp local showtimes "+0:00" (Luna Star Cafe), so `local_times` drops the zone.
+            "start": parse_iso(item["startDate"]).replace(tzinfo=None) if source.get("local_times") else parse_iso(item["startDate"]),
             "ticket_url": item.get("url") or offer_url(item.get("offers")),
             "image": image_url(item.get("image")),
             "cancelled": "Cancelled" in str(item.get("eventStatus")),
@@ -367,20 +368,24 @@ def rockhouse(source, fetch, today):
     events = []
     cards = re.split(r'(?=<div[^>]*class\s*=\s*"[^"]*eventWrapper)', page)[1:]
     for card in cards:
-        title = re.search(r'id="eventTitle"[^>]*href="([^"]+)"[^>]*title="([^"]*)"', card)
-        date_match = re.search(r'id="eventDate"[^>]*>\s*([^<]+)<', card)
+        # Newer Rockhouse pages write `id = "eventTitle"` with spaces (Larimer Lounge, Lost Lake).
+        title = re.search(r'id\s*=\s*"eventTitle"[^>]*href="([^"]+)"[^>]*title="([^"]*)"', card)
+        date_match = re.search(r'id\s*=\s*"eventDate"[^>]*>\s*([^<]+)<', card)
         if not title or not date_match:
             continue
         day = parse_month_day(date_match.group(1), today)
         if not day:
             continue
         times = re.search(r'eventDoorStartDate.*?<span[^>]*>\s*([^<]+)<', card, re.S)
+        if times and "show" in times.group(1).lower():
+            # "Doors: 7 pm Show: 8 pm": the show time is what the app lists.
+            times = re.search(r'(?i)show:?\s*(.+)', times.group(1))
         tickets = re.search(r'href="(https://www\.etix\.com/[^"]+)"', card)
         image = re.search(r'<img[^>]+src="([^"]+)"', card)
         age = re.search(r'eventAgeRestriction[^>]*>\s*([^<]+?)\s*<', card)
         events.append({
             "venue": source["venue"],
-            "title": clean_text(title.group(2)),
+            "title": clean_text(html.unescape(title.group(2))),
             "start": combine(day, parse_clock(times.group(1)) if times else None),
             "url": title.group(1),
             "ticket_url": tickets.group(1) if tickets else title.group(1),

@@ -13,6 +13,7 @@ import gzip
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -175,6 +176,9 @@ def scrape_city(city, run_enrich, budget, minutes, link_minutes=0):
         status = {"source": label, "adapter": source["adapter"]}
         try:
             raws = adapter(source, fetch, today)
+            if source.get("skip"):
+                # Bar trivia, tours and private bookings that share a venue's calendar with its shows.
+                raws = [r for r in raws if not re.search(source["skip"], r.get("title") or "", re.I)]
             for raw in raws:
                 guess = raw.pop("category_guess", None)
                 raw["category"] = raw.get("category") or source.get("category") or guess
