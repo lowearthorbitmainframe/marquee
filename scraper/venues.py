@@ -679,13 +679,18 @@ CITIES = [LOS_ANGELES, BAY_AREA, SAN_DIEGO, SEATTLE, PORTLAND, LAS_VEGAS, DENVER
 # Each city gets these on top of its regional feeds. Venue names, towns and addresses come from the
 # venues' own listings where the feed carries them.
 FOUND_VENUES = {
+    "san-antonio": [
+        ({"adapter": "turntable", "url": "https://jazztx.turntabletickets.com", "venue": "jazz-tx", "category": "music"}, {"name": "Jazz TX", "neighborhood": "Pearl District", "address": "312 Pearl Pkwy, Bldg 6, Suite 6001, San Antonio, TX 78215", "url": "https://jazztx.com/"}),
+    ],
     "houston": [
+        ({"adapter": "turntable", "url": "https://docs-montrose.turntabletickets.com", "venue": "docs-houston", "category": "music"}, {"name": "Doc's Houston", "neighborhood": "Montrose", "address": "1201 Westheimer Rd, Houston, TX 77006", "url": "https://docsjazzclub.com/"}),
         ({"adapter": "prekindle", "url": "https://www.prekindle.com/events/oldquarteracousticcafe", "venue": "old-quarter-acoustic-cafe"}, {"name": "Old Quarter Acoustic Cafe", "neighborhood": "Galveston", "url": "https://oldquarteracousticcafe.com/"}),
     ],
     "atlanta": [
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/Atlanta/events.ics", "venue": "city-winery-atlanta", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery Atlanta", "neighborhood": "Old Fourth Ward", "address": "650 North Ave NE, Atlanta, GA 30308", "url": "https://citywinery.com/atlanta"}),
     ],
     "austin": [
+        ({"adapter": "turntable", "url": "https://monks-jazz.turntabletickets.com", "venue": "monks-jazz-club", "category": "music"}, {"name": "Monks Jazz Club", "neighborhood": "St. Elmo", "address": "310 E St Elmo Rd, Austin, TX 78745", "url": "https://www.monksjazz.com/"}),
         ({"adapter": "tribe_events", "url": "https://www.bucksbackyard.com", "name": "Buck's Backyard", "venue": "bucks-backyard"}, {"name": "Buck's Backyard", "neighborhood": "Buda", "address": "1750 FM 1626, Buda, TX 78610", "url": "https://www.bucksbackyard.com/"}),
         ({"adapter": "wix_events", "url": "https://www.thelostwell.com/events", "venue": "the-lost-well", "skip": "\\$\\d+ drafts|happy hour"}, {"name": "The Lost Well", "neighborhood": "East Austin", "address": "2424 Webberville Rd, Austin, TX 78702", "url": "https://www.thelostwell.com/"}),
         ({"adapter": "tribe_events", "url": "https://gruenehall.com", "name": "Gruene Hall", "venue": "gruene-hall"}, {"name": "Gruene Hall", "neighborhood": "New Braunfels", "address": "1281 Gruene Rd, New Braunfels, TX 78130", "url": "https://gruenehall.com/"}),
@@ -707,17 +712,20 @@ FOUND_VENUES = {
         ({"adapter": "squarespace_events", "url": "https://themilestone.club/calendar", "venue": "the-milestone"}, {"name": "The Milestone Club", "neighborhood": "West Charlotte", "address": "3400 Tuckaseegee Rd, Charlotte, NC 28208", "url": "https://themilestone.club/"}),
     ],
     "chicago": [
+        ({"adapter": "turntable", "url": "https://le-piano.turntabletickets.com", "venue": "le-piano", "category": "music"}, {"name": "Le Piano", "neighborhood": "Rogers Park", "address": "6970 N Glenwood Ave, Chicago, IL 60626", "url": "https://www.lepianochicago.com/"}),
         ({"adapter": "webflow_shows", "url": "https://www.hideoutchicago.com/shows", "venue": "hideout", "card": "uui-layout88_item w-dyn-item", "title": "uui-heading-xxsmall-2"}, {"name": "Hideout", "neighborhood": "Goose Island", "address": "1354 W Wabansia Ave, Chicago, IL 60642", "url": "https://www.hideoutchicago.com/"}),
         ({"adapter": "live_nation", "url": "https://www.rosaslounge.com/", "venue": "rosas-lounge"}, {"name": "Rosa's Lounge", "neighborhood": "Logan Square", "address": "3420 W Armitage Ave, Chicago, IL 60647", "url": "https://www.rosaslounge.com/"}),
         ({"adapter": "squarespace_events", "url": "https://elasticarts.org/events", "venue": "elastic-arts"}, {"name": "Elastic Arts", "neighborhood": "Logan Square", "address": "3429 W Diversey Ave, Chicago, IL 60647", "url": "https://elasticarts.org/"}),
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/Chicago/events.ics", "venue": "city-winery-chicago", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery Chicago", "neighborhood": "West Loop", "address": "1200 W Randolph St, Chicago, IL 60607", "url": "https://citywinery.com/chicago"}),
     ],
     "cleveland": [
+        ({"adapter": "turntable", "url": "https://blu-jazz.turntabletickets.com", "venue": "blu-jazz", "category": "music"}, {"name": "BLU Jazz+", "neighborhood": "Akron", "address": "47 E Market St, Akron, OH 44308", "url": "https://blujazzakron.com/"}),
         ({"adapter": "webflow_shows", "url": "https://musicboxcle.com/schedule/", "venue": "music-box-supper-club", "card": "class=\"event-archive", "heading": "h2", "link": "musicboxcle\\.com/event/", "first_clock": True}, {"name": "Music Box Supper Club", "neighborhood": "The Flats", "address": "1148 Main Ave, Cleveland, OH 44113", "url": "https://musicboxcle.com/"}),
         ({"adapter": "live_nation", "url": "https://www.jillysmusicroom.com/", "venue": "jillys-music-room"}, {"name": "Jilly's Music Room", "neighborhood": "Akron", "address": "111 N Main St, Akron, OH 44308", "url": "https://www.jillysmusicroom.com/"}),
         ({"adapter": "tribe_events", "url": "https://www.wolsteincenter.com", "name": "Wolstein Center", "venue": "wolstein-center", "skip": "commencement|graduation"}, {"name": "Wolstein Center", "neighborhood": "Downtown", "address": "2000 Prospect Ave E, Cleveland, OH 44115", "url": "https://www.wolsteincenter.com/"}),
     ],
     "dallas": [
+        ({"adapter": "turntable", "url": "https://scat.turntabletickets.com", "venue": "scat-jazz-lounge", "category": "music"}, {"name": "Scat Jazz Lounge", "neighborhood": "Downtown Fort Worth", "address": "111 W 4th St #11, Fort Worth, TX 76102", "url": "https://www.scatjazzlounge.com/"}),
         ({"adapter": "prekindle", "url": "https://www.prekindle.com/events/poordavidspub", "venue": "poor-davids-pub"}, {"name": "Poor David's Pub", "neighborhood": "The Cedars", "url": "https://poordavidspub.com/"}),
         ({"adapter": "prekindle", "url": "https://www.prekindle.com/events/hoots-hall", "venue": "hoots-hall", "skip": "dance lessons"}, {"name": "Hoots Hall", "neighborhood": "Burleson", "url": "https://www.hootshall.com/"}),
         ({"adapter": "seetickets_list", "url": "https://dadadallas.com/calendar/", "venue": "club-dada"}, {"name": "Club Dada", "neighborhood": "Deep Ellum", "address": "2720 Elm St, Dallas, TX 75226", "url": "https://dadadallas.com/"}),
@@ -752,11 +760,13 @@ FOUND_VENUES = {
         ({"adapter": "squarespace_events", "url": "https://vinestbrewing.com/calendar", "venue": "vine-street-brewing"}, {"name": "Vine Street Brewing", "neighborhood": "18th & Vine", "address": "2010 Vine St, Kansas City, MO 64108", "url": "https://vinestbrewing.com/"}),
     ],
     "miami": [
+        ({"adapter": "turntable", "url": "https://all-that-jazz.turntabletickets.com", "venue": "all-that-jazz", "category": "music"}, {"name": "All That Jazz", "neighborhood": "Sunrise", "address": "3491 Hiatus Rd, Sunrise, FL 33351", "url": "https://www.allthatjazzcafe.com/"}),
         ({"adapter": "live_nation", "url": "https://www.lunastarcafe.com/", "venue": "luna-star-cafe", "local_times": True}, {"name": "Luna Star Cafe", "neighborhood": "North Miami", "address": "775 NE 125th St, North Miami, FL 33161", "url": "https://www.lunastarcafe.com/"}),
         ({"adapter": "live_nation", "url": "https://www.propagandalw.com/", "venue": "propaganda"}, {"name": "Propaganda", "neighborhood": "Lake Worth Beach", "address": "6 S J St, Lake Worth Beach, FL 33460", "url": "https://www.propagandalw.com/"}),
         ({"adapter": "tribe_events", "url": "https://artsgarage.org", "name": "Arts Garage", "venue": "arts-garage"}, {"name": "Arts Garage", "neighborhood": "Delray Beach", "address": "94 NE 2nd Ave, Delray Beach, FL 33444", "url": "https://artsgarage.org/"}),
     ],
     "minneapolis": [
+        ({"adapter": "turntable", "url": "https://icehouse.turntabletickets.com", "venue": "icehouse", "category": "music"}, {"name": "Icehouse", "neighborhood": "Whittier", "address": "2528 Nicollet Ave S, Minneapolis, MN 55404", "url": "https://www.icehousempls.com/"}),
         ({"adapter": "squarespace_events", "url": "https://theparkwaytheater.com/all-events", "venue": "parkway-theater"}, {"name": "Parkway Theater", "neighborhood": "Standish", "address": "4814 Chicago Ave, Minneapolis, MN 55417", "url": "https://theparkwaytheater.com/"}),
         ({"adapter": "tribe_events", "url": "https://www.dakotacooks.com", "name": "Dakota", "venue": "dakota", "skip": "private event"}, {"name": "Dakota", "neighborhood": "Downtown", "address": "1010 Nicollet Mall, Minneapolis, MN 55403", "url": "https://www.dakotacooks.com/"}),
         ({"adapter": "tribe_events", "url": "https://whitesquirrelbar.com", "name": "White Squirrel Bar", "venue": "white-squirrel"}, {"name": "White Squirrel Bar", "neighborhood": "St. Paul", "address": "974 W 7th St, St. Paul, MN 55102", "url": "https://whitesquirrelbar.com/"}),
@@ -796,14 +806,18 @@ FOUND_VENUES = {
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/Pittsburgh/events.ics", "venue": "city-winery-pittsburgh", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery Pittsburgh", "neighborhood": "Strip District", "url": "https://citywinery.com/pittsburgh"}),
     ],
     "portland": [
-        ({"adapter": "rockhouse", "url": "https://mississippipizza.com/calendar/", "venue": "mississippi-pizza", "skip": "trivia|quiz|bingo|karaoke"}, {"name": "Mississippi Pizza & Atlantis Lounge", "neighborhood": "North Portland", "address": "3552 N Mississippi Ave, Portland, OR 97227", "url": "https://mississippipizza.com/"}),
+        ({"adapter": "rockhouse", "url": "https://mississippipizza.com/calendar/", "venue": "mississippi-pizza", "skip": "trivia|quiz|bingo|karaoke|chess"}, {"name": "Mississippi Pizza & Atlantis Lounge", "neighborhood": "North Portland", "address": "3552 N Mississippi Ave, Portland, OR 97227", "url": "https://mississippipizza.com/"}),
         ({"adapter": "webflow_shows", "url": "https://app.opendate.io/v/turn-turn-turn-3116?layout=iframe", "venue": "turn-turn-turn", "card": "confirm-card", "heading": "strong", "link": "app\\.opendate\\.io/e/"}, {"name": "Turn! Turn! Turn!", "neighborhood": "Northeast Portland", "address": "8 NE Killingsworth St, Portland, OR 97211", "url": "https://www.turnturnturnpdx.com/"}),
+        ({"adapter": "rockhouse", "url": "https://dougfirlounge.com/events/", "venue": "doug-fir"}, {"name": "Doug Fir Lounge", "neighborhood": "Central Eastside", "address": "301 SE Morrison St, Portland, OR 97214", "url": "https://dougfirlounge.com/"}),
+        ({"adapter": "greek", "url": "https://www.twilightcafeandbar.com/", "venue": "twilight-cafe"}, {"name": "Twilight Cafe & Bar", "neighborhood": "Southeast Portland", "address": "1420 SE Powell Blvd, Portland, OR 97202", "url": "https://www.twilightcafeandbar.com/"}),
+        ({"adapter": "turntable", "url": "https://the1905.turntabletickets.com", "venue": "the-1905", "category": "music"}, {"name": "The 1905", "neighborhood": "North Portland", "address": "830 N Shaver St, Portland, OR 97227", "url": "https://www.the1905jazz.club/"}),
         ({"adapter": "tribe_events", "url": "https://wilfsrestaurant.com", "name": "Wilf's Restaurant & Jazz Bar", "venue": "wilfs"}, {"name": "Wilf's Restaurant & Jazz Bar", "neighborhood": "Old Town", "address": "800 NW 6th Ave, Portland, OR 97209", "url": "https://wilfsrestaurant.com/"}),
     ],
     "salt-lake-city": [
         ({"adapter": "tribe_events", "url": "https://aceshighsaloon.com", "name": "Aces High Saloon", "venue": "aces-high-saloon"}, {"name": "Aces High Saloon", "neighborhood": "South Salt Lake", "address": "1588 S State St, Salt Lake City, UT 84115", "url": "https://aceshighsaloon.com/"}),
     ],
     "san-diego": [
+        ({"adapter": "turntable", "url": "https://loulous.turntabletickets.com", "venue": "lou-lous-jungle-room", "category": "music"}, {"name": "Lou Lou's Jungle Room", "neighborhood": "North Park", "address": "2223 El Cajon Blvd, San Diego, CA 92104", "url": "https://www.loulousclub.com/"}),
         ({"adapter": "squarespace_events", "url": "https://www.pourhouseoceanside.com/events", "venue": "pour-house-oceanside"}, {"name": "The Pour House", "neighborhood": "Oceanside", "address": "1903 S Coast Hwy, Oceanside, CA 92054", "url": "https://www.pourhouseoceanside.com/"}),
     ],
     "st-louis": [

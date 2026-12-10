@@ -200,6 +200,30 @@ def tixr_site(source, fetch, today):
     return events
 
 
+def turntable(source, fetch, today):
+    """Turntable Tickets (<venue>.turntabletickets.com), used by jazz and supper clubs such as
+    Parker Jazz Club and The 1905: the full upcoming-shows list their own page requests.
+    Each set is its own show."""
+    base = source["url"].rstrip("/")
+    data = json.loads(fetch(base + "/api/performance/?booking=true&pagination=false"))
+    events = []
+    for item in data.get("results", data) if isinstance(data, dict) else data:
+        show = item.get("show") or {}
+        start = parse_iso(item.get("datetime"))
+        if not show.get("name") or not start:
+            continue
+        events.append({
+            "venue": source["venue"],
+            "title": html.unescape(show["name"]),
+            "start": start,
+            "url": "%s/shows/%s" % (base, item.get("show_id") or show.get("id")),
+            "ticket_url": "%s/shows/%s" % (base, item.get("show_id") or show.get("id")),
+            "image": show.get("image"),
+            "sold_out": item.get("availability_state") == "sold_out",
+        })
+    return events
+
+
 def parse_month_day(text, today):
     """Finds 'Oct 30', 'October 30', 'November 14th' and adds the year."""
     match = re.search(
@@ -2013,35 +2037,6 @@ def bandzoogle(source, fetch, today):
             "ticket_url": title.group(1),
             "image": ("https:" + image.group(1)) if image and image.group(1).startswith("//") else (image.group(1) if image else None),
         })
-    return events
-
-
-def turntable(source, fetch, today):
-    """Turntable Tickets (<venue>.turntabletickets.com), used by jazz and supper clubs such as
-    Parker Jazz Club. The show list page carries each show's date and set times."""
-    page = fetch(source["url"])
-    base = source["url"].rstrip("/")
-    events = []
-    chunks = re.split(r'(?=<h2[^>]*id="show-\d+-name")', page)[1:]
-    for chunk in chunks:
-        title = re.search(r'id="show-\d+-name">(.*?)</h2>', chunk, re.S)
-        link = re.search(r'href="(/shows/\d+/(\d{4}-\d{2}-\d{2}))"', chunk)
-        if not (title and link):
-            continue
-        day = date.fromisoformat(link.group(2))
-        image = re.search(r'<img src="([^"]+)"', chunk)
-        times = re.findall(r'(\d{1,2}:\d{2}\s*[AP]M)\s*SHOW', re.sub(r"<[^>]+>", " ", chunk))
-        url = base + link.group(1)
-        for clock in dict.fromkeys(times) or [None]:
-            events.append({
-                "venue": source["venue"],
-                "title": clean_text(html.unescape(title.group(1))),
-                "start": combine(day, parse_clock(clock) if clock else None),
-                "url": url,
-                "ticket_url": url,
-                "image": image.group(1) if image else None,
-                "sold_out": "sold out" in chunk.lower(),
-            })
     return events
 
 
