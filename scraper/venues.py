@@ -705,6 +705,11 @@ FOUND_VENUES = {
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["skysill-rooftop-lounge---the-westin-tempe-dkn6o"], "venue": "skysill-rooftop-lounge-the-westin-tempe"}, {"name": "Skysill Rooftop Lounge - The Westin Tempe", "neighborhood": "Tempe", "address": "11 East 7th Street, Tempe, Arizona 85281", "url": "https://dice.fm/venue/skysill-rooftop-lounge---the-westin-tempe-dkn6o"}),
     ],
     "seattle": [
+        ({"adapter": "bandzoogle", "url": "https://thetripledoor.net/", "venue": "triple-door"}, {"name": "The Triple Door", "neighborhood": "Downtown", "address": "216 Union St, Seattle, WA 98101", "url": "https://thetripledoor.net/"}),
+        ({"adapter": "greek", "url": "https://centralsaloon.com/events/", "venue": "central-saloon", "category": "music"}, {"name": "Central Saloon", "neighborhood": "Pioneer Square", "address": "207 1st Ave S, Seattle, WA 98104", "url": "https://centralsaloon.com/"}),
+        ({"adapter": "ticketweb_plugin", "url": "https://clockoutlounge.com/", "venue": "clock-out-lounge", "category": "music", "skip": "^closed$|private event"}, {"name": "Clock-Out Lounge", "neighborhood": "Beacon Hill", "address": "4864 Beacon Ave S, Seattle, WA 98108", "url": "https://clockoutlounge.com/"}),
+        ({"adapter": "squarespace_events", "url": "https://seattlejazzfellowship.org/events", "venue": "seattle-jazz-fellowship", "category": "music"}, {"name": "Seattle Jazz Fellowship", "neighborhood": "Pioneer Square", "address": "103 S Main St, Seattle, WA 98104", "url": "https://seattlejazzfellowship.org/"}),
+        ({"adapter": "greek", "url": "https://hiddenhall.com/events/calendar/", "venue": "hidden-hall", "category": "music"}, {"name": "Hidden Hall", "neighborhood": "Fremont", "address": "400 N 35th St, Seattle, WA 98103", "url": "https://hiddenhall.com/"}),
         ({"adapter": "seatengine", "url": "https://www-tacomacomedyclub-com.seatengine.com/events", "venue": "tacoma-comedy-club", "category": "comedy"}, {"name": "Tacoma Comedy Club", "neighborhood": "Tacoma", "address": "933 Market St, Tacoma, WA 98402", "url": "https://www.tacomacomedyclub.com/"}),
     ],
     "bay-area": [

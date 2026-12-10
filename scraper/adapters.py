@@ -354,7 +354,8 @@ def greek(source, fetch, today):
     for item in json_ld_events(fetch(source["url"])):
         events.append({
             "venue": source["venue"],
-            "title": item["name"],
+            # Some sites leave a backslash before apostrophes ("WHILE WE\\'RE YOUNG").
+            "title": html.unescape(item["name"]).replace("\\'", "'"),
             "start": parse_iso(item["startDate"]),
             "ticket_url": item.get("url"),
             "image": image_url(item.get("image")),
