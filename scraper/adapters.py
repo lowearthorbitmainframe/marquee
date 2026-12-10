@@ -120,6 +120,86 @@ MONTHS = {name: i + 1 for i, name in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
 
 
+def prekindle(source, fetch, today):
+    """An organizer's Prekindle page (prekindle.com/events/<org>), used by Poor David's Pub, Hoots Hall and other
+    small rooms. The page's JSON-LD gives each show's name, date and address; the listed card adds
+    "Doors 7:00pm, Start 8:00pm"."""
+    page = fetch(source["url"])
+    cards = {}
+    for card in re.split(r'(?=<a[^>]*titleLink"[^>]*href=)', page)[1:]:
+        number = re.search(r'prekindle\.com/event/(\d+)-', card[:400])
+        if number:
+            cards.setdefault(number.group(1), clean_text(card[:5000]))
+    events = []
+    for item in json_ld_events(page):
+        url = (item.get("url") or "").replace("http://", "https://")
+        number = re.search(r"/event/(\d+)-", url)
+        day = parse_iso(item.get("startDate"))
+        if not (number and day):
+            continue
+        text = cards.get(number.group(1), "")
+        start = re.search(r"(?:Start|Show)\s+(\d{1,2}(?::\d{2})?\s*[ap]m)", text, re.I)
+        doors = re.search(r"Doors\s+(\d{1,2}(?::\d{2})?\s*[ap]m)", text, re.I)
+        day = day.date() if isinstance(day, datetime) else day
+        events.append({
+            "venue": source["venue"],
+            "venue_info": {"address": json_ld_address(item.get("location"))},
+            "title": clean_text(item.get("name")),
+            "artists": [clean_text(p["name"]) for p in item.get("performer") or [] if isinstance(p, dict) and p.get("name")],
+            "start": combine(day, parse_clock(start.group(1)) if start else None),
+            "doors": combine(day, parse_clock(doors.group(1))) if doors else None,
+            "url": url,
+            "ticket_url": url,
+            "image": image_url(item.get("image")),
+            "sold_out": "SoldOut" in str((item.get("offers") or {}).get("availability")),
+            "cancelled": "Cancelled" in str(item.get("eventStatus")),
+        })
+    return events
+
+
+def tixr_site(source, fetch, today):
+    """Venue sites built on Tixr's Next.js template (Moxi Theater). The page carries Tixr's show list,
+    with each show's room, as escaped JSON. `venues` maps Tixr venue names to Scenester ids; shows at
+    other rooms are skipped."""
+    # Next.js streams its data as JSON string literals in self.__next_f.push([1, "..."]) calls.
+    page = ""
+    for chunk in re.findall(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', fetch(source["url"])):
+        try:
+            page += json.loads(chunk)
+        except ValueError:
+            continue
+    decoder = json.JSONDecoder()
+    events, seen = [], set()
+    for match in re.finditer(r'"shows":\[', page):
+        try:
+            shows, _ = decoder.raw_decode(page, match.end() - 1)
+        except ValueError:
+            continue
+        for show in shows:
+            if not isinstance(show, dict) or show.get("id") in seen or not str(show.get("startDate") or "").isdigit():
+                continue
+            seen.add(show.get("id"))
+            place = show.get("venue") or {}
+            venue = source["venues"].get(place.get("name"))
+            if not venue:
+                continue
+            events.append({
+                "venue": venue,
+                "venue_info": {"name": place.get("displayName") or place.get("name"), "address": place.get("address"),
+                               "lat": place.get("latitude"), "lon": place.get("longitude")},
+                "title": clean_text(show.get("name")),
+                "artists": [clean_text(a.get("name")) for a in show.get("artists") or [] if isinstance(a, dict) and a.get("name")],
+                "start": datetime.fromtimestamp(int(show["startDate"]) / 1000, timezone.utc),
+                "doors": datetime.fromtimestamp(int(show["doorsAt"]) / 1000, timezone.utc) if str(show.get("doorsAt") or "").isdigit() else None,
+                "url": show.get("ticketUrl"),
+                "ticket_url": show.get("ticketUrl"),
+                "image": show.get("flyerUrl"),
+                "age": "%d+" % show["ageRestriction"] if show.get("ageRestriction") else None,
+                "cancelled": "Cancel" in str(show.get("eventStatus")),
+            })
+    return events
+
+
 def parse_month_day(text, today):
     """Finds 'Oct 30', 'October 30', 'November 14th' and adds the year."""
     match = re.search(
@@ -367,9 +447,14 @@ def rockhouse(source, fetch, today):
     page = fetch(source["url"])
     events = []
     cards = re.split(r'(?=<div[^>]*class\s*=\s*"[^"]*eventWrapper)', page)[1:]
+    if not cards:
+        # The card layout wraps each show in "rhpSingleEvent" instead.
+        cards = re.split(r'(?=<div[^>]*class\s*=\s*"[^"]*rhpSingleEvent)', page)[1:]
     for card in cards:
         # Newer Rockhouse pages write `id = "eventTitle"` with spaces (Larimer Lounge, Lost Lake).
         title = re.search(r'id\s*=\s*"eventTitle"[^>]*href="([^"]+)"[^>]*title="([^"]*)"', card)
+        # The card layout (Mississippi Pizza) has no title attribute, only the heading inside the link.
+        title = title or re.search(r'id\s*=\s*"eventTitle"[^>]*href="([^"]+)"[^>]*>\s*<h\d[^>]*>(.*?)</h\d>', card, re.S)
         date_match = re.search(r'id\s*=\s*"eventDate"[^>]*>\s*([^<]+)<', card)
         if not title or not date_match:
             continue
@@ -1135,18 +1220,30 @@ def webflow_shows(source, fetch, today):
     page = fetch(source["url"])
     events = []
     for card in page.split(source["card"])[1:]:
-        link = re.search(r'href="([^"]*(?:/shows?/|tixr\.com|/events?/)[^"]*)"', card)
+        # `link` names the ticket links on sites that aren't Webflow but lay shows out the same way (Etix venues).
+        link = re.search(r'href="([^"]*(?:%s)[^"]*)"' % source.get("link", r"/shows?/|tixr\.com|/events?/"), card)
         title = re.search(r'class="[^"]*%s[^"]*"[^>]*>([^<]+)<' % source["title"], card) if source.get("title") else None
+        if source.get("heading") and not title:
+            title = re.search(r'<%s[^>]*>\s*(?:<a[^>]*>)?([^<]+)<' % source["heading"], card)
         text = clean_text(card)
-        when = parse_month_day(text, today)
+        # Buskirk-Chumley prints "12 December" but its links end "december-12-2026".
+        when = parse_month_day(text, today) or (link and parse_month_day(link.group(1).replace("-", " "), today))
         if not (link and when):
             continue
+        if source.get("title_in_link") and not title:
+            title = re.search(r'href="%s"[^>]*>([^<]+)<' % re.escape(link.group(1)), card)
         name = clean_text(title.group(1)) if title else None
         if not name:
             # The UC Theatre names shows only in the link: /shows/rexx-life-raj-14-nov
             slug = re.sub(r"-\d{1,2}-[a-z]{3}$", "", link.group(1).rstrip("/").split("/")[-1])
             name = slug.replace("-", " ").title()
         clocks = re.findall(r"\b\d{1,2}(?::\d{2})?\s*[ap]\.?m\b", text, re.I)
+        # PhilaMOCA prints "Show: 7:30" and keeps the 24-hour time in a datetime attribute.
+        clocks = clocks or ["%d:%s %s" % ((int(h) - 1) % 12 + 1, m, "pm" if int(h) >= 12 else "am")
+                            for h, m in re.findall(r'datetime="(\d{1,2}):(\d{2})"', card)]
+        if source.get("first_clock"):
+            # Music Box lists the showtime first and "Doors open" after it.
+            clocks = clocks[:1]
         image = re.search(r'url\((?:&quot;|")?(https://[^&")]+)', card) or re.search(r'<img[^>]+src="(https://[^"]+)"', card)
         url = urllib.parse.urljoin(source["url"], link.group(1))
         events.append({

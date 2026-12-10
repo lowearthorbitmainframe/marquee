@@ -679,6 +679,9 @@ CITIES = [LOS_ANGELES, BAY_AREA, SAN_DIEGO, SEATTLE, PORTLAND, LAS_VEGAS, DENVER
 # Each city gets these on top of its regional feeds. Venue names, towns and addresses come from the
 # venues' own listings where the feed carries them.
 FOUND_VENUES = {
+    "houston": [
+        ({"adapter": "prekindle", "url": "https://www.prekindle.com/events/oldquarteracousticcafe", "venue": "old-quarter-acoustic-cafe"}, {"name": "Old Quarter Acoustic Cafe", "neighborhood": "Galveston", "url": "https://oldquarteracousticcafe.com/"}),
+    ],
     "atlanta": [
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/Atlanta/events.ics", "venue": "city-winery-atlanta", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery Atlanta", "neighborhood": "Old Fourth Ward", "address": "650 North Ave NE, Atlanta, GA 30308", "url": "https://citywinery.com/atlanta"}),
     ],
@@ -704,19 +707,24 @@ FOUND_VENUES = {
         ({"adapter": "squarespace_events", "url": "https://themilestone.club/calendar", "venue": "the-milestone"}, {"name": "The Milestone Club", "neighborhood": "West Charlotte", "address": "3400 Tuckaseegee Rd, Charlotte, NC 28208", "url": "https://themilestone.club/"}),
     ],
     "chicago": [
+        ({"adapter": "webflow_shows", "url": "https://www.hideoutchicago.com/shows", "venue": "hideout", "card": "uui-layout88_item w-dyn-item", "title": "uui-heading-xxsmall-2"}, {"name": "Hideout", "neighborhood": "Goose Island", "address": "1354 W Wabansia Ave, Chicago, IL 60642", "url": "https://www.hideoutchicago.com/"}),
         ({"adapter": "live_nation", "url": "https://www.rosaslounge.com/", "venue": "rosas-lounge"}, {"name": "Rosa's Lounge", "neighborhood": "Logan Square", "address": "3420 W Armitage Ave, Chicago, IL 60647", "url": "https://www.rosaslounge.com/"}),
         ({"adapter": "squarespace_events", "url": "https://elasticarts.org/events", "venue": "elastic-arts"}, {"name": "Elastic Arts", "neighborhood": "Logan Square", "address": "3429 W Diversey Ave, Chicago, IL 60647", "url": "https://elasticarts.org/"}),
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/Chicago/events.ics", "venue": "city-winery-chicago", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery Chicago", "neighborhood": "West Loop", "address": "1200 W Randolph St, Chicago, IL 60607", "url": "https://citywinery.com/chicago"}),
     ],
     "cleveland": [
+        ({"adapter": "webflow_shows", "url": "https://musicboxcle.com/schedule/", "venue": "music-box-supper-club", "card": "class=\"event-archive", "heading": "h2", "link": "musicboxcle\\.com/event/", "first_clock": True}, {"name": "Music Box Supper Club", "neighborhood": "The Flats", "address": "1148 Main Ave, Cleveland, OH 44113", "url": "https://musicboxcle.com/"}),
         ({"adapter": "live_nation", "url": "https://www.jillysmusicroom.com/", "venue": "jillys-music-room"}, {"name": "Jilly's Music Room", "neighborhood": "Akron", "address": "111 N Main St, Akron, OH 44308", "url": "https://www.jillysmusicroom.com/"}),
         ({"adapter": "tribe_events", "url": "https://www.wolsteincenter.com", "name": "Wolstein Center", "venue": "wolstein-center", "skip": "commencement|graduation"}, {"name": "Wolstein Center", "neighborhood": "Downtown", "address": "2000 Prospect Ave E, Cleveland, OH 44115", "url": "https://www.wolsteincenter.com/"}),
     ],
     "dallas": [
+        ({"adapter": "prekindle", "url": "https://www.prekindle.com/events/poordavidspub", "venue": "poor-davids-pub"}, {"name": "Poor David's Pub", "neighborhood": "The Cedars", "url": "https://poordavidspub.com/"}),
+        ({"adapter": "prekindle", "url": "https://www.prekindle.com/events/hoots-hall", "venue": "hoots-hall", "skip": "dance lessons"}, {"name": "Hoots Hall", "neighborhood": "Burleson", "url": "https://www.hootshall.com/"}),
         ({"adapter": "seetickets_list", "url": "https://dadadallas.com/calendar/", "venue": "club-dada"}, {"name": "Club Dada", "neighborhood": "Deep Ellum", "address": "2720 Elm St, Dallas, TX 75226", "url": "https://dadadallas.com/"}),
         ({"adapter": "tribe_events", "url": "https://communitybeer.com", "name": "Community Beer Co.", "venue": "community-beer", "skip": "trivia|game night|bingo|run club|yoga|market"}, {"name": "Unity Listening Room at Community Beer", "neighborhood": "Design District", "address": "3110 Commonwealth Dr, Dallas, TX 75247", "url": "https://communitybeer.com/"}),
     ],
     "denver": [
+        ({"adapter": "tixr_site", "url": "https://moxitheater.com/events", "venue": "moxi-theater", "venues": {"Moxi Theater": "moxi-theater"}}, {"name": "Moxi Theater", "neighborhood": "Greeley", "url": "https://moxitheater.com/"}),
         ({"adapter": "venuepilot", "accounts": [15], "venue": "dazzle", "site": "https://www.dazzledenver.com/", "url": "https://www.dazzledenver.com/"}, {"name": "Dazzle", "neighborhood": "Downtown", "address": "1080 14th St, Denver, CO 80202", "url": "https://www.dazzledenver.com/"}),
         ({"adapter": "live_nation", "url": "https://www.hqdenver.com/", "venue": "hq-denver"}, {"name": "HQ Denver", "neighborhood": "Baker", "address": "60 S Broadway, Denver, CO 80209", "url": "https://www.hqdenver.com/"}),
         ({"adapter": "tribe_events", "url": "https://www.chautauqua.com", "name": "Chautauqua Community House", "venue": "chautauqua", "skip": "hike|walk|tour|yoga|lecture"}, {"name": "Chautauqua Community House", "neighborhood": "Boulder", "address": "301 Morning Glory Dr, Boulder, CO 80302", "url": "https://www.chautauqua.com/"}),
@@ -734,6 +742,7 @@ FOUND_VENUES = {
         ({"adapter": "ticketweb_plugin", "url": "https://www.diamondbackmusichall.com/", "venue": "diamondback-music-hall"}, {"name": "Diamondback Music Hall", "neighborhood": "Belleville", "address": "49345 S I-94 Service Dr, Belleville, MI 48111", "url": "https://www.diamondbackmusichall.com/"}),
     ],
     "indianapolis": [
+        ({"adapter": "webflow_shows", "url": "https://buskirkchumley.org/events/", "venue": "buskirk-chumley", "card": "class=\"tile\"", "link": "buskirkchumley\\.org/events/[a-z]", "title_in_link": True}, {"name": "Buskirk-Chumley Theater", "neighborhood": "Bloomington", "address": "114 E Kirkwood Ave, Bloomington, IN 47408", "url": "https://buskirkchumley.org/"}),
         ({"adapter": "live_nation", "url": "https://www.comedyattic.com/", "category": "comedy", "venue": "the-comedy-attic"}, {"name": "The Comedy Attic", "neighborhood": "Bloomington", "address": "123 S Walnut St, Bloomington, IN 47404", "url": "https://www.comedyattic.com/"}),
         ({"adapter": "squarespace_events", "url": "https://www.blackcirclebrewing.com/events", "venue": "black-circle-brewing"}, {"name": "Black Circle Brewing Co.", "neighborhood": "Meridian-Kessler", "address": "2201 E 46th St, Indianapolis, IN 46205", "url": "https://www.blackcirclebrewing.com/"}),
     ],
@@ -748,11 +757,13 @@ FOUND_VENUES = {
         ({"adapter": "tribe_events", "url": "https://artsgarage.org", "name": "Arts Garage", "venue": "arts-garage"}, {"name": "Arts Garage", "neighborhood": "Delray Beach", "address": "94 NE 2nd Ave, Delray Beach, FL 33444", "url": "https://artsgarage.org/"}),
     ],
     "minneapolis": [
+        ({"adapter": "squarespace_events", "url": "https://theparkwaytheater.com/all-events", "venue": "parkway-theater"}, {"name": "Parkway Theater", "neighborhood": "Standish", "address": "4814 Chicago Ave, Minneapolis, MN 55417", "url": "https://theparkwaytheater.com/"}),
         ({"adapter": "tribe_events", "url": "https://www.dakotacooks.com", "name": "Dakota", "venue": "dakota", "skip": "private event"}, {"name": "Dakota", "neighborhood": "Downtown", "address": "1010 Nicollet Mall, Minneapolis, MN 55403", "url": "https://www.dakotacooks.com/"}),
         ({"adapter": "tribe_events", "url": "https://whitesquirrelbar.com", "name": "White Squirrel Bar", "venue": "white-squirrel"}, {"name": "White Squirrel Bar", "neighborhood": "St. Paul", "address": "974 W 7th St, St. Paul, MN 55102", "url": "https://whitesquirrelbar.com/"}),
         ({"adapter": "tribe_events", "url": "https://medinaentertainment.com", "name": "Medina Entertainment Center", "venue": "medina-entertainment-center"}, {"name": "Medina Entertainment Center", "neighborhood": "Medina", "address": "500 MN-55, Medina, MN 55340", "url": "https://medinaentertainment.com/"}),
     ],
     "nashville": [
+        ({"adapter": "webflow_shows", "url": "https://www.drkmttrcollective.com/shows", "venue": "drkmttr", "card": "class=\"event\"", "title": "event__title", "link": "app\\.opendate\\.io/e/", "skip": "bingo"}, {"name": "DRKMTTR", "neighborhood": "Wedgewood-Houston", "url": "https://www.drkmttrcollective.com/"}),
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/Nashville/events.ics", "venue": "city-winery-nashville", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery Nashville", "neighborhood": "Downtown", "address": "609 Lafayette St, Nashville, TN 37203", "url": "https://citywinery.com/nashville"}),
     ],
     "new-orleans": [
@@ -769,10 +780,13 @@ FOUND_VENUES = {
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/New%20York%20City/events.ics", "venue": "city-winery-new-york", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery New York", "neighborhood": "Pier 57", "address": "25 11th Ave, New York, NY 10011", "url": "https://citywinery.com/newyork"}),
     ],
     "oklahoma-city": [
+        ({"adapter": "prekindle", "url": "https://www.prekindle.com/events/resonant-head", "venue": "resonant-head"}, {"name": "Resonant Head", "neighborhood": "Capitol Hill", "url": "https://www.resonanthead.com/"}),
         ({"adapter": "live_nation", "url": "https://www.gradys66pub.com/", "venue": "gradys-66-pub", "local_times": True}, {"name": "Grady's 66 Pub", "neighborhood": "Yukon", "address": "444 W Main St, Yukon, OK 73099", "url": "https://www.gradys66pub.com/"}),
         ({"adapter": "wix_events", "url": "https://www.bluedoorokc.com/shows", "venue": "the-blue-door"}, {"name": "The Blue Door", "neighborhood": "Uptown", "address": "2805 N McKinley Ave, Oklahoma City, OK 73106", "url": "https://www.bluedoorokc.com/"}),
     ],
     "philadelphia": [
+        ({"adapter": "webflow_shows", "url": "https://www.philamoca.org/", "venue": "philamoca", "card": "<a class=\"event", "title": "event__title", "link": "etix\\.com"}, {"name": "PhilaMOCA", "neighborhood": "Callowhill", "address": "531 N 12th St, Philadelphia, PA 19123", "url": "https://www.philamoca.org/"}),
+        ({"adapter": "webflow_shows", "url": "https://www.st94.com/upcoming-shows/", "venue": "sellersville-theater", "card": "class=\"card eventCard", "heading": "h3", "link": "etix\\.com", "first_clock": True}, {"name": "Sellersville Theater", "neighborhood": "Sellersville", "address": "24 W Temple Ave, Sellersville, PA 18960", "url": "https://www.st94.com/"}),
         ({"adapter": "rockhouse", "url": "https://johnnybrendas.com/events/", "venue": "johnny-brendas"}, {"name": "Johnny Brenda's", "neighborhood": "Fishtown", "address": "1201 Frankford Ave, Philadelphia, PA 19125", "url": "https://johnnybrendas.com/"}),
         ({"adapter": "live_nation", "url": "https://www.chrisjazzcafe.com/", "venue": "chris-jazz-cafe"}, {"name": "Chris' Jazz Cafe", "neighborhood": "Center City", "address": "1421 Sansom St, Philadelphia, PA 19102", "url": "https://www.chrisjazzcafe.com/"}),
         ({"adapter": "live_nation", "url": "https://philadelphia.heliumcomedy.com/", "category": "comedy", "venue": "helium-philadelphia"}, {"name": "Helium Comedy Club", "neighborhood": "Rittenhouse", "address": "2031 Sansom St, Philadelphia, PA 19103", "url": "https://philadelphia.heliumcomedy.com/"}),
@@ -782,6 +796,8 @@ FOUND_VENUES = {
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/Pittsburgh/events.ics", "venue": "city-winery-pittsburgh", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery Pittsburgh", "neighborhood": "Strip District", "url": "https://citywinery.com/pittsburgh"}),
     ],
     "portland": [
+        ({"adapter": "rockhouse", "url": "https://mississippipizza.com/calendar/", "venue": "mississippi-pizza", "skip": "trivia|quiz|bingo|karaoke"}, {"name": "Mississippi Pizza & Atlantis Lounge", "neighborhood": "North Portland", "address": "3552 N Mississippi Ave, Portland, OR 97227", "url": "https://mississippipizza.com/"}),
+        ({"adapter": "webflow_shows", "url": "https://app.opendate.io/v/turn-turn-turn-3116?layout=iframe", "venue": "turn-turn-turn", "card": "confirm-card", "heading": "strong", "link": "app\\.opendate\\.io/e/"}, {"name": "Turn! Turn! Turn!", "neighborhood": "Northeast Portland", "address": "8 NE Killingsworth St, Portland, OR 97211", "url": "https://www.turnturnturnpdx.com/"}),
         ({"adapter": "tribe_events", "url": "https://wilfsrestaurant.com", "name": "Wilf's Restaurant & Jazz Bar", "venue": "wilfs"}, {"name": "Wilf's Restaurant & Jazz Bar", "neighborhood": "Old Town", "address": "800 NW 6th Ave, Portland, OR 97209", "url": "https://wilfsrestaurant.com/"}),
     ],
     "salt-lake-city": [
@@ -791,10 +807,14 @@ FOUND_VENUES = {
         ({"adapter": "squarespace_events", "url": "https://www.pourhouseoceanside.com/events", "venue": "pour-house-oceanside"}, {"name": "The Pour House", "neighborhood": "Oceanside", "address": "1903 S Coast Hwy, Oceanside, CA 92054", "url": "https://www.pourhouseoceanside.com/"}),
     ],
     "st-louis": [
+        ({"adapter": "rockhouse", "url": "https://oldrockhouse.com/old-rockhouse-events/", "venue": "old-rock-house", "skip": "trivia|bingo|private"}, {"name": "Old Rock House", "neighborhood": "Chouteau's Landing", "address": "1200 S 7th St, St. Louis, MO 63104", "url": "https://oldrockhouse.com/"}),
+        ({"adapter": "rockhouse", "url": "https://oldrockhouse.com/the-sovereign-events/", "venue": "the-sovereign", "skip": "trivia|bingo|private"}, {"name": "The Sovereign", "neighborhood": "Chouteau's Landing", "url": "https://oldrockhouse.com/thesovereign/"}),
+        ({"adapter": "webflow_shows", "url": "https://www.redflagstl.com/", "venue": "red-flag", "card": "uui-layout88_item w-dyn-item", "title": "uui-heading-xxsmall-2"}, {"name": "Red Flag", "neighborhood": "Midtown", "url": "https://www.redflagstl.com/"}),
         ({"adapter": "squarespace_events", "url": "https://www.popsrocks.com/concerts", "venue": "pops"}, {"name": "Pop's", "neighborhood": "Sauget, IL", "address": "1403 Mississippi Ave, Sauget, IL 62201", "url": "https://www.popsrocks.com/"}),
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/St.%20Louis/events.ics", "venue": "city-winery-st-louis", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery St. Louis", "neighborhood": "Midtown", "address": "3730 Foundry Way, St. Louis, MO 63110", "url": "https://citywinery.com/stlouis"}),
     ],
     "washington-dc": [
+        ({"adapter": "webflow_shows", "url": "https://www.pieshopdc.com/shows", "venue": "pie-shop", "card": "uui-layout88_item w-dyn-item", "title": "uui-heading-xxsmall-2"}, {"name": "Pie Shop", "neighborhood": "H Street", "address": "1339 H St NE, Washington, DC 20002", "url": "https://www.pieshopdc.com/"}),
         ({"adapter": "live_nation", "url": "https://www.tigresdelanoche.com/calendar", "venue": "tigres-de-la-noche"}, {"name": "Tigres de la Noche", "neighborhood": "Union Market", "address": "405 Morse St NE, Washington, DC 20002", "url": "https://www.tigresdelanoche.com/"}),
     ],
 }
