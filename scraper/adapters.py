@@ -2773,3 +2773,41 @@ def audienceview(source, fetch, today):
             "image": (base + image) if image and image.startswith("/") else image or None,
         })
     return events
+
+
+def event_pages(source, fetch, today):
+    """A citywide listing (Louisville Jazz Society) whose own page lists only links; each linked
+    event page carries JSON-LD with the date and the bar or club it's at. `link` is the regex for
+    event URLs. `local_time` drops a wrong "+00:00" these sites stamp on local times. Each place
+    becomes its venue, or the existing one `venue_map` names. Fetches pause a second apiece."""
+    page = fetch(source["url"])
+    links = list(dict.fromkeys(re.findall(r'href="(%s)"' % source["link"], page)))[:source.get("limit", 60)]
+    events = []
+    for number, url in enumerate(links):
+        if number:
+            time.sleep(source.get("delay", 1))
+        try:
+            detail = fetch(url)
+        except Exception:
+            continue
+        for item in json_ld_events(detail):
+            start = parse_iso(item.get("startDate"))
+            if not start or start.date() < today:
+                continue
+            if source.get("local_time"):
+                start = start.replace(tzinfo=None)
+            place = item.get("location") or {}
+            place = place[0] if isinstance(place, list) and place else place
+            name = clean_text(html.unescape(str(place.get("name") or ""))) if isinstance(place, dict) else ""
+            info = {"name": name, "address": json_ld_address(place)}
+            if not name or re.search(source.get("skip_places", r"^(tbd|tba|online|virtual)\b"), "%s %s" % (name, info["address"]), re.I):
+                continue
+            venue = next((v for pattern, v in (source.get("venue_map") or {}).items() if re.search(pattern, name, re.I)), slugify(name))
+            events.append({
+                "title": clean_text(html.unescape(item.get("name") or "")),
+                "start": start,
+                "venue": venue,
+                "venue_info": info,
+                "url": url,
+            })
+    return events
