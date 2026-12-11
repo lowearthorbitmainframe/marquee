@@ -131,12 +131,18 @@ def normalize(raw, zone):
     return event
 
 
-def remove_duplicates(events):
+def remove_duplicates(events, fill_only=()):
     """Sources can list the same show. The first source to list it wins.
-    Two listings from one source are separate shows, like an early and a late set."""
+    Two listings from one source are separate shows, like an early and a late set.
+    A `fill_only` source adds shows only on days no other source lists one at that venue,
+    for venue sites whose titles don't match Ticketmaster's ("Bethel Music 2027 Tour")."""
+    events = list(events)
+    taken = {(e["venueId"], e["start"][:10]) for e in events if e.get("source") not in fill_only}
     kept = []
     seen = {}
     for event in events:
+        if event.get("source") in fill_only and (event["venueId"], event["start"][:10]) in taken:
+            continue
         names = event["artists"] or [event["title"]]
         keys = {(event["venueId"], event["start"][:10], artist_key(name)) for name in names}
         if any(seen.get(key, event.get("source")) != event.get("source") for key in keys):
@@ -235,7 +241,8 @@ def scrape_city(city, run_enrich, budget, minutes, link_minutes=0):
     events = {k: e for k, e in events.items() if e["venueId"] in venues}
 
     upcoming = sorted(
-        remove_duplicates(e for e in events.values() if max(e["start"][:10], e.get("end", "")[:10]) >= today.isoformat()),
+        remove_duplicates((e for e in events.values() if max(e["start"][:10], e.get("end", "")[:10]) >= today.isoformat()),
+                          {source_label(s) for s in city["sources"] if s.get("fill_only")}),
         key=lambda e: (e["start"][:10], bool(e.get("timeTBA")), e["start"], e["venueId"]),
     )
 

@@ -82,6 +82,12 @@ class Helpers(unittest.TestCase):
         other_day = dict(first, start="2026-11-08T20:00:00-08:00")
         self.assertEqual(remove_duplicates([first, second, other_day]), [first, other_day])
 
+    def test_fill_only_source_skips_days_another_source_lists(self):
+        ticketmaster = {"venueId": "tower", "start": "2027-03-14T19:00:00-05:00", "artists": ["Bethel Music"], "title": "Bethel Music", "source": "app.ticketmaster.com"}
+        site = dict(ticketmaster, title="Bethel Music 2027 Tour", artists=["Bethel Music 2027 Tour"], source="tower")
+        open_day = dict(site, start="2027-03-15T19:00:00-05:00")
+        self.assertEqual(remove_duplicates([site, ticketmaster, open_day], {"tower"}), [ticketmaster, open_day])
+
     def test_early_and_late_shows_from_one_source_both_stay(self):
         early = {"venueId": "laugh-factory-hollywood", "start": "2026-11-06T19:30:00-08:00", "artists": ["Earthquake"], "title": "All-Star Comedy", "source": "laugh-factory-hollywood"}
         late = dict(early, start="2026-11-06T22:00:00-08:00")
