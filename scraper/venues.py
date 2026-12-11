@@ -679,6 +679,12 @@ CITIES = [LOS_ANGELES, BAY_AREA, SAN_DIEGO, SEATTLE, PORTLAND, LAS_VEGAS, DENVER
 # Each city gets these on top of its regional feeds. Venue names, towns and addresses come from the
 # venues' own listings where the feed carries them.
 FOUND_VENUES = {
+    "cincinnati": [
+        ({"adapter": "museum_cards", "label": "taft museum", "url": "https://www.taftmuseum.org/exhibitions/", "venue": "taft-museum-of-art", "card": "href=\"/exhibitions/", "kind": "exhibition", "skip": "give and join"}, {"name": "Taft Museum of Art", "neighborhood": "Downtown", "address": "316 Pike St, Cincinnati, OH 45202", "url": "https://www.taftmuseum.org/"}),
+    ],
+    "raleigh-durham": [
+        ({"adapter": "json_ld_exhibitions", "label": "ackland", "url": "https://events.ackland.org/events/", "venue": "ackland-art-museum", "skip": "^tour"}, {"name": "Ackland Art Museum", "neighborhood": "Chapel Hill", "address": "101 S Columbia St, Chapel Hill, NC 27514", "url": "https://ackland.org/"}),
+    ],
     "columbus": [
         ({"adapter": "museum_cards", "label": "wexner center", "url": "https://wexarts.org/exhibitions", "venue": "wexner-center-for-the-arts", "card": "href=\"/exhibitions/", "kind": "exhibition"}, {"name": "Wexner Center for the Arts", "neighborhood": "University District", "address": "1871 N High St, Columbus, OH 43210", "url": "https://wexarts.org/"}),
     ],
@@ -689,19 +695,25 @@ FOUND_VENUES = {
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["the-green-room-at-crosstown-arts-7gk6"], "venue": "the-green-room-at-crosstown-arts"}, {"name": "The Green Room at Crosstown Arts", "neighborhood": "Memphis", "address": "1350 Concourse Avenue, Memphis, Tennessee 38104", "url": "https://dice.fm/venue/the-green-room-at-crosstown-arts-7gk6"}),
     ],
     "louisville": [
+        ({"adapter": "tribe_events", "url": "https://www.speedmuseum.org/", "venue": "speed-art-museum", "name": "Speed Art Museum", "category": "museum", "skip": "drop-in tour|member"}, {"name": "Speed Art Museum", "neighborhood": "Old Louisville", "address": "2035 S Third St, Louisville, KY 40208", "url": "https://www.speedmuseum.org/"}),
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["portal-q7eo"], "venue": "portal"}, {"name": "PORTAL", "neighborhood": "Louisville", "address": "1512 Portland Avenue, Louisville, Kentucky 40203", "url": "https://dice.fm/venue/portal-q7eo"}),
     ],
     "sacramento": [
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["the-flamingo-house-xnka"], "venue": "the-flamingo-house"}, {"name": "The Flamingo House ", "neighborhood": "Sacramento", "address": "2315 K St, Sacramento, CA 95816", "url": "https://dice.fm/venue/the-flamingo-house-xnka"}),
     ],
     "orlando": [
+        ({"adapter": "tribe_events", "url": "https://omart.org/", "venue": "orlando-museum-of-art", "name": "Orlando Museum of Art", "category": "museum", "skip": "tour|gallery talks|museums on us|sketching|member"}, {"name": "Orlando Museum of Art", "neighborhood": "Loch Haven Park", "address": "2416 N Mills Ave, Orlando, FL 32803", "url": "https://omart.org/"}),
         ({"adapter": "astro_shows", "url": "https://www.tuffysmusicbox.com/events/", "venue": "tuffys-music-box", "category": "music", "skip": "dance fusion class|class$"}, {"name": "Tuffy's Music Box", "neighborhood": "Sanford", "address": "200 Myrtle Ave, Sanford, FL 32771", "url": "https://www.tuffysmusicbox.com/"}),
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["elixir-orlando-m5pr"], "venue": "elixir-orlando"}, {"name": "Elixir Orlando", "neighborhood": "Orlando", "address": "9 W Washington St, Orlando, FL 32801", "url": "https://dice.fm/venue/elixir-orlando-m5pr"}),
     ],
     "tampa-bay": [
+        ({"adapter": "museum_cards", "label": "dali exhibitions", "url": "https://thedali.org/exhibits/current-exhibitions/", "venue": "the-dali-museum", "card": "href=\"https://thedali.org/exhibit/", "kind": "exhibition"}, {"name": "The Dalí Museum", "neighborhood": "St. Petersburg", "address": "1 Dali Blvd, St. Petersburg, FL 33701", "url": "https://thedali.org/"}),
+        ({"adapter": "tribe_events", "url": "https://thedali.org/", "venue": "the-dali-museum", "name": "The Dali Museum", "category": "museum", "skip": "yoga|tour|member|sensory"}, {"name": "The Dalí Museum", "neighborhood": "St. Petersburg", "address": "1 Dali Blvd, St. Petersburg, FL 33701", "url": "https://thedali.org/"}),
+        ({"adapter": "tribe_events", "url": "https://tampamuseum.org/", "venue": "tampa-museum-of-art", "name": "Tampa Museum of Art", "category": "museum", "skip": "gallery chats|drawing|ceramics|sketch|museums on us|study|class|member|camp|workshop|teens?|youth|educators?"}, {"name": "Tampa Museum of Art", "neighborhood": "Downtown Tampa", "address": "120 W Gasparilla Plaza, Tampa, FL 33602", "url": "https://tampamuseum.org/"}),
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["armature-works-riverfront-nver5"], "venue": "armature-works-riverfront"}, {"name": "Armature Works Riverfront", "neighborhood": "Tampa", "address": "1910 North Ola Avenue, Tampa, Florida 33603", "url": "https://dice.fm/venue/armature-works-riverfront-nver5"}),
     ],
     "boise": [
+        ({"adapter": "museum_cards", "label": "boise art museum", "url": "https://boiseartmuseum.org/exhibitions/", "venue": "boise-art-museum", "card": "href=\"https://boiseartmuseum.org/exhibition/", "kind": "exhibition"}, {"name": "Boise Art Museum", "neighborhood": "Julia Davis Park", "address": "670 Julia Davis Dr, Boise, ID 83702", "url": "https://boiseartmuseum.org/"}),
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["visual-arts-collective-3rdp"], "venue": "visual-arts-collective"}, {"name": "Visual Arts Collective", "neighborhood": "Garden City", "address": "3638 North Osage Street, Garden City, Idaho 83714", "url": "https://dice.fm/venue/visual-arts-collective-3rdp"}),
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["the-shredder-5m5y"], "venue": "the-shredder"}, {"name": "The Shredder ", "neighborhood": "Boise", "address": "430 South 10th Street, Boise, Idaho 83702", "url": "https://dice.fm/venue/the-shredder-5m5y"}),
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["julia-davis-park-5mnl"], "venue": "julia-davis-park"}, {"name": "Julia Davis Park", "neighborhood": "Boise", "address": "Julia Davis Park, 700 S Capitol Blvd, Boise, Idaho 83702", "url": "https://dice.fm/venue/julia-davis-park-5mnl"}),
@@ -728,6 +740,7 @@ FOUND_VENUES = {
         ({"adapter": "venuepilot", "accounts": [1228], "venue": "ashkenaz", "site": "https://www.ashkenaz.com/", "url": "https://www.ashkenaz.com/"}, {"name": "Ashkenaz Music & Dance Community Center", "neighborhood": "Berkeley", "address": "1317 San Pablo Ave, Berkeley, CA 94702", "url": "https://www.ashkenaz.com/"}),
     ],
     "san-antonio": [
+        ({"adapter": "museum_cards", "label": "san antonio museum of art", "url": "https://www.samuseum.org/artwork/exhibitions/", "venue": "san-antonio-museum-of-art", "card": "href=\"/artwork/exhibition/", "kind": "exhibition"}, {"name": "San Antonio Museum of Art", "neighborhood": "Museum Reach", "address": "200 W Jones Ave, San Antonio, TX 78215", "url": "https://www.samuseum.org/"}),
         ({"adapter": "tribe_events", "url": "https://brauntex.org", "name": "Brauntex Theatre", "venue": "brauntex-theatre"}, {"name": "Brauntex Theatre", "neighborhood": "New Braunfels", "address": "290 W San Antonio St, New Braunfels, TX", "url": "https://brauntex.org/"}),
         ({"adapter": "turntable", "url": "https://jazztx.turntabletickets.com", "venue": "jazz-tx", "category": "music"}, {"name": "Jazz TX", "neighborhood": "Pearl District", "address": "312 Pearl Pkwy, Bldg 6, Suite 6001, San Antonio, TX 78215", "url": "https://jazztx.com/"}),
     ],
@@ -763,6 +776,7 @@ FOUND_VENUES = {
         ({"adapter": "tribe_events", "url": "https://gruenehall.com", "name": "Gruene Hall", "venue": "gruene-hall"}, {"name": "Gruene Hall", "neighborhood": "New Braunfels", "address": "1281 Gruene Rd, New Braunfels, TX 78130", "url": "https://gruenehall.com/"}),
     ],
     "baltimore": [
+        ({"adapter": "museum_cards", "label": "lewis museum", "url": "https://www.lewismuseum.org/exhibition/", "venue": "reginald-f-lewis-museum", "card": "href=\"https://www.lewismuseum.org/exhibition/", "kind": "exhibition"}, {"name": "Reginald F. Lewis Museum", "neighborhood": "Jonestown", "address": "830 E Pratt St, Baltimore, MD 21202", "url": "https://www.lewismuseum.org/"}),
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["the-worthington-92887"], "venue": "the-worthington"}, {"name": "The Worthington", "neighborhood": "Baltimore", "address": "2900 O'donnell Street, Baltimore, Maryland 21224", "url": "https://dice.fm/venue/the-worthington-92887"}),
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["metro-baltimore-xaya"], "venue": "metro-baltimore"}, {"name": "Metro Baltimore", "neighborhood": "Baltimore", "address": "1700 North Charles Street, Baltimore, Maryland 21201", "url": "https://dice.fm/venue/metro-baltimore-xaya"}),
         ({"adapter": "live_nation", "url": "https://www.the8x10.com/", "venue": "the-8x10"}, {"name": "The 8x10", "neighborhood": "Federal Hill", "address": "10 E Cross St, Baltimore, MD 21230", "url": "https://www.the8x10.com/"}),
@@ -840,6 +854,7 @@ FOUND_VENUES = {
         ({"adapter": "ticketweb_plugin", "url": "https://www.diamondbackmusichall.com/", "venue": "diamondback-music-hall"}, {"name": "Diamondback Music Hall", "neighborhood": "Belleville", "address": "49345 S I-94 Service Dr, Belleville, MI 48111", "url": "https://www.diamondbackmusichall.com/"}),
     ],
     "indianapolis": [
+        ({"adapter": "museum_cards", "label": "indiana state museum", "url": "https://www.indianamuseum.org/things-to-do/events/", "venue": "indiana-state-museum", "card": "href=\"https://www.indianamuseum.org/event/"}, {"name": "Indiana State Museum", "neighborhood": "White River State Park", "address": "650 W Washington St, Indianapolis, IN 46204", "url": "https://www.indianamuseum.org/"}),
         ({"adapter": "webflow_shows", "url": "https://buskirkchumley.org/events/", "venue": "buskirk-chumley", "card": "class=\"tile\"", "link": "buskirkchumley\\.org/events/[a-z]", "title_in_link": True}, {"name": "Buskirk-Chumley Theater", "neighborhood": "Bloomington", "address": "114 E Kirkwood Ave, Bloomington, IN 47408", "url": "https://buskirkchumley.org/"}),
         ({"adapter": "live_nation", "url": "https://www.comedyattic.com/", "category": "comedy", "venue": "the-comedy-attic"}, {"name": "The Comedy Attic", "neighborhood": "Bloomington", "address": "123 S Walnut St, Bloomington, IN 47404", "url": "https://www.comedyattic.com/"}),
         ({"adapter": "squarespace_events", "url": "https://www.blackcirclebrewing.com/events", "venue": "black-circle-brewing"}, {"name": "Black Circle Brewing Co.", "neighborhood": "Meridian-Kessler", "address": "2201 E 46th St, Indianapolis, IN 46205", "url": "https://www.blackcirclebrewing.com/"}),
@@ -867,6 +882,7 @@ FOUND_VENUES = {
         ({"adapter": "tribe_events", "url": "https://medinaentertainment.com", "name": "Medina Entertainment Center", "venue": "medina-entertainment-center"}, {"name": "Medina Entertainment Center", "neighborhood": "Medina", "address": "500 MN-55, Medina, MN 55340", "url": "https://medinaentertainment.com/"}),
     ],
     "nashville": [
+        ({"adapter": "tribe_events", "url": "https://www.nmaam.org/", "venue": "nmaam", "name": "National Museum of African American Music", "category": "museum", "skip": "free wednesdays|pilates|toy drive|tiny beatz|member"}, {"name": "National Museum of African American Music", "neighborhood": "Downtown", "address": "510 Broadway, Nashville, TN 37203", "url": "https://www.nmaam.org/"}),
         ({"adapter": "webflow_shows", "url": "https://www.drkmttrcollective.com/shows", "venue": "drkmttr", "card": "class=\"event\"", "title": "event__title", "link": "app\\.opendate\\.io/e/", "skip": "bingo"}, {"name": "DRKMTTR", "neighborhood": "Wedgewood-Houston", "url": "https://www.drkmttrcollective.com/"}),
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/Nashville/events.ics", "venue": "city-winery-nashville", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery Nashville", "neighborhood": "Downtown", "address": "609 Lafayette St, Nashville, TN 37203", "url": "https://citywinery.com/nashville"}),
     ],
@@ -890,6 +906,7 @@ FOUND_VENUES = {
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/New%20York%20City/events.ics", "venue": "city-winery-new-york", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery New York", "neighborhood": "Pier 57", "address": "25 11th Ave, New York, NY 10011", "url": "https://citywinery.com/newyork"}),
     ],
     "oklahoma-city": [
+        ({"adapter": "museum_cards", "label": "okcmoa", "url": "https://www.okcmoa.com/current-exhibitions/", "venue": "oklahoma-city-museum-of-art", "card": "href=\"https://www.okcmoa.com/visit/events/", "kind": "exhibition"}, {"name": "Oklahoma City Museum of Art", "neighborhood": "Arts District", "address": "415 Couch Dr, Oklahoma City, OK 73102", "url": "https://www.okcmoa.com/"}),
         ({"adapter": "prekindle", "url": "https://www.prekindle.com/events/resonant-head", "venue": "resonant-head"}, {"name": "Resonant Head", "neighborhood": "Capitol Hill", "url": "https://www.resonanthead.com/"}),
         ({"adapter": "live_nation", "url": "https://www.gradys66pub.com/", "venue": "gradys-66-pub", "local_times": True}, {"name": "Grady's 66 Pub", "neighborhood": "Yukon", "address": "444 W Main St, Yukon, OK 73099", "url": "https://www.gradys66pub.com/"}),
         ({"adapter": "wix_events", "url": "https://www.bluedoorokc.com/shows", "venue": "the-blue-door"}, {"name": "The Blue Door", "neighborhood": "Uptown", "address": "2805 N McKinley Ave, Oklahoma City, OK 73106", "url": "https://www.bluedoorokc.com/"}),
@@ -925,6 +942,8 @@ FOUND_VENUES = {
         ({"adapter": "tribe_events", "url": "https://wilfsrestaurant.com", "name": "Wilf's Restaurant & Jazz Bar", "venue": "wilfs"}, {"name": "Wilf's Restaurant & Jazz Bar", "neighborhood": "Old Town", "address": "800 NW 6th Ave, Portland, OR 97209", "url": "https://wilfsrestaurant.com/"}),
     ],
     "salt-lake-city": [
+        ({"adapter": "museum_cards", "label": "utah moca", "url": "https://utahmoca.org/exhibitions/", "venue": "utah-moca", "card": "href=\"https://utahmoca.org/exhibition/", "kind": "exhibition"}, {"name": "Utah Museum of Contemporary Art", "neighborhood": "Downtown", "address": "20 S West Temple, Salt Lake City, UT 84101", "url": "https://utahmoca.org/"}),
+        ({"adapter": "tribe_events", "url": "https://umfa.utah.edu/", "venue": "utah-museum-of-fine-arts", "name": "Utah Museum of Fine Arts", "category": "museum", "skip": "once upon|pilates|kumihimo|creative aging|families|member|educators?"}, {"name": "Utah Museum of Fine Arts", "neighborhood": "University of Utah", "address": "410 Campus Center Dr, Salt Lake City, UT 84112", "url": "https://umfa.utah.edu/"}),
         ({"adapter": "tribe_events", "url": "https://aceshighsaloon.com", "name": "Aces High Saloon", "venue": "aces-high-saloon"}, {"name": "Aces High Saloon", "neighborhood": "South Salt Lake", "address": "1588 S State St, Salt Lake City, UT 84115", "url": "https://aceshighsaloon.com/"}),
     ],
     "san-diego": [
@@ -947,6 +966,7 @@ FOUND_VENUES = {
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/St.%20Louis/events.ics", "venue": "city-winery-st-louis", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery St. Louis", "neighborhood": "Midtown", "address": "3730 Foundry Way, St. Louis, MO 63110", "url": "https://citywinery.com/stlouis"}),
     ],
     "washington-dc": [
+        ({"adapter": "museum_cards", "label": "phillips collection", "url": "https://www.phillipscollection.org/events", "venue": "the-phillips-collection", "card": "class=\"card flex-layout__item"}, {"name": "The Phillips Collection", "neighborhood": "Dupont Circle", "address": "1600 21st St NW, Washington, DC 20009", "url": "https://www.phillipscollection.org/"}),
         ({"adapter": "webflow_shows", "url": "https://www.pieshopdc.com/shows", "venue": "pie-shop", "card": "uui-layout88_item w-dyn-item", "title": "uui-heading-xxsmall-2"}, {"name": "Pie Shop", "neighborhood": "H Street", "address": "1339 H St NE, Washington, DC 20002", "url": "https://www.pieshopdc.com/"}),
         ({"adapter": "live_nation", "url": "https://www.tigresdelanoche.com/calendar", "venue": "tigres-de-la-noche"}, {"name": "Tigres de la Noche", "neighborhood": "Union Market", "address": "405 Morse St NE, Washington, DC 20002", "url": "https://www.tigresdelanoche.com/"}),
     ],
