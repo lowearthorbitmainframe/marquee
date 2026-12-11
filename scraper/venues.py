@@ -692,6 +692,7 @@ FOUND_VENUES = {
         ({"adapter": "tribe_events", "url": "https://mam.org/events", "venue": "milwaukee-art-museum", "name": "Milwaukee Art Museum", "category": "museum", "skip": "drop-in|story time|artpack|special museum hours|yoga|holiday marketplace|\\btours?\\b|members"}, {"name": "Milwaukee Art Museum", "neighborhood": "Lakefront", "address": "700 N Art Museum Dr, Milwaukee, WI 53202", "url": "https://mam.org/"}),
     ],
     "memphis": [
+        ({"adapter": "ical_feed", "label": "artsmemphis calendar", "url": "https://timelyapp.time.ly/api/calendars/54733263/export?format=ics&target=copy", "venue": "artsmemphis-calendar", "by_location": True, "category": "other", "venue_map": {"^orpheum": "the-orpheum-theatre-memphis", "^halloran": "halloran-centre-at-the-orpheum-theatre-memphis", "^cannon center": "cannon-center-for-the-performing-arts", "^fedexforum": "fedexforum", "^reformation memphis": "reformation-memphis", "^artsmemphis$": "artsmemphis-calendar"}, "categories": [["exhibition|visual arts", "museum"], ["theatre|dance|literary", "theater"], ["film", "film"], ["music", "music"], ["performing arts", "theater"]], "skip": "^register:|class(es)?\\b|camp\\b|audition|workshop|memphis artist series|lessons|figure drawing|caterpillar club|project grow|repair days|market\\b|\\bclub\\b|ages \\d|mini masters|munch and learn|toddler"}, None),
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["the-green-room-at-crosstown-arts-7gk6"], "venue": "the-green-room-at-crosstown-arts"}, {"name": "The Green Room at Crosstown Arts", "neighborhood": "Memphis", "address": "1350 Concourse Avenue, Memphis, Tennessee 38104", "url": "https://dice.fm/venue/the-green-room-at-crosstown-arts-7gk6"}),
     ],
     "louisville": [
@@ -699,6 +700,7 @@ FOUND_VENUES = {
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["portal-q7eo"], "venue": "portal"}, {"name": "PORTAL", "neighborhood": "Louisville", "address": "1512 Portland Avenue, Louisville, Kentucky 40203", "url": "https://dice.fm/venue/portal-q7eo"}),
     ],
     "sacramento": [
+        ({"adapter": "artsopolis", "label": "sacramento365 museums", "url": "https://sacramento365.com/categories/museums/", "venue": "sacramento365-museums", "category": "museum", "skip": "tiny tot|sensory|\\bplay\\b|toddler|storytime|story time|camp\\b|member"}, None),
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["the-flamingo-house-xnka"], "venue": "the-flamingo-house"}, {"name": "The Flamingo House ", "neighborhood": "Sacramento", "address": "2315 K St, Sacramento, CA 95816", "url": "https://dice.fm/venue/the-flamingo-house-xnka"}),
     ],
     "orlando": [
@@ -979,7 +981,8 @@ for city in CITIES:
     found = FOUND_VENUES.get(city["id"], [])
     city["sources"][:0] = [source for source, _ in found]
     for source, info in found:
-        city["venues"].setdefault(source["venue"], info)
+        if info:  # a citywide calendar (ARTSmemphis, Sacramento365) names each event's venue itself
+            city["venues"].setdefault(source["venue"], info)
 
 # Fever (feverup.com): music, comedy, theater and dance, Candlelight included. Listed after
 # Ticketmaster so its listing wins when both have the same show. Columbus has no Fever page.

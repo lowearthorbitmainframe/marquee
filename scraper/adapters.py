@@ -2054,6 +2054,55 @@ def month_grid(source, fetch, today):
     return events
 
 
+def artsopolis(source, fetch, today):
+    """Arts calendars built on Artsopolis (Sacramento365). A category page lists each event's
+    title, venue and dates ("Nov 13 - Dec 15", or one date); a run of days is an exhibition.
+    The site asks for five seconds between requests."""
+    events = []
+    url = source["url"]
+    for page in range(source.get("pages", 3)):
+        text = fetch(url)
+        for card in text.split('<div class="card-inner">')[1:]:
+            link = re.search(r'href="(https://[^"]+/event/[^"]+)"', card)
+            title = re.search(r'class="ev-tt"[^>]*>(.*?)</span>', card, re.S)
+            venue = re.search(r"class='venue-event[^']*'>.*?<a[^>]*>(.*?)</a>", card, re.S)
+            span = re.search(r'class="md">(.*?)</div>', card, re.S)
+            nxt = re.search(r'class="item">([^<]+)<', card)
+            if not (link and title and venue and (span or nxt)):
+                continue
+            place = clean_text(html.unescape(venue.group(1)))
+            name = place.rsplit(",", 1)[0].strip() if "," in place else place
+            base = {
+                "venue": (source.get("venue_map") or {}).get(slugify(name), slugify(name)),
+                "venue_info": {"name": name, "address": place},
+                "title": clean_text(html.unescape(re.sub(r"<[^>]+>", "", title.group(1)))),
+                "url": link.group(1),
+                "ticket_url": link.group(1),
+            }
+            dates = clean_text(html.unescape(span.group(1))).replace("\xa0", " ") if span else ""
+            if " - " in dates:
+                first, last = [parse_day_text(d.strip(), today) for d in dates.split(" - ", 1)]
+                if first and last and first > last:
+                    first = date(first.year - 1, first.month, first.day)
+                if last and last >= today and not any(e["url"] == base["url"] for e in events):
+                    events.append(dict(base, start=datetime.combine(first or today, datetime.min.time()),
+                                       end=last, exhibition=True))
+                continue
+            when = re.match(r"([A-Z][a-z]{2} \d{1,2}, \d{4})(?: at (\d{1,2}:\d{2}\s*[ap]m))?", clean_text(nxt.group(1))) if nxt else None
+            if when:
+                day = datetime.strptime(when.group(1), "%b %d, %Y")
+                clock = parse_clock(when.group(2)) if when.group(2) else None
+                start = combine(day.date(), clock) if clock else day
+                if not any(e["url"] == base["url"] and e["start"] == start for e in events):
+                    events.append(dict(base, start=start))
+        more = re.search(r'href="([^"]+/page/%d/)"' % (page + 2), text)
+        if not more:
+            break
+        url = more.group(1)
+        time.sleep(5)
+    return events
+
+
 def ical_time(key, value):
     """One iCalendar date or date-time, with its TZID if it has one. A plain date comes back as
     midnight, which the app shows as "Time TBA"."""
@@ -2193,21 +2242,50 @@ def ical_feed(source, fetch, today):
                     start = start.replace(hour=hour, minute=minute)
                     title = title[:clock.start()].rstrip(" .,-")
         url = fields.get("URL", ("", ""))[1] or None
+        place = ical_place(source, fields)
+        if place is None:
+            continue
+        labels = fields.get("CATEGORIES", ("", ""))[1]
+        category = next((c for pattern, c in source.get("categories", []) if re.search(pattern, labels, re.I)), None)
+        extra = {"category": category} if category else {}
+        rule = fields.get("RRULE", ("", ""))[1]
+        until = re.search(r"UNTIL=(\d{8})", rule)
+        if category == "museum" and until and re.search(r"FREQ=(DAILY|WEEKLY)", rule):
+            # A show on view every day is one exhibition, not a listing per day.
+            end = datetime.strptime(until.group(1), "%Y%m%d").date()
+            if end >= today:
+                events.append(dict(place, title=title, start=start, end=end, exhibition=True,
+                                   url=url, ticket_url=url, **extra))
+            continue
         if "RRULE" in fields and "RECURRENCE-ID" not in fields:
             skipped = skipped | moved.get(fields.get("UID", ("", ""))[1], set())
-            dates = ical_repeats(start, fields["RRULE"][1], skipped, today, last)
+            dates = ical_repeats(start, rule, skipped, today, last)
             starts = [start.replace(year=d.year, month=d.month, day=d.day) for d in dates]
         else:
             starts = [start]
         for moment in starts:
-            events.append({
-                "venue": source["venue"],
-                "title": title,
-                "start": moment,
-                "url": url,
-                "ticket_url": url,
-            })
+            if moment.date() >= today:  # past entries would only add venues with nothing on
+                events.append(dict(place, title=title, start=moment, url=url, ticket_url=url, **extra))
     return events
+
+
+def ical_place(source, fields):
+    """Where an entry happens. A one-room feed names its venue; a citywide arts calendar
+    (ARTSmemphis) gives each entry's place as "Orpheum Theatre @ 203 S. Main Street, Memphis".
+    "venue_map" points names the app already knows at their venue; unnamed places are skipped."""
+    if not source.get("by_location"):
+        return {"venue": source["venue"]}
+    location = fields.get("LOCATION", ("", ""))[1].replace("\\,", ",").replace("\\;", ";")
+    name, _, address = location.partition(" @ ")
+    name = clean_text(html.unescape(name.split(",")[0] if not address else name))
+    if not name or re.search(source.get("skip_places", r"^(tbd|tba|to be determined|online|virtual)\b"), name, re.I):
+        return None
+    address = clean_text(address.replace(", United States", "")) or None
+    info = {"name": name, "address": address}
+    for pattern, venue in (source.get("venue_map") or {}).items():
+        if re.search(pattern, name, re.I):
+            return {"venue": venue, "venue_info": info}
+    return {"venue": slugify(name), "venue_info": info}
 
 
 def thundertix(source, fetch, today):
