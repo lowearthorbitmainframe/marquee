@@ -720,6 +720,7 @@ FOUND_VENUES = {
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["hap-hap-lounge-2nva"], "venue": "hap-hap-lounge"}, {"name": "Hap Hap Lounge", "neighborhood": "Boise", "address": "722 West Broad Street Second Floor, Boise, Idaho 83702", "url": "https://dice.fm/venue/hap-hap-lounge-2nva"}),
     ],
     "phoenix": [
+        ({"adapter": "json_ld_exhibitions", "label": "asu art museum", "url": "https://asuartmuseum.org/exhibitions-and-events/exhibitions/", "venue": "asu-art-museum"}, {"name": "ASU Art Museum", "neighborhood": "Tempe", "address": "51 E 10th St, Tempe, AZ 85281", "url": "https://asuartmuseum.org/"}),
         ({"adapter": "tribe_events", "url": "https://mim.org/", "venue": "musical-instrument-museum", "name": "Musical Instrument Museum", "category": "music", "skip": "mimkids|\\btours?\\b|members|closed|^experience |workshop|class\\b"}, {"name": "Musical Instrument Museum", "neighborhood": "North Phoenix", "address": "4725 E Mayo Blvd, Phoenix, AZ 85050", "url": "https://mim.org/"}),
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["skysill-rooftop-lounge---the-westin-tempe-dkn6o"], "venue": "skysill-rooftop-lounge-the-westin-tempe"}, {"name": "Skysill Rooftop Lounge - The Westin Tempe", "neighborhood": "Tempe", "address": "11 East 7th Street, Tempe, Arizona 85281", "url": "https://dice.fm/venue/skysill-rooftop-lounge---the-westin-tempe-dkn6o"}),
     ],
@@ -824,6 +825,7 @@ FOUND_VENUES = {
         ({"adapter": "tribe_events", "url": "https://www.wolsteincenter.com", "name": "Wolstein Center", "venue": "wolstein-center", "skip": "commencement|graduation"}, {"name": "Wolstein Center", "neighborhood": "Downtown", "address": "2000 Prospect Ave E, Cleveland, OH 44115", "url": "https://www.wolsteincenter.com/"}),
     ],
     "dallas": [
+        ({"adapter": "tribe_events", "url": "https://meadowsmuseumdallas.org/", "venue": "meadows-museum", "name": "Meadows Museum", "category": "museum", "skip": "tour|member|sensory|children"}, {"name": "Meadows Museum", "neighborhood": "University Park", "address": "5900 Bishop Blvd, Dallas, TX 75205", "url": "https://meadowsmuseumdallas.org/"}),
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["shyboy-hi-fi-oeobm"], "venue": "shyboy-hi-fi"}, {"name": "SHYBOY HI FI", "neighborhood": "Dallas", "address": "1313 Main Street, Dallas, Texas 75202", "url": "https://dice.fm/venue/shyboy-hi-fi-oeobm"}),
         ({"adapter": "turntable", "url": "https://scat.turntabletickets.com", "venue": "scat-jazz-lounge", "category": "music"}, {"name": "Scat Jazz Lounge", "neighborhood": "Downtown Fort Worth", "address": "111 W 4th St #11, Fort Worth, TX 76102", "url": "https://www.scatjazzlounge.com/"}),
         ({"adapter": "prekindle", "url": "https://www.prekindle.com/events/poordavidspub", "venue": "poor-davids-pub"}, {"name": "Poor David's Pub", "neighborhood": "The Cedars", "url": "https://poordavidspub.com/"}),
@@ -873,6 +875,7 @@ FOUND_VENUES = {
         ({"adapter": "tribe_events", "url": "https://artsgarage.org", "name": "Arts Garage", "venue": "arts-garage"}, {"name": "Arts Garage", "neighborhood": "Delray Beach", "address": "94 NE 2nd Ave, Delray Beach, FL 33444", "url": "https://artsgarage.org/"}),
     ],
     "minneapolis": [
+        ({"adapter": "museum_cards", "label": "walker exhibitions", "url": "https://www.walkerart.org/exhibitions/", "venue": "walker-art-center", "card": "href=\"https://www.walkerart.org/whats-on/", "kind": "exhibition"}, {"name": "Walker Art Center", "neighborhood": "Lowry Hill", "address": "725 Vineland Pl, Minneapolis, MN 55403", "url": "https://walkerart.org/"}),
         ({"adapter": "squarespace_events", "url": "https://hellskitcheninc.com/new-events", "venue": "hells-kitchen", "category": "music", "skip": "^closed|private event"}, {"name": "Hell's Kitchen", "neighborhood": "Downtown", "address": "80 S 9th St, Minneapolis, MN 55402", "url": "https://hellskitcheninc.com/"}),
         ({"adapter": "squarespace_events", "url": "https://www.berlinmpls.com/calendar", "venue": "berlin-minneapolis", "category": "music", "skip": "^closed|private event"}, {"name": "Berlin", "neighborhood": "North Loop", "address": "204 N 1st St, Minneapolis, MN 55401", "url": "https://www.berlinmpls.com/"}),
         ({"adapter": "turntable", "url": "https://icehouse.turntabletickets.com", "venue": "icehouse", "category": "music"}, {"name": "Icehouse", "neighborhood": "Whittier", "address": "2528 Nicollet Ave S, Minneapolis, MN 55404", "url": "https://www.icehousempls.com/"}),
