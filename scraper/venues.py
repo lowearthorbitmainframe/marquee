@@ -679,6 +679,11 @@ CITIES = [LOS_ANGELES, BAY_AREA, SAN_DIEGO, SEATTLE, PORTLAND, LAS_VEGAS, DENVER
 # Each city gets these on top of its regional feeds. Venue names, towns and addresses come from the
 # venues' own listings where the feed carries them.
 FOUND_VENUES = {
+    "los-angeles": [
+        ({"adapter": "laugh_factory", "url": "https://www.laughfactory.com/covina", "venue": "laugh-factory-covina", "category": "comedy"}, {"name": "Laugh Factory Covina", "neighborhood": "Covina", "address": "104 N Citrus Ave, Covina, CA 91723", "url": "https://www.laughfactory.com/covina"}),
+        ({"adapter": "laugh_factory", "url": "https://www.laughfactory.com/long-beach", "venue": "laugh-factory-long-beach", "category": "comedy"}, {"name": "Laugh Factory Long Beach", "neighborhood": "Long Beach", "address": "151 S Pine Ave, Long Beach, CA 90802", "url": "https://www.laughfactory.com/long-beach"}),
+        ({"adapter": "improv", "url": "https://improv.com/ontario/calendar/", "venue": "ontario-improv", "category": "comedy"}, {"name": "Ontario Improv", "neighborhood": "Ontario", "address": "4555 Mills Circle, Ontario, CA 91764", "url": "https://improv.com/ontario/"}),
+    ],
     "las-vegas": [
         ({"adapter": "tribe_events", "url": "https://thespacelv.com", "venue": "the-space-lv", "name": "The Space"}, {"name": "The Space", "neighborhood": "Chinatown", "address": "3460 Cavaretta Ct, Las Vegas, NV 89103", "url": "https://thespacelv.com/"}),
     ],
