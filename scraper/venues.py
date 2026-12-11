@@ -728,6 +728,12 @@ FOUND_VENUES = {
         ({"adapter": "prekindle", "url": "https://www.prekindle.com/events/oldquarteracousticcafe", "venue": "old-quarter-acoustic-cafe"}, {"name": "Old Quarter Acoustic Cafe", "neighborhood": "Galveston", "url": "https://oldquarteracousticcafe.com/"}),
     ],
     "atlanta": [
+        ({"adapter": "eventbrite_organizer", "url": "https://www.eventbrite.com/o/madlife-stage-studios-23372120571", "venue": "madlife-stage-and-studios", "category": "music"}, {"name": "MadLife Stage & Studios", "neighborhood": "Woodstock", "address": "8722 Main St, Woodstock, GA 30188", "url": "https://www.madlifestageandstudios.com/"}),
+        ({"adapter": "month_grid", "url": "https://529atlanta.com/calendar/", "venue": "529", "category": "music"}, {"name": "529", "neighborhood": "East Atlanta Village", "address": "529 Flat Shoals Ave SE, Atlanta, GA 30316", "url": "https://529atlanta.com/"}),
+        ({"adapter": "squarespace_events", "url": "https://redlightcafe.com/events", "venue": "red-light-cafe"}, {"name": "Red Light Cafe", "neighborhood": "Little Five Points", "address": "437 Moreland Ave NE, Atlanta, GA 30307", "url": "https://redlightcafe.com/"}),
+        ({"adapter": "tribe_events", "url": "https://www.punchline.com/", "venue": "the-punchline", "name": "The Punchline", "category": "comedy"}, {"name": "The Punchline", "neighborhood": "Buckhead", "address": "3652 Roswell Rd NE, Atlanta, GA", "url": "https://www.punchline.com/"}),
+        ({"adapter": "tribe_events", "url": "https://www.wholeworldtheatre.com/", "venue": "whole-world-improv-theatre", "name": "Whole World Improv Theatre", "category": "comedy"}, {"name": "Whole World Improv Theatre", "neighborhood": "Midtown", "address": "1216 Spring St NW, Atlanta, GA 30309", "url": "https://www.wholeworldtheatre.com/"}),
+        ({"adapter": "tribe_events", "url": "https://laughingskulllounge.com/", "venue": "laughing-skull-lounge", "name": "Laughing Skull Lounge", "category": "comedy"}, {"name": "Laughing Skull Lounge", "neighborhood": "Midtown", "address": "878 Peachtree St NE, Atlanta, GA 30309", "url": "https://laughingskulllounge.com/"}),
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/Atlanta/events.ics", "venue": "city-winery-atlanta", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery Atlanta", "neighborhood": "Old Fourth Ward", "address": "650 North Ave NE, Atlanta, GA 30308", "url": "https://citywinery.com/atlanta"}),
     ],
     "austin": [

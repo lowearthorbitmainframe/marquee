@@ -749,7 +749,8 @@ def squarespace_events(source, fetch, today):
     data = json.loads(fetch(source["url"] + "?format=json"))
     base = "{0.scheme}://{0.netloc}".format(urllib.parse.urlsplit(source["url"]))
     events = []
-    for item in data.get("upcoming") or []:
+    # An events page set to list newest first (Red Light Cafe) puts its shows under "items".
+    for item in data.get("upcoming") or [i for i in data.get("items") or [] if i.get("startDate")]:
         names = []
         for tag in item.get("tags") or []:
             if not re.search(r"\b(19|20)\d\d\b", tag):
@@ -2015,6 +2016,41 @@ def wp_event_manager(source, fetch, today):
             "ticket_url": link.group(1),
             "image": image.group(1) if image else None,
         })
+    return events
+
+
+def month_grid(source, fetch, today):
+    """A calendar drawn as month tables (529 in Atlanta): a "December 2026" heading, then cells
+    holding the day of the month and each show's headliner and support. No times are given."""
+    events = []
+    page = fetch(source["url"])
+    parts = re.split(r"<h[1-4][^>]*>\s*([A-Z][a-z]+ \d{4})\s*</h[1-4]>", page)
+    for month, body in zip(parts[1::2], parts[2::2]):
+        try:
+            first = datetime.strptime(month, "%B %Y")
+        except ValueError:
+            continue
+        for cell in body.split("<td")[1:]:
+            day = re.search(r'day-of-month">(\d{1,2})<', cell)
+            if not day:
+                continue
+            for item in cell.split('class="event-item"')[1:]:
+                headliners = [clean_text(h) for h in re.findall(r'class="headliner">(.*?)</div>', item, re.S)]
+                if not headliners:
+                    continue  # nights given only as a poster (karaoke, dance parties)
+                support = [clean_text(b) for b in re.findall(r"<span>([^<,]+)</span>", item.split('class="bands"')[-1]) if b.strip()] if 'class="bands"' in item else []
+                link = re.search(r'<a href="([^"]+)"', item)
+                tickets = re.search(r'href="([^"]+)" class="fl-button"', item)
+                image = re.search(r"background-image: url\(([^)]+)\)", item)
+                events.append({
+                    "venue": source["venue"],
+                    "title": " / ".join(headliners),
+                    "artists": headliners + support,
+                    "start": first.replace(day=int(day.group(1))),
+                    "url": link.group(1) if link else source["url"],
+                    "ticket_url": tickets.group(1).replace("%20", "").strip() if tickets else None,
+                    "image": image.group(1) if image else None,
+                })
     return events
 
 
