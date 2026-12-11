@@ -679,6 +679,12 @@ CITIES = [LOS_ANGELES, BAY_AREA, SAN_DIEGO, SEATTLE, PORTLAND, LAS_VEGAS, DENVER
 # Each city gets these on top of its regional feeds. Venue names, towns and addresses come from the
 # venues' own listings where the feed carries them.
 FOUND_VENUES = {
+    "columbus": [
+        ({"adapter": "museum_cards", "label": "wexner center", "url": "https://wexarts.org/exhibitions", "venue": "wexner-center-for-the-arts", "card": "href=\"/exhibitions/", "kind": "exhibition"}, {"name": "Wexner Center for the Arts", "neighborhood": "University District", "address": "1871 N High St, Columbus, OH 43210", "url": "https://wexarts.org/"}),
+    ],
+    "milwaukee": [
+        ({"adapter": "tribe_events", "url": "https://mam.org/events", "venue": "milwaukee-art-museum", "name": "Milwaukee Art Museum", "category": "museum", "skip": "drop-in|story time|artpack|special museum hours|yoga|holiday marketplace|\\btours?\\b|members"}, {"name": "Milwaukee Art Museum", "neighborhood": "Lakefront", "address": "700 N Art Museum Dr, Milwaukee, WI 53202", "url": "https://mam.org/"}),
+    ],
     "memphis": [
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["the-green-room-at-crosstown-arts-7gk6"], "venue": "the-green-room-at-crosstown-arts"}, {"name": "The Green Room at Crosstown Arts", "neighborhood": "Memphis", "address": "1350 Concourse Avenue, Memphis, Tennessee 38104", "url": "https://dice.fm/venue/the-green-room-at-crosstown-arts-7gk6"}),
     ],
@@ -717,6 +723,7 @@ FOUND_VENUES = {
         ({"adapter": "seatengine", "url": "https://www-tacomacomedyclub-com.seatengine.com/events", "venue": "tacoma-comedy-club", "category": "comedy"}, {"name": "Tacoma Comedy Club", "neighborhood": "Tacoma", "address": "933 Market St, Tacoma, WA 98402", "url": "https://www.tacomacomedyclub.com/"}),
     ],
     "bay-area": [
+        ({"adapter": "museum_cards", "label": "sfmoma", "url": "https://www.sfmoma.org/exhibitions/", "venue": "sfmoma", "card": "href=\"https://www.sfmoma.org/exhibition/", "kind": "exhibition"}, {"name": "SFMOMA", "neighborhood": "SoMa", "address": "151 Third St, San Francisco, CA 94103", "url": "https://www.sfmoma.org/"}),
         ({"adapter": "venuepilot", "accounts": [1228], "venue": "ashkenaz", "site": "https://www.ashkenaz.com/", "url": "https://www.ashkenaz.com/"}, {"name": "Ashkenaz Music & Dance Community Center", "neighborhood": "Berkeley", "address": "1317 San Pablo Ave, Berkeley, CA 94702", "url": "https://www.ashkenaz.com/"}),
     ],
     "san-antonio": [
@@ -791,6 +798,7 @@ FOUND_VENUES = {
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/Chicago/events.ics", "venue": "city-winery-chicago", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery Chicago", "neighborhood": "West Loop", "address": "1200 W Randolph St, Chicago, IL 60607", "url": "https://citywinery.com/chicago"}),
     ],
     "cleveland": [
+        ({"adapter": "museum_cards", "label": "cleveland museum of art", "url": "https://www.clevelandart.org/whats-on/all?page=0&when=Upcoming", "venue": "cleveland-museum-of-art", "card": "href=\"/events/", "title": "class=\"mr-2[^\"]*\">(.*?)</span>", "skip": "tours?$"}, {"name": "Cleveland Museum of Art", "neighborhood": "University Circle", "address": "11150 East Blvd, Cleveland, OH 44106", "url": "https://www.clevelandart.org/"}),
         ({"adapter": "webflow_shows", "url": "https://app.opendate.io/v/happy-dog-1767?layout=iframe", "venue": "happy-dog", "card": "confirm-card", "heading": "strong", "link": "app\\.opendate\\.io/e/", "skip": "trivia|bingo|karaoke"}, {"name": "Happy Dog", "neighborhood": "Gordon Square", "address": "5801 Detroit Ave, Cleveland, OH 44102", "url": "https://www.happydogcleveland.com/"}),
         ({"adapter": "turntable", "url": "https://blu-jazz.turntabletickets.com", "venue": "blu-jazz", "category": "music"}, {"name": "BLU Jazz+", "neighborhood": "Akron", "address": "47 E Market St, Akron, OH 44308", "url": "https://blujazzakron.com/"}),
         ({"adapter": "webflow_shows", "url": "https://musicboxcle.com/schedule/", "venue": "music-box-supper-club", "card": "class=\"event-archive", "heading": "h2", "link": "musicboxcle\\.com/event/", "first_clock": True}, {"name": "Music Box Supper Club", "neighborhood": "The Flats", "address": "1148 Main Ave, Cleveland, OH 44113", "url": "https://musicboxcle.com/"}),
@@ -806,6 +814,8 @@ FOUND_VENUES = {
         ({"adapter": "tribe_events", "url": "https://communitybeer.com", "name": "Community Beer Co.", "venue": "community-beer", "skip": "trivia|game night|bingo|run club|yoga|market"}, {"name": "Unity Listening Room at Community Beer", "neighborhood": "Design District", "address": "3110 Commonwealth Dr, Dallas, TX 75247", "url": "https://communitybeer.com/"}),
     ],
     "denver": [
+        ({"adapter": "museum_cards", "label": "mca denver", "url": "https://mcadenver.org/exhibitions", "venue": "mca-denver", "card": "href=\"https://mcadenver.org/exhibitions/", "kind": "exhibition"}, {"name": "MCA Denver", "neighborhood": "LoDo", "address": "1485 Delgany St, Denver, CO 80202", "url": "https://mcadenver.org/"}),
+        ({"adapter": "museum_cards", "label": "denver art museum", "url": "https://www.denverartmuseum.org/en/exhibitions", "venue": "denver-art-museum", "card": "href=\"/en/exhibitions/", "kind": "exhibition", "title": "class=\"title\"[^>]*>(.*?)</div>"}, {"name": "Denver Art Museum", "neighborhood": "Golden Triangle", "address": "100 W 14th Ave Pkwy, Denver, CO 80204", "url": "https://www.denverartmuseum.org/"}),
         ({"adapter": "tixr_site", "url": "https://moxitheater.com/events", "venue": "moxi-theater", "venues": {"Moxi Theater": "moxi-theater"}}, {"name": "Moxi Theater", "neighborhood": "Greeley", "url": "https://moxitheater.com/"}),
         ({"adapter": "venuepilot", "accounts": [15], "venue": "dazzle", "site": "https://www.dazzledenver.com/", "url": "https://www.dazzledenver.com/"}, {"name": "Dazzle", "neighborhood": "Downtown", "address": "1080 14th St, Denver, CO 80202", "url": "https://www.dazzledenver.com/"}),
         ({"adapter": "live_nation", "url": "https://www.hqdenver.com/", "venue": "hq-denver"}, {"name": "HQ Denver", "neighborhood": "Baker", "address": "60 S Broadway, Denver, CO 80209", "url": "https://www.hqdenver.com/"}),
@@ -835,6 +845,7 @@ FOUND_VENUES = {
         ({"adapter": "squarespace_events", "url": "https://vinestbrewing.com/calendar", "venue": "vine-street-brewing"}, {"name": "Vine Street Brewing", "neighborhood": "18th & Vine", "address": "2010 Vine St, Kansas City, MO 64108", "url": "https://vinestbrewing.com/"}),
     ],
     "miami": [
+        ({"adapter": "museum_cards", "label": "ica miami", "url": "https://icamiami.org/exhibitions/", "venue": "ica-miami", "card": "href=\"https://icamiami.org/exhibition/", "kind": "exhibition"}, {"name": "ICA Miami", "neighborhood": "Design District", "address": "61 NE 41st St, Miami, FL 33137", "url": "https://icamiami.org/"}),
         ({"adapter": "turntable", "url": "https://all-that-jazz.turntabletickets.com", "venue": "all-that-jazz", "category": "music"}, {"name": "All That Jazz", "neighborhood": "Sunrise", "address": "3491 Hiatus Rd, Sunrise, FL 33351", "url": "https://www.allthatjazzcafe.com/"}),
         ({"adapter": "live_nation", "url": "https://www.lunastarcafe.com/", "venue": "luna-star-cafe", "local_times": True}, {"name": "Luna Star Cafe", "neighborhood": "North Miami", "address": "775 NE 125th St, North Miami, FL 33161", "url": "https://www.lunastarcafe.com/"}),
         ({"adapter": "live_nation", "url": "https://www.propagandalw.com/", "venue": "propaganda"}, {"name": "Propaganda", "neighborhood": "Lake Worth Beach", "address": "6 S J St, Lake Worth Beach, FL 33460", "url": "https://www.propagandalw.com/"}),
@@ -861,6 +872,9 @@ FOUND_VENUES = {
         ({"adapter": "squarespace_events", "url": "https://nolajazzmuseum.org/events", "venue": "new-orleans-jazz-museum"}, {"name": "New Orleans Jazz Museum", "neighborhood": "French Quarter", "address": "400 Esplanade Ave, New Orleans, LA 70116", "url": "https://nolajazzmuseum.org/"}),
     ],
     "new-york": [
+        ({"adapter": "museum_cards", "label": "jewish museum", "url": "https://thejewishmuseum.org/exhibitions/", "venue": "the-jewish-museum", "card": "href=\"https://thejewishmuseum.org/exhibitions/", "kind": "exhibition", "title": "aria-label=\"(?:On View|Upcoming|Coming Soon), ([^\"]+?), [A-Z][a-z]{2}\\.? \\d"}, {"name": "The Jewish Museum", "neighborhood": "Upper East Side", "address": "1109 5th Ave, New York, NY 10128", "url": "https://thejewishmuseum.org/"}),
+        ({"adapter": "museum_cards", "label": "whitney programs", "url": "https://whitney.org/events", "venue": "whitney-museum", "card": "href=\"/events/", "skip": "^exhibition tour"}, {"name": "Whitney Museum of American Art", "neighborhood": "Meatpacking District", "address": "99 Gansevoort St, New York, NY 10014", "url": "https://whitney.org/"}),
+        ({"adapter": "museum_cards", "label": "whitney exhibitions", "url": "https://whitney.org/exhibitions", "venue": "whitney-museum", "card": "href=\"/exhibitions/", "kind": "exhibition"}, {"name": "Whitney Museum of American Art", "neighborhood": "Meatpacking District", "address": "99 Gansevoort St, New York, NY 10014", "url": "https://whitney.org/"}),
         ({"adapter": "venuepilot", "accounts": [188], "venue": "the-bitter-end", "site": "https://www.bitterend.com/", "url": "https://www.bitterend.com/"}, {"name": "The Bitter End", "neighborhood": "Greenwich Village", "address": "147 Bleecker St, New York, NY 10012", "url": "https://www.bitterend.com/"}),
         ({"adapter": "live_nation", "url": "https://www.jazz.org/dizzys/", "venue": "dizzys-club"}, {"name": "Dizzy's Club", "neighborhood": "Columbus Circle", "address": "10 Columbus Circle, 5th Floor, New York, NY 10019", "url": "https://www.jazz.org/dizzys/"}),
         ({"adapter": "live_nation", "url": "https://www.redeyeny.com/", "venue": "red-eye-ny"}, {"name": "Red Eye NY", "neighborhood": "Hell's Kitchen", "address": "355 W 41st St, New York, NY 10036", "url": "https://www.redeyeny.com/"}),
@@ -882,6 +896,8 @@ FOUND_VENUES = {
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/Philadelphia/events.ics", "venue": "city-winery-philadelphia", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery Philadelphia", "neighborhood": "Market East", "address": "990 Filbert St, Philadelphia, PA 19107", "url": "https://citywinery.com/philadelphia"}),
     ],
     "pittsburgh": [
+        ({"adapter": "tribe_events", "url": "https://www.warhol.org/", "venue": "the-andy-warhol-museum", "name": "The Andy Warhol Museum", "category": "museum", "skip": "^dandy andy"}, {"name": "The Andy Warhol Museum", "neighborhood": "North Shore", "address": "117 Sandusky St, Pittsburgh, PA 15212", "url": "https://www.warhol.org/"}),
+        ({"adapter": "museum_cards", "label": "carnegie museum of art", "url": "https://carnegieart.org/art/whats-on-view/", "venue": "carnegie-museum-of-art", "card": "href=\"https://carnegieart.org/exhibition/", "kind": "exhibition", "title": "^[^\"]*\"[^>]*widont\">(.*?)</a>"}, {"name": "Carnegie Museum of Art", "neighborhood": "Oakland", "address": "4400 Forbes Ave, Pittsburgh, PA 15213", "url": "https://carnegieart.org/"}),
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/Pittsburgh/events.ics", "venue": "city-winery-pittsburgh", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery Pittsburgh", "neighborhood": "Strip District", "url": "https://citywinery.com/pittsburgh"}),
     ],
     "portland": [
@@ -902,6 +918,7 @@ FOUND_VENUES = {
         ({"adapter": "tribe_events", "url": "https://aceshighsaloon.com", "name": "Aces High Saloon", "venue": "aces-high-saloon"}, {"name": "Aces High Saloon", "neighborhood": "South Salt Lake", "address": "1588 S State St, Salt Lake City, UT 84115", "url": "https://aceshighsaloon.com/"}),
     ],
     "san-diego": [
+        ({"adapter": "museum_cards", "label": "san diego museum of art", "url": "https://www.sdmart.org/exhibitions/", "venue": "san-diego-museum-of-art", "card": "href=\"https://www.sdmart.org/exhibition/", "kind": "exhibition"}, {"name": "The San Diego Museum of Art", "neighborhood": "Balboa Park", "address": "1450 El Prado, San Diego, CA 92101", "url": "https://www.sdmart.org/"}),
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["the-che-cafe-collective-3omvx"], "venue": "the-che-cafe-collective"}, {"name": "The Che Cafe Collective", "neighborhood": "La Jolla", "address": "3035 Theatre District Drive, La Jolla, California 92093", "url": "https://dice.fm/venue/the-che-cafe-collective-3omvx"}),
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["the-banshee-eo5d6"], "venue": "the-banshee"}, {"name": "The Banshee", "neighborhood": "San Diego", "address": "3519 El Cajon Boulevard, San Diego, California 92104", "url": "https://dice.fm/venue/the-banshee-eo5d6"}),
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["salvatores-nightclub-92gbd"], "venue": "salvatore-s-nightclub"}, {"name": "Salvatore's Nightclub", "neighborhood": "San Diego", "address": "750 Front Street, San Diego, California 92101", "url": "https://dice.fm/venue/salvatores-nightclub-92gbd"}),
