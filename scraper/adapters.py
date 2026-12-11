@@ -1139,6 +1139,12 @@ def nightjar_cinema(source, fetch, today):
         start = parse_iso(item.get("startDate"))
         if not start:
             continue
+        if source.get("place"):
+            # One calendar for several rooms (New York Comedy Club): keep this room's shows.
+            place = item.get("location") or {}
+            place = place[0] if isinstance(place, list) and place else place
+            if not isinstance(place, dict) or not re.search(source["place"], str(place.get("name", "")), re.I):
+                continue
         # Names arrive as "Primetime - 11/4/26 @ 7:30 pm".
         title = re.sub(r"\s+-\s+\d{1,2}/\d{1,2}/\d{2}\s+@.*$", "", clean_text(item.get("name")))
         offers = item.get("offers") if isinstance(item.get("offers"), list) else [item.get("offers") or {}]
