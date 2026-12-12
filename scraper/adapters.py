@@ -701,12 +701,18 @@ def tribe_events(source, fetch, today):
             venue = item.get("venue") if isinstance(item.get("venue"), dict) else {}
             name = clean_text(venue.get("venue")) or source["name"]
             address = ", ".join(x for x in [venue.get("address"), venue.get("city")] if x)
+            if source.get("citywide") and (not venue.get("venue") or re.search(
+                    source.get("skip_places", "$^"), "%s %s" % (name, address), re.I)):
+                continue  # a citywide series' event with no hall named, or one out of town
             image = item.get("image") if isinstance(item.get("image"), dict) else {}
             start = datetime.strptime(item["start_date"], "%Y-%m-%d %H:%M:%S")
             if item.get("all_day"):
                 start = start.replace(hour=0, minute=0)
             events.append({
-                "venue": source.get("venue") or slugify(name),
+                # A citywide series (Columbus Jazz Orchestra) plays several halls; `venue_map` points
+                # names the app spells differently ("Lincoln Theatre") at their existing venue.
+                "venue": source.get("venue") or next((v for pattern, v in (source.get("venue_map") or {}).items()
+                                                      if re.search(pattern, name, re.I)), slugify(name)),
                 "venue_info": {"name": name, "address": address or None},
                 "title": title,
                 "start": start,
@@ -2810,4 +2816,34 @@ def event_pages(source, fetch, today):
                 "venue_info": info,
                 "url": url,
             })
+    return events
+
+
+def heading_cards(source, fetch, today):
+    """Show lists where each card's heading (`heading`, default h3) holds the show: a presenter in
+    <strong> (dropped), the headliner, and supporting acts in <em> or a following <h4> ("with ...");
+    the date and time sit elsewhere in the card ("December 11th, 2026 at 7:30 PM"). Kings Raleigh. `card` splits cards."""
+    tag = source.get("heading", "h3")
+    events, seen = [], set()
+    for card in re.split(source["card"], fetch(source["url"]))[1:]:
+        heading = re.search(r"<%s[^>]*>(.*?)</%s>" % (tag, tag), card, re.S)
+        if not heading:
+            continue
+        inner = re.sub(r"<strong[^>]*>.*?</strong>", "", heading.group(1), flags=re.S)
+        inner = re.sub(r"<em[^>]*>\s*", " ", inner)
+        support = re.match(r"\s*<h4[^>]*>\s*(with\b[^<]+)</h4>", card[heading.end():], re.I)
+        title = clean_text(html.unescape(re.sub(r"<[^>]+>", " ", inner + (" " + support.group(1) if support else ""))))
+        # The date can sit before the heading ("Sunday, March 7th, 2027") or after it.
+        rest = clean_text(html.unescape(re.sub(r"<[^>]+>", " ", card[:heading.start()] + " " + card[heading.end():])))
+        day = parse_month_day(rest, today)
+        link = re.search(r'href="(https?://[^"]+)"', card)
+        if not (title and day) or day < today or (title, day) in seen:
+            continue
+        seen.add((title, day))
+        events.append({
+            "title": title,
+            "start": combine(day, parse_clock(rest)),
+            "venue": source["venue"],
+            "url": link.group(1) if link else source["url"],
+        })
     return events
