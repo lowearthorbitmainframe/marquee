@@ -90,6 +90,7 @@ VENUE_ALIASES = {
     "the-urban-lounge-ut": "the-urban-lounge",
     "metro-music-hall-ut": "metro-music-hall",
     "orpheum-theatre-tampa": "the-orpheum",
+    "harlow-s-night-club-sacramento-ca": "harlow-s",
     "san-jose-improv-comedy-club": "san-jose-improv",
 }
 
@@ -483,9 +484,10 @@ def tessera(source, fetch, today):
 
 
 def rockhouse(source, fetch, today):
-    """Rockhouse Partners WordPress theme, used by 1720."""
+    """Rockhouse Partners WordPress theme, used by 1720. `rooms` maps a pattern in a show's link to
+    the venue it's in (Harlow's and the Starlet Room upstairs): a venue id, or [id, venue info]."""
     page = fetch(source["url"])
-    events = []
+    events, seen = [], set()
     cards = re.split(r'(?=<div[^>]*class\s*=\s*"[^"]*eventWrapper)', page)[1:]
     if not cards:
         # The card layout wraps each show in "rhpSingleEvent" instead.
@@ -508,10 +510,18 @@ def rockhouse(source, fetch, today):
         tickets = re.search(r'href="(https://www\.etix\.com/[^"]+)"', card)
         image = re.search(r'<img[^>]+src="([^"]+)"', card)
         age = re.search(r'eventAgeRestriction[^>]*>\s*([^<]+?)\s*<', card)
+        start = combine(day, parse_clock(times.group(1)) if times else None)
+        if (title.group(1), start) in seen:
+            continue  # Some pages print each card twice (a slider and the list).
+        seen.add((title.group(1), start))
+        room = next((v for pattern, v in (source.get("rooms") or {}).items() if re.search(pattern, title.group(1))), None)
+        # A room is a venue id, or [venue id, its name and address] for a room no other source names.
+        venue, info = (room if isinstance(room, list) else [room or source["venue"], None])
         events.append({
-            "venue": source["venue"],
+            "venue": venue,
+            "venue_info": info,
             "title": clean_text(html.unescape(title.group(2))),
-            "start": combine(day, parse_clock(times.group(1)) if times else None),
+            "start": start,
             "url": title.group(1),
             "ticket_url": tickets.group(1) if tickets else title.group(1),
             "image": image.group(1) if image else None,
