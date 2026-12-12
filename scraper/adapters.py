@@ -419,7 +419,8 @@ def ticketweb_plugin(source, fetch, today):
     events = []
     for index, card in enumerate(cards):
         # The title is a link on some sites and plain text on others.
-        title_html = card.split("</div>", 1)[0]
+        # Blind Pig leaves a commented-out link after the name.
+        title_html = re.sub(r"<!--.*?-->", "", card.split("</div>", 1)[0], flags=re.S)
         link = re.search(r'href="([^"]+)"', title_html) or re.search(r'href="([^"]+/(?:tm-event|event)/[^"]+)"', card)
         name = (link.group(1) if link else source["url"], clean_text(title_html))
         when = re.search(r'tw-event-date">([^<]+)<', card)
@@ -1244,7 +1245,8 @@ def seetickets_list(source, fetch, today):
     """The SeeTickets WordPress listing, used by the Chapel, Thee Stork Club and others."""
     events = []
     for card in fetch(source["url"]).split("seetickets-list-event-container")[1:]:
-        title = re.search(r'class="[^"]*\btitle"[^>]*>\s*<a href="([^"]+)"[^>]*>(.*?)</a>', card, re.S)
+        # Some sites (Tulips) leave the link unquoted.
+        title = re.search(r'class="[^"]*\btitle"[^>]*>\s*<a href=["\']?([^"\'\s>]+)["\']?[^>]*>(.*?)</a>', card, re.S)
         day = re.search(r'class="[^"]*\bdate"[^>]*>([^<]+)<', card)
         if not (title and day):
             continue
@@ -2844,7 +2846,8 @@ def heading_cards(source, fetch, today):
     `drop` removes markup whose date isn't the show's (The Vogue's hidden "published" stamp);
     `heading_class` picks the heading by class when another one comes first (Soundwell's day number);
     `rooms` maps a room name printed on the card to its venue id, or [id, venue info] (Beachland's Tavern);
-    `clock` is a regex for an hour and minute printed without am or pm (MOTR's "8:30 doors, 9 show")."""
+    `clock` is a regex for an hour and minute printed without am or pm (MOTR's "8:30 doors, 9 show");
+    `only` keeps cards whose text matches it (The Crofoot also sells other venues' shows)."""
     tag = source.get("heading", "h3")
     events, seen = [], set()
     for card in re.split(source["card"], fetch(source["url"]))[1:]:
@@ -2859,9 +2862,12 @@ def heading_cards(source, fetch, today):
         title = clean_text(html.unescape(re.sub(r"<[^>]+>", " ", inner + (" " + support.group(1) if support else ""))))
         # The date can sit before the heading ("Sunday, March 7th, 2027") or after it.
         rest = clean_text(html.unescape(re.sub(r"<[^>]+>", " ", card[:heading.start()] + " " + card[heading.end():])))
-        day = parse_month_day(rest, today)
+        # Crafthouse prints the date only in the heading ("The Clintones ∙ December 11, 2026").
+        day = parse_month_day(rest, today) or parse_month_day(title, today)
         link = re.search(r'href="(https?://[^"]+)"', card)
         if not (title and day) or day < today or (title, day) in seen:
+            continue
+        if source.get("only") and not re.search(source["only"], rest, re.I):
             continue
         seen.add((title, day))
         room = next((v for pattern, v in (source.get("rooms") or {}).items() if re.search(pattern, rest, re.I)), None)
