@@ -2906,6 +2906,32 @@ def heading_cards(source, fetch, today):
     return events
 
 
+def passim(source, fetch, today):
+    """Club Passim's /live-music/ page: the first week as cards, the rest as an inline
+    "remEvents" object keyed by timestamp. `venue_code` keeps the club's own shows (it also
+    sells shows at Arrow Street Arts and the Boston Celtic Music Festival)."""
+    page = fetch(source["url"])
+    events = heading_cards(dict(source, card=r'<li><a href="[^"]*/live-music/events/', heading="h3",
+                                drop=r"<em>Doors</em>\s*\d{1,2}(:\d\d)?\s*[AP]M"), lambda url: page, today)
+    rest = re.search(r"var remEvents = (\{.*?\});\s", page, re.S)
+    for item in (json.loads(rest.group(1)) if rest else {}).values():
+        if source.get("venue_code") and item.get("venue") != source["venue_code"]:
+            continue
+        start = datetime.strptime(item["date_and_time"], "%m/%d/%Y %I:%M %p")
+        if start.date() < today:
+            continue
+        events.append({
+            "venue": source["venue"],
+            "title": html.unescape(item["title"]),
+            "start": start,
+            "url": item.get("permalink"),
+            "ticket_url": item.get("purchase_url"),
+            "image": item.get("image"),
+            "sold_out": bool(item.get("sold_out")),
+        })
+    return events
+
+
 def freshtix(source, fetch, today):
     """A Freshtix organizer page (The EARL's badearl.freshtix.com): shows grouped under day headings
     ("Thursday December 17th"), each with its title, time and room. `place` keeps rooms matching it."""
