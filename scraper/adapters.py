@@ -85,6 +85,8 @@ VENUE_ALIASES = {
     "cobb-s-comedy-club": "cobbs-comedy-club",
     "punch-line-comedy-club-san-francisco": "punch-line",
     "improv-comedy-club-san-jose": "san-jose-improv",
+    "hi-fi-indy-and-hi-fi-annex": "the-hi-fi-indianapolis",
+    "vogue-theatre-in": "the-vogue",
     "san-jose-improv-comedy-club": "san-jose-improv",
 }
 
@@ -230,11 +232,14 @@ def parse_month_day(text, today):
         r"\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[.,]?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s*(\d{4}))?",
         text, re.I)
     if not match:
-        # Some calendars write dates as "11.4" or "11/4".
-        numeric = re.search(r"\b(\d{1,2})[./](\d{1,2})\b(?![./]\d)", text)
+        # Some calendars write dates as "11.4", "11/4" or "01/15/27".
+        numeric = re.search(r"\b(\d{1,2})[./](\d{1,2})(?:[./](\d{4}|\d{2}))?\b(?![./]\d)", text)
         if not numeric or not (1 <= int(numeric.group(1)) <= 12 and 1 <= int(numeric.group(2)) <= 31):
             return None
         month, day = int(numeric.group(1)), int(numeric.group(2))
+        if numeric.group(3):
+            year = int(numeric.group(3))
+            return date(year + 2000 if year < 100 else year, month, day)
         return date(infer_year(month, day, today), month, day)
     month = MONTHS[match.group(1).lower()]
     day = int(match.group(2))
@@ -2822,10 +2827,13 @@ def event_pages(source, fetch, today):
 def heading_cards(source, fetch, today):
     """Show lists where each card's heading (`heading`, default h3) holds the show: a presenter in
     <strong> (dropped), the headliner, and supporting acts in <em> or a following <h4> ("with ...");
-    the date and time sit elsewhere in the card ("December 11th, 2026 at 7:30 PM"). Kings Raleigh. `card` splits cards."""
+    the date and time sit elsewhere in the card ("December 11th, 2026 at 7:30 PM"). Kings Raleigh. `card` splits cards;
+    `drop` removes markup whose date isn't the show's (The Vogue's hidden "published" stamp)."""
     tag = source.get("heading", "h3")
     events, seen = [], set()
     for card in re.split(source["card"], fetch(source["url"]))[1:]:
+        if source.get("drop"):
+            card = re.sub(source["drop"], " ", card, flags=re.S)
         heading = re.search(r"<%s[^>]*>(.*?)</%s>" % (tag, tag), card, re.S)
         if not heading:
             continue
