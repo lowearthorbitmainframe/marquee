@@ -192,6 +192,11 @@ def scrape_city(city, run_enrich, budget, minutes, link_minutes=0):
             for raw in raws:
                 guess = raw.pop("category_guess", None)
                 raw["category"] = raw.get("category") or source.get("category") or guess
+                # A music room's ballet or musical: [[title pattern, category], ...] on the source.
+                for pattern, category in source.get("title_categories", []):
+                    if re.search(pattern, raw.get("title") or "", re.I):
+                        raw["category"] = category
+                        break
                 # "GenX Takeover Comedy Tour" filed under music or "other" by a ticketing site is
                 # comedy. Theater keeps its plays ("O Christmas Tea: A British Comedy").
                 if raw["category"] in ("music", "other") and title_category(raw.get("title")) == "comedy":

@@ -190,6 +190,8 @@ class Helpers(unittest.TestCase):
     def test_flags(self):
         self.assertTrue(is_sold_out("Qendresa - SOLD OUT"))
         self.assertEqual(display_title("Qendresa - SOLD OUT"), "Qendresa")
+        self.assertEqual(display_title("Rachel Scanlon ( SOLD OUT )"), "Rachel Scanlon")
+        self.assertEqual(display_title("The Earl (Sold Out)"), "The Earl")
         self.assertEqual(classify("Stand-Up Comedy Night"), "comedy")
         self.assertEqual(classify("Gilla Band"), "music")
 

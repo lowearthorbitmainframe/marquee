@@ -134,6 +134,12 @@ def merge_artists(*groups):
 # holiday "Smooth Jazz Spectacular". Add names as listings turn up in the wrong place.
 KNOWN_PERFORMERS = {
     "flula borg": "comedy",
+    "kristin key": "comedy",
+    "rachel scanlon": "comedy",
+    "whitney cummings": "comedy",
+    "leslie jones": "comedy",
+    "bored teachers": "comedy",
+    "dusty slay": "comedy",
 }
 PERFORMER_PATTERN = re.compile(r"\b(" + "|".join(re.escape(n) for n in KNOWN_PERFORMERS) + r")\b", re.I)
 
@@ -176,5 +182,5 @@ def is_cancelled(title):
 
 def display_title(title):
     text = clean_text(title)
-    text = re.sub(r"\s*[-–—:]*\s*\(?\bsold[\s-]*out\b\)?[!:]*\s*", " ", text, flags=re.I)
+    text = re.sub(r"\s*[-–—:]*\s*(\(\s*)?\bsold[\s-]*out\b(\s*\))?[!:]*\s*", " ", text, flags=re.I)
     return re.sub(r"\s+", " ", text).strip(" -–—:")
