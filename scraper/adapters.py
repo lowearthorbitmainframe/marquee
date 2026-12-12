@@ -87,6 +87,9 @@ VENUE_ALIASES = {
     "improv-comedy-club-san-jose": "san-jose-improv",
     "hi-fi-indy-and-hi-fi-annex": "the-hi-fi-indianapolis",
     "vogue-theatre-in": "the-vogue",
+    "the-urban-lounge-ut": "the-urban-lounge",
+    "metro-music-hall-ut": "metro-music-hall",
+    "orpheum-theatre-tampa": "the-orpheum",
     "san-jose-improv-comedy-club": "san-jose-improv",
 }
 
@@ -2828,13 +2831,14 @@ def heading_cards(source, fetch, today):
     """Show lists where each card's heading (`heading`, default h3) holds the show: a presenter in
     <strong> (dropped), the headliner, and supporting acts in <em> or a following <h4> ("with ...");
     the date and time sit elsewhere in the card ("December 11th, 2026 at 7:30 PM"). Kings Raleigh. `card` splits cards;
-    `drop` removes markup whose date isn't the show's (The Vogue's hidden "published" stamp)."""
+    `drop` removes markup whose date isn't the show's (The Vogue's hidden "published" stamp);
+    `heading_class` picks the heading by class when another one comes first (Soundwell's day number)."""
     tag = source.get("heading", "h3")
     events, seen = [], set()
     for card in re.split(source["card"], fetch(source["url"]))[1:]:
         if source.get("drop"):
             card = re.sub(source["drop"], " ", card, flags=re.S)
-        heading = re.search(r"<%s[^>]*>(.*?)</%s>" % (tag, tag), card, re.S)
+        heading = re.search(r"<%s[^>]*%s[^>]*>(.*?)</%s>" % (tag, source.get("heading_class", ""), tag), card, re.S)
         if not heading:
             continue
         inner = re.sub(r"<strong[^>]*>.*?</strong>", "", heading.group(1), flags=re.S)
@@ -2853,5 +2857,40 @@ def heading_cards(source, fetch, today):
             "start": combine(day, parse_clock(rest)),
             "venue": source["venue"],
             "url": link.group(1) if link else source["url"],
+        })
+    return events
+
+
+def tix24(source, fetch, today):
+    """24Tix, Utah's ticketing site (S&S Presents' Kilby Court, Urban Lounge and Metro, and other
+    Salt Lake rooms). Its widget's public feed lists every upcoming show with its room; `room` is the
+    regex for the room names that are this source's venue."""
+    url = source.get("url", "https://www.24tix.com/upcoming-events.json")
+    events, seen = [], set()
+    for item in json.loads(fetch(url)).get("events") or []:
+        room = clean_text(item.get("venue") or "")
+        stamp = re.match(r"\w+ (\w+ \d+ \d{4}), (\d+:\d+ [AP]M)", item.get("date_and_time") or "")
+        headliner = clean_text(html.unescape(item.get("headliner") or ""))
+        if not (re.search(source["room"], room, re.I) and stamp and headliner):
+            continue
+        start = datetime.strptime("%s %s" % stamp.groups(), "%b %d %Y %I:%M %p")
+        if start.date() < today or (start, headliner) in seen:
+            continue
+        seen.add((start, headliner))
+        support = [clean_text(html.unescape(item.get(k) or "")) for k in ("support", "third_line_support")]
+        support = ", ".join(s for s in support if s)
+        if len(support) > 90 or re.search(r"[.!?](\s|$)|\b(come|join)\b", support, re.I):
+            support = ""  # A blurb in the support line, not band names.
+        notice = (item.get("notice") or "").lower()
+        events.append({
+            "venue": source["venue"],
+            "title": headliner + (" with " + support if support else ""),
+            "start": start,
+            "url": item.get("buy_url") or None,
+            "ticket_url": item.get("buy_url") or None,
+            "image": item.get("image_url") or None,
+            "age": item.get("age_restriction") or None,
+            "sold_out": "sold out" in notice,
+            "cancelled": "cancel" in notice or "postpone" in notice,
         })
     return events
