@@ -359,8 +359,14 @@ def json_ld_address(location):
 
 
 def greek(source, fetch, today):
+    """A page's JSON-LD events. `place` keeps those whose location name matches it
+    (Underground Arts also lists Franklin Music Hall's shows)."""
     events = []
     for item in json_ld_events(fetch(source["url"])):
+        location = item.get("location")
+        place = location.get("name", "") if isinstance(location, dict) else ""
+        if source.get("place") and not re.search(source["place"], place, re.I):
+            continue
         events.append({
             "venue": source["venue"],
             # Some sites leave a backslash before apostrophes ("WHILE WE\\'RE YOUNG").
@@ -1289,7 +1295,9 @@ def webflow_shows(source, fetch, today):
         link = re.search(r'href="([^"]*(?:%s)[^"]*)"' % source.get("link", r"/shows?/|tixr\.com|/events?/"), card)
         title = re.search(r'class="[^"]*%s[^"]*"[^>]*>([^<]+)<' % source["title"], card) if source.get("title") else None
         if source.get("heading") and not title:
-            title = re.search(r'<%s[^>]*>\s*(?:<a[^>]*>)?([^<]+)<' % source["heading"], card)
+            # Opendate cards put a "SOLD OUT" badge in a <strong> ahead of the title's.
+            title = next((m for m in re.finditer(r'<%s[^>]*>\s*(?:<a[^>]*>)?([^<]+)<' % source["heading"], card)
+                          if not re.fullmatch(r"\s*(sold[\s-]*out|cancell?ed|postponed|low tickets)!?\s*", m.group(1), re.I)), None)
         text = clean_text(card)
         # Buskirk-Chumley prints "12 December" but its links end "december-12-2026".
         when = parse_month_day(text, today) or (link and parse_month_day(link.group(1).replace("-", " "), today))
