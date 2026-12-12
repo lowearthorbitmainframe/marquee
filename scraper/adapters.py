@@ -2847,10 +2847,19 @@ def heading_cards(source, fetch, today):
     `heading_class` picks the heading by class when another one comes first (Soundwell's day number);
     `rooms` maps a room name printed on the card to its venue id, or [id, venue info] (Beachland's Tavern);
     `clock` is a regex for an hour and minute printed without am or pm (MOTR's "8:30 doors, 9 show");
-    `only` keeps cards whose text matches it (The Crofoot also sells other venues' shows)."""
+    `only` keeps cards whose text matches it (The Crofoot also sells other venues' shows);
+    `months` with `month_query` (a strftime suffix) also reads the following months' pages."""
     tag = source.get("heading", "h3")
     events, seen = [], set()
-    for card in re.split(source["card"], fetch(source["url"]))[1:]:
+    pages = [fetch(source["url"])]
+    for ahead in range(1, source.get("months", 1)):
+        # First Avenue lists one month per page ("?start_date=20270101").
+        month = (today.replace(day=1) + timedelta(days=32 * ahead)).replace(day=1)
+        try:
+            pages.append(fetch(source["url"] + month.strftime(source["month_query"])))
+        except Exception:
+            break
+    for card in [c for page in pages for c in re.split(source["card"], page)[1:]]:
         if source.get("drop"):
             card = re.sub(source["drop"], " ", card, flags=re.S)
         heading = re.search(r"<%s[^>]*%s[^>]*>(.*?)</%s>" % (tag, source.get("heading_class", ""), tag), card, re.S)
@@ -2886,6 +2895,36 @@ def heading_cards(source, fetch, today):
             "venue_info": info,
             "url": link.group(1) if link else source["url"],
         })
+    return events
+
+
+def freshtix(source, fetch, today):
+    """A Freshtix organizer page (The EARL's badearl.freshtix.com): shows grouped under day headings
+    ("Thursday December 17th"), each with its title, time and room. `place` keeps rooms matching it."""
+    events = []
+    for group in fetch(source["url"]).split("<h2")[1:]:
+        day = parse_month_day(clean_text(re.sub(r"<[^>]+>", " ", group.split("</h2>", 1)[0].split(">", 1)[-1])), today)
+        if not day or day < today:
+            continue
+        for item in re.split(r"<h3", group)[1:]:
+            link = re.search(r'<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>', item, re.S)
+            when = re.search(r'ft-event-when">(.*?)</div>', item, re.S)
+            where = re.search(r'ft-event-where">(.*?)</div>', item, re.S)
+            if not link:
+                continue
+            if source.get("place") and not (where and re.search(source["place"], clean_text(where.group(1)), re.I)):
+                continue
+            raw = clean_text(html.unescape(re.sub(r"<[^>]+>", " ", link.group(2))))
+            title = re.sub(r"^\*?\s*sold out\s*\*?\s*", "", raw, flags=re.I).strip()
+            url = html.unescape(link.group(1)).split("?utm_")[0]
+            events.append({
+                "venue": source["venue"],
+                "title": title,
+                "start": combine(day, parse_clock(clean_text(when.group(1))) if when else None),
+                "url": url,
+                "ticket_url": url,
+                "sold_out": title != raw,
+            })
     return events
 
 
