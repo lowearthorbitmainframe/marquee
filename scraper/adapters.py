@@ -2842,7 +2842,9 @@ def heading_cards(source, fetch, today):
     <strong> (dropped), the headliner, and supporting acts in <em> or a following <h4> ("with ...");
     the date and time sit elsewhere in the card ("December 11th, 2026 at 7:30 PM"). Kings Raleigh. `card` splits cards;
     `drop` removes markup whose date isn't the show's (The Vogue's hidden "published" stamp);
-    `heading_class` picks the heading by class when another one comes first (Soundwell's day number)."""
+    `heading_class` picks the heading by class when another one comes first (Soundwell's day number);
+    `rooms` maps a room name printed on the card to its venue id, or [id, venue info] (Beachland's Tavern);
+    `clock` is a regex for an hour and minute printed without am or pm (MOTR's "8:30 doors, 9 show")."""
     tag = source.get("heading", "h3")
     events, seen = [], set()
     for card in re.split(source["card"], fetch(source["url"]))[1:]:
@@ -2862,10 +2864,20 @@ def heading_cards(source, fetch, today):
         if not (title and day) or day < today or (title, day) in seen:
             continue
         seen.add((title, day))
+        room = next((v for pattern, v in (source.get("rooms") or {}).items() if re.search(pattern, rest, re.I)), None)
+        venue, info = room if isinstance(room, list) else [room or source["venue"], None]
+        clock = parse_clock(rest)
+        bare = re.search(source["clock"], card) if source.get("clock") and not clock else None
+        if bare:
+            # "8:30 doors, 9 show" with no am or pm: an evening show unless "AM" follows.
+            hour, minute = int(bare.group(1)), int(bare.group(2) or 0)
+            am = re.match(r"\s*a\.?m", card[bare.end():], re.I)
+            clock = (hour + 12 if hour < 12 and not am else hour, minute)
         events.append({
             "title": title,
-            "start": combine(day, parse_clock(rest)),
-            "venue": source["venue"],
+            "start": combine(day, clock),
+            "venue": venue,
+            "venue_info": info,
             "url": link.group(1) if link else source["url"],
         })
     return events
@@ -2903,4 +2915,38 @@ def tix24(source, fetch, today):
             "sold_out": "sold out" in notice,
             "cancelled": "cancel" in notice or "postpone" in notice,
         })
+    return events
+
+
+def month_cells(source, fetch, today):
+    """Month-grid calendars where each day cell lists the bands playing and their set times
+    (Preservation Hall). `day` splits day cells; `event` splits a cell into bands; `title` is the
+    band-name regex. Each band is listed once a night, at its first set. `months` is how many
+    months to read: the page itself, then "?month=Jan-2027" and on."""
+    events, seen = [], set()
+    year, month = today.year, today.month
+    for number in range(source.get("months", 2)):
+        url = source["url"] if not number else "%s?month=%s-%d" % (source["url"], date(year, month, 1).strftime("%b"), year)
+        for cell in re.split(source["day"], fetch(url))[1:]:
+            parts = re.split(source["event"], cell)
+            day = parse_month_day(clean_text(re.sub(r"<[^>]+>", " ", parts[0])), today)
+            if not day or day < today:
+                continue
+            for part in parts[1:]:
+                name = re.search(source["title"], part, re.S)
+                if not name:
+                    continue
+                title = clean_text(html.unescape(re.sub(r"<[^>]+>", " ", name.group(1))))
+                link = re.search(r'href="(https?://[^"]+)"', part)
+                if not title or (title, day) in seen:
+                    continue
+                seen.add((title, day))
+                events.append({
+                    "venue": source["venue"],
+                    "title": title,
+                    "start": combine(day, parse_clock(clean_text(re.sub(r"<[^>]+>", " ", part[name.end():])))),
+                    "url": link.group(1) if link else source["url"],
+                })
+        month = month % 12 + 1
+        year += month == 1
     return events
