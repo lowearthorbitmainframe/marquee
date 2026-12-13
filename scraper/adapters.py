@@ -1737,6 +1737,44 @@ def json_ld_cards(source, fetch, today):
     return events
 
 
+SEATENGINE_QUERY = """query EventsList($venue_uuid: UUID4!, $start_date: String!, $end_date: String!) {
+  eventsList(venueUuid: $venue_uuid, startDate: $start_date, endDate: $end_date) {
+    events { name image_url page { path } shows { start_date_time cancelled_at status } } } }"""
+
+
+def seatengine_storefront(source, fetch, today):
+    """Seat Engine's newer React storefront (The Comedy Studio). The page's /env.js names the venue,
+    and the storefront reads its shows from Seat Engine's public GraphQL service, in UTC."""
+    from scrape import USER_AGENT
+    site = source["url"].rstrip("/")
+    venue_uuid = re.search(r'"venue_uuid":"([0-9a-f-]{36})"', fetch(site + "/env.js")).group(1)
+    body = json.dumps({"query": SEATENGINE_QUERY, "variables": {
+        "venue_uuid": venue_uuid, "start_date": today.isoformat(),
+        "end_date": (today + timedelta(days=180)).isoformat()}}).encode()
+    request = urllib.request.Request("https://services.seatengine.com/api/v3/public", data=body,
+                                     headers={"Content-Type": "application/json", "User-Agent": USER_AGENT})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        items = json.loads(response.read())["data"]["eventsList"]["events"]
+    events = []
+    for item in items:
+        title = clean_text(item.get("name") or "")
+        url = site + ((item.get("page") or {}).get("path") or "/events")
+        for show in item.get("shows") or []:
+            if show.get("cancelled_at") or not show.get("start_date_time"):
+                continue
+            start = datetime.fromisoformat(show["start_date_time"][:19]).replace(tzinfo=timezone.utc)
+            events.append({
+                "venue": source["venue"],
+                "title": title,
+                "artists": parse_artists(title),
+                "start": start,
+                "url": url,
+                "ticket_url": url,
+                "image": item.get("image_url"),
+            })
+    return events
+
+
 def seatengine(source, fetch, today):
     """Comedy clubs on SeatEngine (The Comedy Chateau). Each show lists its showtimes."""
     events = []
