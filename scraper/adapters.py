@@ -1247,6 +1247,64 @@ def ticketweb_index(source, fetch, today):
     return events
 
 
+def seetickets_whitelabel(source, fetch, today):
+    """A See Tickets white-label calendar (wl.seetickets.us/<key>), as Largo uses.
+    The grid comes 12 at a time and later pages need the session cookie the first page sets;
+    the grid has no times, so each event page is read for its start time."""
+    import http.cookiejar
+    from scrape import USER_AGENT
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+
+    def get(url):
+        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with opener.open(request, timeout=30) as response:
+            return response.read().decode("utf-8", "ignore")
+
+    key = source["key"]
+    first = get("https://wl.seetickets.us/" + key)
+    profile = re.search(r"ProfileID=(\d+)", first)
+    total = re.search(r"#mainheadertotal'\)\.html\('(\d+)'", first)
+    pages = [first]
+    if profile and total:
+        base = ("https://wl.seetickets.us/wafform.aspx?_act=Search&_tab=Event&_sea=WhiteLabelEventSearchNdV3&_sft=0"
+                "&ProfileID=%s&WhiteLabelKey=%s&IsProfilePage=1&IsWhiteLabelPage=1&CurrentTab=all&FetchSize=12&AJAX=1"
+                % (profile.group(1), key))
+        for offset in range(12, min(int(total.group(1)), 240), 12):
+            pages.append(get(base + "&_lfv=%d" % offset))
+    seen, events = set(), []
+    for page in pages:
+        for card in re.split(r'<div id="li\d+" class="search-event">', page)[1:]:
+            link = re.search(r'href="(/event/[^"]+)"', card)
+            name = re.search(r'class="hover-name">([^<]+)<', card)
+            day = re.search(r'aria-label="Buy tickets for .*? on (\w+ \d+ \d{4})"', card)
+            if not (link and name and day) or link.group(1) in seen:
+                continue
+            seen.add(link.group(1))
+            when = datetime.strptime(day.group(1), "%B %d %Y").date()
+            if when < today:
+                continue
+            url = "https://wl.seetickets.us" + link.group(1).replace("&amp;", "&")
+            title = clean_text(name.group(1))
+            start = combine(when, None)
+            try:
+                stamp = re.search(r'itemprop="startDate" datetime="([\d-]+T[\d:]+)"', fetch(url))
+                if stamp:
+                    start = datetime.fromisoformat(stamp.group(1))
+            except Exception:
+                pass
+            image = re.search(r'<img src="([^"]+)"', card)
+            events.append({
+                "venue": source["venue"],
+                "title": title,
+                "artists": parse_artists(title),
+                "start": start,
+                "url": url,
+                "ticket_url": url,
+                "image": image.group(1) if image else None,
+            })
+    return events
+
+
 def seetickets_list(source, fetch, today):
     """The SeeTickets WordPress listing, used by the Chapel, Thee Stork Club and others."""
     events = []

@@ -680,6 +680,7 @@ CITIES = [LOS_ANGELES, BAY_AREA, SAN_DIEGO, SEATTLE, PORTLAND, LAS_VEGAS, DENVER
 # venues' own listings where the feed carries them.
 FOUND_VENUES = {
     "los-angeles": [
+        ({'adapter': 'seetickets_whitelabel', 'key': 'LargoAtTheCoronet', 'venue': 'largo-at-the-coronet', 'category': 'comedy', 'title_categories': [['watkins|lucius|jazz|linda perry|her band|wainwright|colin hay|steve nieve|love of glen|songs and stories', 'music']]}, {'name': 'Largo at the Coronet', 'neighborhood': 'Beverly Grove', 'address': '366 N La Cienega Blvd, Los Angeles, CA 90048', 'url': 'https://largo-la.com/'}),
         ({"adapter": "laugh_factory", "url": "https://www.laughfactory.com/covina", "venue": "laugh-factory-covina", "category": "comedy"}, {"name": "Laugh Factory Covina", "neighborhood": "Covina", "address": "104 N Citrus Ave, Covina, CA 91723", "url": "https://www.laughfactory.com/covina"}),
         ({"adapter": "laugh_factory", "url": "https://www.laughfactory.com/long-beach", "venue": "laugh-factory-long-beach", "category": "comedy"}, {"name": "Laugh Factory Long Beach", "neighborhood": "Long Beach", "address": "151 S Pine Ave, Long Beach, CA 90802", "url": "https://www.laughfactory.com/long-beach"}),
         ({"adapter": "improv", "url": "https://improv.com/ontario/calendar/", "venue": "ontario-improv", "category": "comedy"}, {"name": "Ontario Improv", "neighborhood": "Ontario", "address": "4555 Mills Circle, Ontario, CA 91764", "url": "https://improv.com/ontario/"}),
