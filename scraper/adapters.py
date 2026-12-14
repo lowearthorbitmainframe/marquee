@@ -1796,6 +1796,98 @@ def vbotickets(source, fetch, today):
     return events
 
 
+def lz_decompress_utf16(text):
+    """LZ-String's decompressFromUTF16: each character carries 15 bits, offset by 32."""
+    if not text:
+        return ""
+    data = [ord(c) - 32 for c in text]
+    state = {"value": data[0], "position": 16384, "index": 1}
+
+    def bits(count):
+        result, power = 0, 1
+        while power != 1 << count:
+            bit = state["value"] & state["position"]
+            state["position"] >>= 1
+            if not state["position"]:
+                state["position"] = 16384
+                state["value"] = data[state["index"]] if state["index"] < len(data) else 0
+                state["index"] += 1
+            if bit:
+                result |= power
+            power <<= 1
+        return result
+
+    dictionary = {}
+    enlarge_in, dict_size, num_bits = 4, 4, 3
+    kind = bits(2)
+    if kind == 2:
+        return ""
+    w = chr(bits(8 if kind == 0 else 16))
+    dictionary[3] = w
+    result = [w]
+    while state["index"] <= len(data):
+        code = bits(num_bits)
+        if code in (0, 1):
+            dictionary[dict_size] = chr(bits(8 if code == 0 else 16))
+            code = dict_size
+            dict_size += 1
+            enlarge_in -= 1
+        elif code == 2:
+            return "".join(result)
+        if enlarge_in == 0:
+            enlarge_in = 1 << num_bits
+            num_bits += 1
+        if code in dictionary:
+            entry = dictionary[code]
+        elif code == dict_size:
+            entry = w + w[0]
+        else:
+            raise ValueError("bad LZ-String data")
+        result.append(entry)
+        dictionary[dict_size] = w + entry[0]
+        dict_size += 1
+        enlarge_in -= 1
+        w = entry
+        if enlarge_in == 0:
+            enlarge_in = 1 << num_bits
+            num_bits += 1
+    raise ValueError("LZ-String data ended early")
+
+
+def styled_calendar(source, fetch, today):
+    """Styled Calendar embeds (The Vortex). The widget's feed holds the whole Google Calendar behind
+    it, LZ-String packed; repeating entries keep their RRULE and are expanded here. Google's own
+    ical address for such calendars is disallowed by its robots.txt; this feed has none."""
+    data = json.loads(fetch("https://embed.styledcalendar.com/api/get-styled-calendar-events-data/?styledCalendarId=%s"
+                            % source["calendar"]))
+    last = today + timedelta(days=source.get("days", 90))
+    events = []
+    for packed in data.get("compressedEventsAndIds") or []:
+        for item in json.loads(lz_decompress_utf16(packed.get("compressedEvents")) or "[]"):
+            if item.get("allDay") or not item.get("start") or "T" not in item["start"]:
+                continue
+            start = datetime.fromisoformat(item["start"][:19])  # local wall time
+            rule = next((r[6:] for r in item.get("recurrence") or [] if r.startswith("RRULE:")), None)
+            if rule:
+                skipped = {date.fromisoformat(d[:10]) for d in item.get("exdate") or []}
+                for line in item.get("recurrence") or []:
+                    if line.startswith("EXDATE"):
+                        skipped |= {datetime.strptime(d[:8], "%Y%m%d").date() for d in line.split(":", 1)[1].split(",")}
+                starts = [start.replace(year=d.year, month=d.month, day=d.day)
+                          for d in ical_repeats(start, rule, skipped, today, last)]
+            else:
+                starts = [start] if today <= start.date() <= last else []
+            for moment in starts:
+                events.append({
+                    "venue": source["venue"],
+                    "title": clean_text(html.unescape(item.get("title") or "")),
+                    "start": moment,
+                    "url": source["url"],
+                    "ticket_url": source.get("ticket_url") or source["url"],
+                })
+    return events
+
+
 SEATENGINE_QUERY = """query EventsList($venue_uuid: UUID4!, $start_date: String!, $end_date: String!) {
   eventsList(venueUuid: $venue_uuid, startDate: $start_date, endDate: $end_date) {
     events { name image_url page { path } shows { start_date_time cancelled_at status } } } }"""
