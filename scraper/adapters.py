@@ -1740,6 +1740,34 @@ def json_ld_cards(source, fetch, today):
     return events
 
 
+def eventcalendarapp(source, fetch, today):
+    """Event Calendar App widgets (Velour). The widget's public feed takes the account id and widget
+    id from the venue page's embed code ("window.eventCalId=10761", data-widgetuuid). It opens on the
+    page holding today's shows and links each next page; times come in the venue's local clock."""
+    url = "https://api.eventcalendarapp.com/events?id=%s&widgetUuid=%s" % (source["account"], source["widget"])
+    events = []
+    for number in range(source.get("pages", 12)):
+        if number:
+            time.sleep(1)
+        data = json.loads(fetch(url))
+        for item in data.get("events") or []:
+            start = datetime.fromisoformat(item["timezoneStart"][:16])
+            if start.date() < today or item.get("isAllDayEvent"):
+                continue
+            events.append({
+                "venue": source["venue"],
+                "title": clean_text(html.unescape(item.get("summary") or "")),
+                "start": start,
+                "url": item.get("url"),
+                "ticket_url": item.get("ticketsLink") or item.get("url"),
+                "image": item.get("image") or item.get("thumbnail"),
+            })
+        url = (data.get("pages") or {}).get("nextPage")
+        if not url:
+            break
+    return events
+
+
 SEATENGINE_QUERY = """query EventsList($venue_uuid: UUID4!, $start_date: String!, $end_date: String!) {
   eventsList(venueUuid: $venue_uuid, startDate: $start_date, endDate: $end_date) {
     events { name image_url page { path } shows { start_date_time cancelled_at status } } } }"""
