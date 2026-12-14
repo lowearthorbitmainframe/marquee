@@ -1768,6 +1768,34 @@ def eventcalendarapp(source, fetch, today):
     return events
 
 
+def vbotickets(source, fetch, today):
+    """VBO Tickets box offices (Esther's Follies). The embed's start page (plugin.vbotickets.com/plugin/
+    loadplugin?siteid=...) hands out a visitor session, and the calendar view's feed lists every
+    performance with its local start time. The per-show checkout pages sit under /v5.0/, which
+    robots.txt disallows, so links go to the venue's own tickets page."""
+    start_page = fetch("https://plugin.vbotickets.com/plugin/loadplugin?siteid=%s&page=ListEvents" % source["site_id"])
+    session = re.search(r"events\?s=([0-9a-f-]{36})", start_page).group(1)
+    last = today + timedelta(days=source.get("days", 75))
+    query = urllib.parse.urlencode({"startDate": today.strftime("%A, %B %d, %Y"),
+                                    "endDate": last.strftime("%A, %B %d, %Y"), "s": session})
+    time.sleep(1)
+    events = []
+    for item in json.loads(fetch("https://plugin.vbotickets.com/Plugin/events/loadcalendar?" + query)):
+        start = datetime.fromisoformat(item["eventDate"][:16])
+        if start.date() < today or not item.get("eventDateIsActive", True) \
+                or re.search(r"cancel|closed|postpone", item.get("eventDateStatus") or "", re.I):
+            continue
+        events.append({
+            "venue": source["venue"],
+            "title": clean_text(html.unescape(item.get("eventName") or "").replace("`", "'")),
+            "start": start,
+            "url": source["url"],
+            "ticket_url": source["url"],
+            "image": item.get("picture") or None,
+        })
+    return events
+
+
 SEATENGINE_QUERY = """query EventsList($venue_uuid: UUID4!, $start_date: String!, $end_date: String!) {
   eventsList(venueUuid: $venue_uuid, startDate: $start_date, endDate: $end_date) {
     events { name image_url page { path } shows { start_date_time cancelled_at status } } } }"""

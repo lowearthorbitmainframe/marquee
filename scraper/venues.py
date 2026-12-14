@@ -855,6 +855,7 @@ FOUND_VENUES = {
         ({"adapter": "turntable", "url": "https://monks-jazz.turntabletickets.com", "venue": "monks-jazz-club", "category": "music"}, {"name": "Monks Jazz Club", "neighborhood": "St. Elmo", "address": "310 E St Elmo Rd, Austin, TX 78745", "url": "https://www.monksjazz.com/"}),
         ({"adapter": "tribe_events", "url": "https://www.bucksbackyard.com", "name": "Buck's Backyard", "venue": "bucks-backyard"}, {"name": "Buck's Backyard", "neighborhood": "Buda", "address": "1750 FM 1626, Buda, TX 78610", "url": "https://www.bucksbackyard.com/"}),
         ({"adapter": "wix_events", "url": "https://www.thelostwell.com/events", "venue": "the-lost-well", "skip": "\\$\\d+ drafts|happy hour"}, {"name": "The Lost Well", "neighborhood": "East Austin", "address": "2424 Webberville Rd, Austin, TX 78702", "url": "https://www.thelostwell.com/"}),
+        ({"adapter": "vbotickets", "site_id": "DC104661-12C5-4CD9-AEEA-2C1872FAB646", "url": "https://www.esthersfollies.com/tickets", "days": 75, "venue": "esthers-follies", "category": "comedy"}, {"name": "Esther's Follies", "neighborhood": "Sixth Street", "address": "525 E 6th St, Austin, TX 78701", "url": "https://www.esthersfollies.com"}),
         ({"adapter": "tribe_events", "url": "https://gruenehall.com", "name": "Gruene Hall", "venue": "gruene-hall"}, {"name": "Gruene Hall", "neighborhood": "New Braunfels", "address": "1281 Gruene Rd, New Braunfels, TX 78130", "url": "https://gruenehall.com/"}),
     ],
     "baltimore": [
