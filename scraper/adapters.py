@@ -711,7 +711,8 @@ def la_phil(source, fetch, today):
 
 
 def tribe_events(source, fetch, today):
-    """WordPress sites running The Events Calendar, which has a public JSON feed."""
+    """WordPress sites running The Events Calendar, which has a public JSON feed.
+    `category_map` [[pattern, category], ...] reads the site's own event categories (The Rockwell)."""
     events = []
     url = "%s/wp-json/tribe/events/v1/events?%s" % (source["url"], urllib.parse.urlencode(
         {"per_page": 50, "start_date": today.isoformat()}))
@@ -745,6 +746,8 @@ def tribe_events(source, fetch, today):
                 "ticket_url": item.get("website") or item.get("url"),
                 "image": image.get("url"),
                 "price": clean_text(item.get("cost")) or None,
+                "category_guess": next((c for pattern, c in source.get("category_map", [])
+                                        if re.search(pattern, categories, re.I)), None),
             })
         url = data.get("next_rest_url")
         if not url:
@@ -2911,7 +2914,8 @@ def event_pages(source, fetch, today):
     event URLs. `local_time` drops a wrong "+00:00" these sites stamp on local times. Each place
     becomes its venue, or the existing one `venue_map` names. Fetches pause a second apiece."""
     page = fetch(source["url"])
-    links = list(dict.fromkeys(re.findall(r'href="(%s)"' % source["link"], page)))[:source.get("limit", 60)]
+    links = list(dict.fromkeys(urllib.parse.urljoin(source["url"], link)  # relative links (Amplify)
+                               for link in re.findall(r'href="(%s)"' % source["link"], page)))[:source.get("limit", 60)]
     events = []
     for number, url in enumerate(links):
         if number:
