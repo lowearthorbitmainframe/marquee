@@ -144,7 +144,9 @@ def prekindle(source, fetch, today):
         if not (number and day):
             continue
         text = cards.get(number.group(1), "")
-        start = re.search(r"(?:Start|Show)\s+(\d{1,2}(?::\d{2})?\s*[ap]m)", text, re.I)
+        start = re.search(r"(?:Start|Show)\s+(\d{1,2}(?::\d{2})?\s*[ap]m)", text, re.I) \
+            or re.search(r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+                         r"\s+\d{1,2}\s+(\d{1,2}(?::\d{2})?\s*[ap]m)", text)  # "Tuesday December 15 8:00pm" (Meanwhile)
         doors = re.search(r"Doors\s+(\d{1,2}(?::\d{2})?\s*[ap]m)", text, re.I)
         day = day.date() if isinstance(day, datetime) else day
         events.append({
@@ -779,27 +781,65 @@ def eventbrite_organizer(source, fetch, today):
 
 
 def squarespace_events(source, fetch, today):
-    """A Squarespace events page. The Smell tags each band on the event."""
-    data = json.loads(fetch(source["url"] + "?format=json"))
+    """A Squarespace events page, read from its HTML: Squarespace's robots.txt disallows the
+    ?format=json view. Each event is an <article class="eventlist-event">; the current template's
+    "add to Google Calendar" link carries the exact UTC start, older ones (Mad Planet) write the date
+    out. The oldest (Red Light Cafe) list "Sunday, December 13, 2026, 8:00 PM" under each title.
+    The Smell titles events with the date, so the lineup is taken from the excerpt."""
+    page = fetch(source["url"])
     base = "{0.scheme}://{0.netloc}".format(urllib.parse.urlsplit(source["url"]))
-    events = []
-    # An events page set to list newest first (Red Light Cafe) puts its shows under "items".
-    for item in data.get("upcoming") or [i for i in data.get("items") or [] if i.get("startDate")]:
+    events, seen = [], set()
+    dated = re.compile(r"^\w+day,?\s+\w+\s+\d{1,2}(,\s*\d{4})?$")
+
+    def add(href, title, start, image, names=()):
+        url = urllib.parse.urljoin(base, href)
+        if (url, start) in seen or not title:
+            return
+        seen.add((url, start))
+        events.append({"venue": source["venue"], "title": " / ".join(names) or title, "artists": list(names),
+                       "start": start, "url": url, "ticket_url": url, "image": image})
+
+    for article in re.split(r'<article class="eventlist-event', page)[1:]:
+        if article.lstrip(' "').startswith("eventlist-event--past"):
+            continue
+        link = re.search(r'<h1[^>]*>\s*<a href="([^"]+)"[^>]*>(.*?)</a>', article, re.S)
+        if not link:
+            continue
+        title = clean_text(html.unescape(re.sub(r"<[^>]+>", "", link.group(2))))
+        image = re.search(r'data-image="([^"]+)"', article)
+        utc = re.search(r"calendar/event\?action=TEMPLATE[^\"]*?dates=(\d{8}T\d{6}Z)", article)
+        clock = re.search(r'class="event-time-(?:localized-start|12hr-start|12hr)"[^>]*>\s*([^<]+?)\s*<', article)
+        day = re.search(r'class="event-date" datetime="(\d{4}-\d{2}-\d{2})"', article)
+        written = re.search(r'eventlist-meta-date">\s*\w+day, (\w+ \d{1,2}, \d{4})', article)
+        if utc:
+            start = datetime.strptime(utc.group(1), "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+        elif day or written:
+            first = date.fromisoformat(day.group(1)) if day else datetime.strptime(written.group(1), "%B %d, %Y").date()
+            start = combine(first, parse_clock(clock.group(1)) if clock else None)
+        else:
+            continue
         names = []
-        for tag in item.get("tags") or []:
-            if not re.search(r"\b(19|20)\d\d\b", tag):
-                names.extend(parse_artists(tag))
-        events.append({
-            "venue": source["venue"],
-            # The Smell titles events with the date, so the lineup reads better.
-            "title": " / ".join(names) or clean_text(item["title"]),
-            "artists": names,
-            "start": datetime.fromtimestamp(item["startDate"] / 1000, timezone.utc),
-            "url": base + item["fullUrl"],
-            "ticket_url": base + item["fullUrl"],
-            "image": item.get("assetUrl"),
-        })
-    return events
+        excerpt = re.search(r'class="eventlist-(?:excerpt|description)">(.*?)</div>', article, re.S)
+        if dated.match(title) and excerpt:
+            for line in re.findall(r"<p[^>]*>(.*?)</p>", excerpt.group(1), re.S):
+                line = clean_text(html.unescape(re.sub(r"<[^>]+>", "", line)).replace("\u200d", ""))
+                if not line or re.match(r"(and )?more (tba|tbd|to be announced)", line, re.I):
+                    continue
+                if re.search(r"\d\s*[ap]\.?m\b|\$\d|tickets?|doors|free\b|all ages|\b21\+", line, re.I):
+                    break
+                names.extend(parse_artists(re.sub(r"\(.*?\)", "", line)))
+        add(link.group(1), title, start, image.group(1) if image else None, names)
+
+    if not events:
+        for href, title, rest in re.findall(r'<h1>\s*<a href="(/[^"]+)">(.*?)</a>\s*</h1>(.{0,1500})', page, re.S):
+            when = re.search(r"<div>\s*\w+day, (\w+ \d{1,2}, \d{4})(?:,\s*(\d{1,2}:\d{2}\s*[AP]M))?", rest)
+            if not when:
+                continue
+            first = datetime.strptime(when.group(1), "%B %d, %Y").date()
+            image = re.search(r'data-image="([^"]+)"', rest)
+            add(href, clean_text(html.unescape(re.sub(r"<[^>]+>", "", title))),
+                combine(first, parse_clock(when.group(2)) if when.group(2) else None), image.group(1) if image else None)
+    return [e for e in events if (e["start"].date() if isinstance(e["start"], datetime) else e["start"]) >= today - timedelta(days=1)]
 
 
 def troubadour(source, fetch, today):
@@ -2622,10 +2662,15 @@ def timely_pages(source, fetch, today):
 
 
 def thundertix(source, fetch, today):
-    """Venues selling through ThunderTix (the Baked Potato). The public event list gives each
-    show's name and date; times are on the show's own page, so they're left as TBA."""
+    """Venues selling through ThunderTix (the Baked Potato, Ground Floor Theatre). The public event
+    list gives each show's name and date; times are on the show's own page, so they're left as TBA
+    unless "follow" is set. A box office with one show on sale redirects straight to that show's
+    page, whose performance list gives every night with its time."""
+    page = fetch(source["url"])
+    if "performance-list-date" in page and "event_box" not in page:
+        return thundertix_performances(source, page, source["url"])
     events = []
-    for box in fetch(source["url"]).split("event_box")[1:]:
+    for box in page.split("event_box")[1:]:
         title = re.search(r"<h1>(.*?)</h1>", box, re.S)
         when = re.search(r'class="event_date">\s*\w+\s+(\w+\s+\d{1,2},\s+\d{4})', box)
         link = re.search(r'href="(/events/\d+)"', box)
@@ -2633,6 +2678,12 @@ def thundertix(source, fetch, today):
             continue
         image = re.search(r'<img src="([^"]+)"', box)
         url = urllib.parse.urljoin(source["url"], link.group(1)) if link else source["url"]
+        if source.get("follow") and link:
+            time.sleep(1)
+            shows = thundertix_performances(source, fetch(url), url)
+            if shows:
+                events.extend(shows)
+                continue
         events.append({
             "venue": source["venue"],
             "title": clean_text(title.group(1)),
@@ -2642,6 +2693,124 @@ def thundertix(source, fetch, today):
             "image": image.group(1) if image else None,
             "sold_out": "sold out" in box.lower(),
         })
+    return events
+
+
+def thundertix_performances(source, page, url):
+    """The performance rows on a ThunderTix show page: each has a local datetime and, when
+    it's gone, a sold-out badge."""
+    title = re.search(r'<meta property="og:title" content="([^"]+)"', page)
+    title = clean_text(html.unescape(re.sub(r"\s+via ThunderTix$", "", title.group(1)))) if title else ""
+    image = re.search(r'<meta property="og:image" content="([^"]+)"', page)
+    events = []
+    for row in page.split('class="event-wrapper performance-list-row')[1:]:
+        when = re.search(r'performance-list-date" datetime="([^"]+)"', row)
+        if not (title and when):
+            continue
+        events.append({
+            "venue": source["venue"],
+            "title": title,
+            "start": datetime.fromisoformat(when.group(1)[:19]),  # local wall time
+            "url": url.split("?")[0],
+            "ticket_url": url.split("?")[0],
+            "image": image.group(1) if image else None,
+            "sold_out": "sold_out" in row or "sold out" in row.lower(),
+        })
+    return events
+
+
+def universe_host(source, fetch, today):
+    """A host's listings on Universe (Ticketmaster's self-serve ticketing; Hyde Park Theatre). The public
+    listings API the event pages read gives every performance with its local time. "user" is the
+    host id that any of the host's listings carries (/api/v2/listings/<code> → host_id)."""
+    events, offset, total = [], 0, 1
+    while offset < min(total, 500):
+        if offset:
+            time.sleep(1)
+        data = json.loads(fetch("https://www.universe.com/api/v2/users/%s/listings?limit=50&offset=%d"
+                                % (source["user"], offset)))
+        total = (data.get("meta") or {}).get("count") or 0
+        offset += 50
+        listings = {item["id"]: item for item in data.get("listings") or []}
+        for item in data.get("events") or []:
+            listing = listings.get(item.get("listing_id")) or {}
+            start = datetime.fromisoformat(item["start_time"][:19])  # local wall time
+            if start.date() < today or listing.get("privacy") != "public" or item.get("state") != "normal":
+                continue
+            url = "https://www.universe.com/events/%s" % (listing.get("slug_param") or listing.get("slug"))
+            events.append({
+                "venue": source["venue"],
+                "title": clean_text(html.unescape(listing.get("title") or "")),
+                "start": start,
+                "url": url,
+                "ticket_url": url,
+                "sold_out": bool(item.get("full")),
+            })
+        if not data.get("events"):
+            break
+    return events
+
+
+def juicebox_programs(source, fetch, today):
+    """WordPress sites built by Juicebox (the Blanton): the calendar block reads /wp-json/wp/v2/programs
+    with response_type=juicebox-events, which adds each program's local start time."""
+    base = source["url"].rstrip("/")
+    events = []
+    for page in range(1, 6):
+        query = urllib.parse.urlencode({"response_type": "juicebox-events", "featured_only": "true", "per_page": 50,
+                                        "page": page, "start_date": int(datetime.combine(today, datetime.min.time()).timestamp())})
+        try:
+            items = json.loads(fetch(base + "/wp-json/wp/v2/programs?" + query))
+        except urllib.error.HTTPError as error:
+            if error.code == 400:  # past the last page
+                break
+            raise
+        for item in items:
+            when = ((item.get("start_date") or {}).get("date") or {}).get("mysql")
+            if not when or item.get("all_day"):
+                continue
+            start = datetime.strptime(when, "%Y-%m-%d %H:%M:%S")
+            if start.date() < today:
+                continue
+            events.append({
+                "venue": source["venue"],
+                "title": clean_text(html.unescape((item.get("title") or {}).get("rendered") or "")),
+                "start": start,
+                "url": item.get("url") or item.get("link"),
+                "ticket_url": item.get("url") or item.get("link"),
+            })
+        if len(items) < 50:
+            break
+    return events
+
+
+def bullock_calendar(source, fetch, today):
+    """The Bullock Museum's calendar (thestoryoftexas.com/calendar/?_post_type_filter=event): one
+    list item per program, with a label, the title link and each showtime as a datetime. The
+    featured strip repeats some items; IMAX and theater screenings are films."""
+    events, seen = [], set()
+    for item in fetch(source["url"]).split('<li class="Listing-item ')[1:]:
+        link = re.search(r'Listing-title-link[^"]*" href="([^"]+)">(.*?)</a>', item, re.S)
+        if not link:
+            continue
+        label = " ".join(re.findall(r'Listing-labels-text[^>]*>\s*(.*?)\s*<', item, re.S))
+        image = re.search(r'Listing-thumbnail-image"[^>]*src="([^"]+)"', item)
+        for when in sorted(set(re.findall(r'Listing-times-item" datetime="([^"]+)"', item))):
+            start = datetime.fromisoformat(when[:19])
+            if start.date() < today or (link.group(1), start) in seen:
+                continue
+            seen.add((link.group(1), start))
+            event = {
+                "venue": source["venue"],
+                "title": clean_text(html.unescape(re.sub(r"<[^>]+>", "", link.group(2)))),
+                "start": start,
+                "url": link.group(1),
+                "ticket_url": link.group(1),
+                "image": image.group(1) if image else None,
+            }
+            if re.search(r"imax|theat", label, re.I):
+                event["category"] = "film"
+            events.append(event)
     return events
 
 
