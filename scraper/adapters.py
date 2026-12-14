@@ -2621,6 +2621,8 @@ def tnew(source, fetch, today):
                                      headers={"Content-Type": "application/json", "User-Agent": USER_AGENT})
     with urllib.request.urlopen(request, timeout=30) as response:
         productions = json.loads(response.read())
+    if isinstance(productions, dict):  # newer TNEW versions (ZACH) wrap the list
+        productions = productions.get("productions") or []
     categories = source.get("product_types", {})
     events = []
     for production in productions:
