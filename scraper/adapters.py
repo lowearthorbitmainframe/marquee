@@ -2350,7 +2350,7 @@ def ical_repeats(start, rule, skipped, first, last):
 def ical_feed(source, fetch, today):
     """A standard iCalendar (.ics) feed: WordPress's Events Manager at /events.ics (Harvard & Stone),
     a public Google Calendar (Little Longhorn Saloon, NeWorlDeli) or a Timely calendar's subscribe
-    link (Continental Club, C-Boy's). Repeating entries, such as a Wednesday residency, are spelled
+    link (ARTSmemphis). Repeating entries, such as a Wednesday residency, are spelled
     out date by date for the next four months, leaving out the dates the calendar cancels or moves.
     With "title_times", an all-day entry's time is read from its title ("Kate Howard 7-9" is 7 p.m.)."""
     url = source["url"]
@@ -2453,6 +2453,52 @@ def ical_place(source, fields):
         if re.search(pattern, name, re.I):
             return {"venue": venue, "venue_info": info}
     return {"venue": slugify(name), "venue_info": info}
+
+
+def timely_pages(source, fetch, today):
+    """Timely calendars (Continental Club, C-Boy's) read from their public pages on events.timely.fun.
+    Timely's own data API (timelyapp.time.ly) asks crawlers to stay away, so the calendar's sitemap
+    gives each date's event page (".../event/<id>/<local date and time>"), and each page carries
+    JSON-LD with the show's name, UTC start and room. `days` limits how far ahead to read (each date
+    is its own page); `rooms` maps a room name to its venue id, or [id, venue info], and drops
+    rooms it doesn't name (the Continental Club's calendar also holds its upstairs Gallery)."""
+    base = "https://events.timely.fun/%s" % source["slug"]
+    last = (today + timedelta(days=source.get("days", 45))).strftime("%Y%m%d")
+    first = today.strftime("%Y%m%d")
+    pages = sorted(set((day, url) for url, day in re.findall(
+        r"<loc>(%s/event/\d+/(\d{8})\d*)</loc>" % re.escape(base), fetch(base + "/sitemap.xml"))
+        if first <= day <= last))[:source.get("limit", 200)]
+    events = []
+    for number, (_, url) in enumerate(pages):
+        if number:
+            time.sleep(source.get("delay", 0.5))
+        try:
+            items = list(json_ld_events(fetch(url)))
+        except Exception:
+            continue
+        for item in items[:1]:
+            start = parse_iso(item.get("startDate"))
+            if not start or "Cancel" in str(item.get("eventStatus")):
+                continue
+            place = item.get("location") if isinstance(item.get("location"), dict) else {}
+            room = clean_text(html.unescape(str(place.get("name") or "")))
+            venue, info = source["venue"], None
+            if source.get("rooms"):
+                match = next((v for pattern, v in source["rooms"].items() if re.search(pattern, room, re.I)), None)
+                if not match:
+                    continue
+                venue, info = match if isinstance(match, list) else (match, None)
+            event = {
+                "venue": venue,
+                "title": clean_text(html.unescape(item.get("name") or "")),
+                "start": start,
+                "url": url,
+                "image": image_url(item.get("image")),
+            }
+            if info:
+                event["venue_info"] = info
+            events.append(event)
+    return events
 
 
 def thundertix(source, fetch, today):
