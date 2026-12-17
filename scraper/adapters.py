@@ -766,18 +766,25 @@ def tribe_events(source, fetch, today):
 
 
 def eventbrite_organizer(source, fetch, today):
-    """An organizer's Eventbrite page, for rooms with no site of their own."""
+    """An organizer's Eventbrite page, for rooms with no site of their own. `place` keeps events
+    whose venue name or city matches it (Galactic Panther also runs a room in Morgantown);
+    `drop` is a regex removed from titles ("LIVE MUSIC: ")."""
     data = next_data(fetch(source["url"]))
     events = []
     for item in data.get("upcomingEvents") or []:
         start = parse_iso("%sT%s" % (item.get("start_date"), item.get("start_time")))
         if not start:
             continue
+        if source.get("place"):
+            venue = item.get("primary_venue") or {}
+            where = "%s %s" % (venue.get("name") or "", (venue.get("address") or {}).get("city") or "")
+            if not re.search(source["place"], where, re.I):
+                continue
         image = item.get("image") or {}
         availability = item.get("ticket_availability") or {}
         events.append({
             "venue": source["venue"],
-            "title": item["name"],
+            "title": clean_text(re.sub(source["drop"], "", item["name"], flags=re.I)) if source.get("drop") else item["name"],
             "start": start,
             "ticket_url": item.get("url"),
             "image": image.get("url"),
@@ -1401,7 +1408,7 @@ def webflow_shows(source, fetch, today):
     for card in page.split(source["card"])[1:]:
         # `link` names the ticket links on sites that aren't Webflow but lay shows out the same way (Etix venues).
         link = re.search(r'href="([^"]*(?:%s)[^"]*)"' % source.get("link", r"/shows?/|tixr\.com|/events?/"), card)
-        title = re.search(r'class="[^"]*%s[^"]*"[^>]*>([^<]+)<' % source["title"], card) if source.get("title") else None
+        title = re.search(r'class="[^"]*%s[^"]*"[^>]*>(?:<div>)?([^<]+)<' % source["title"], card) if source.get("title") else None  # Taffeta wraps it in a <div>
         if source.get("heading") and not title:
             # Opendate cards put a "SOLD OUT" badge in a <strong> ahead of the title's.
             title = next((m for m in re.finditer(r'<%s[^>]*>\s*(?:<a[^>]*>)?([^<]+)<' % source["heading"], card)
@@ -3657,4 +3664,61 @@ def rustic_music(source, fetch, today):
             "start": combine(start, time_of_day) if time_of_day else datetime.combine(start, datetime.min.time()),
             "url": urllib.parse.urljoin(source["url"], link.group(1)) if link else None,
         })
+    return events
+
+
+def plough_calendar(source, fetch, today):
+    """The Plough and Stars' month calendar: day cells (id='20261218') with rows of a short time
+    ("10p", "4-6p") and the band. `months` is how many months to read, via ?month=1&year=2027."""
+    events = []
+    year, month = today.year, today.month
+    for number in range(source.get("months", 2)):
+        url = source["url"] + ("" if not number else "?month=%d&year=%d" % (month, year))
+        for day, cell in re.findall(r"<div id='(\d{8})' class='day'>(.*?)(?=<div id='\d{8}' class='day'>|$)", fetch(url), re.S):
+            when = datetime.strptime(day, "%Y%m%d").date()
+            for row in cell.split("class='row'")[1:]:
+                clock = re.search(r"flex_item_left'>\s*(\d{1,2})(?::(\d{2}))?(?:-[\d:]+)?\s*([ap])", row)
+                name = re.search(r"class='event'>(.*?)</div>", row, re.S)
+                if not name:
+                    continue
+                start = datetime.combine(when, datetime.min.time())
+                if clock:
+                    hour = int(clock.group(1)) % 12 + (12 if clock.group(3) == "p" else 0)
+                    start = start.replace(hour=hour, minute=int(clock.group(2) or 0))
+                link = re.search(r'href="([^"]+)"', name.group(1))
+                events.append({
+                    "venue": source["venue"],
+                    "title": clean_text(html.unescape(re.sub(r"<[^>]+>", " ", name.group(1)))),
+                    "start": start,
+                    "url": link.group(1) if link else None,
+                })
+        month, year = (1, year + 1) if month == 12 else (month + 1, year)
+        if number + 1 < source.get("months", 2):
+            time.sleep(1)
+    return events
+
+
+def odeum_events(source, fetch, today):
+    """The Greenwich Odeum's Next.js site, whose page data carries each show's date, showTime,
+    slug, title and ticket link."""
+    page = fetch(source["url"]).replace('\\"', '"')
+    events, seen = [], set()
+    for chunk in page.split('{"_id":"')[1:]:
+        day = re.search(r'"date":"(\d{4}-\d{2}-\d{2})"', chunk)
+        title = re.search(r'"title":"((?:[^"\\]|\\.)*)"', chunk)
+        slug = re.search(r'"slug":"([^"]+)"', chunk)
+        if not (day and title and slug) or slug.group(1) in seen:
+            continue
+        seen.add(slug.group(1))
+        ticket = re.search(r'"ticketUrl":"([^"]+)"', chunk)
+        when = datetime.strptime(day.group(1), "%Y-%m-%d").date()
+        clocks = [parse_clock(c) for c in re.findall(r'"showTime2?":"([^"]+)"', chunk)] or [None]
+        for clock in clocks:  # showTime2 is a second show that night
+            events.append({
+                "venue": source["venue"],
+                "title": clean_text(html.unescape(json.loads('"%s"' % title.group(1)))),
+                "start": combine(when, clock),
+                "url": urllib.parse.urljoin(source["url"], "/events/" + slug.group(1)),
+                "ticket_url": ticket.group(1) if ticket else None,
+            })
     return events
