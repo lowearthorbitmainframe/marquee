@@ -2909,6 +2909,8 @@ def tnew(source, fetch, today):
         for performance in production.get("performances") or []:
             if not performance.get("isPerformanceVisible", True):
                 continue
+            if source.get("place") and not re.search(source["place"], performance.get("productTypeName") or ""):
+                continue  # the BSO names each performance's hall in its product type
             status = (performance.get("performanceStatusMessage") or "").lower()
             event = {
                 "venue": source["venue"],
@@ -4035,3 +4037,168 @@ def text_schedule(source, fetch, today):
             name = clean_text(name)
     return events
 
+
+
+def piecal_events(source, fetch, today):
+    """WordPress sites using the Pie Calendar plugin (Skyway Theatre): the page hands FullCalendar
+    every event as JSON in `eventSources: [[{title, start, permalink, ...}]]`."""
+    page = fetch(source["url"])
+    at = page.find("eventSources: [")
+    if at < 0:
+        raise ValueError("no Pie Calendar data found")
+    items, _ = json.JSONDecoder().raw_decode(page, at + len("eventSources: "))
+    events = []
+    for group in items:
+        for item in group if isinstance(group, list) else [group]:
+            start = parse_iso(item.get("start"))
+            if not start or start.date() < today:
+                continue
+            events.append({
+                "venue": source["venue"],
+                "title": clean_text(html.unescape(item.get("title") or "")),
+                "start": start,
+                "url": item.get("permalink") or source["url"],
+            })
+    return events
+
+
+def club331(source, fetch, today):
+    """The 331 Club's home-page calendar: one `class="event"` block per day (month and date spans),
+    each column a set like "Act<br>Act<br>9:30pm". The acts become the title."""
+    events = []
+    for block in fetch(source["url"]).split('<div class="event">')[1:]:
+        when = re.search(r'class="month">([^<]+)</span>\s*<span class="date">(\d+)<', block)
+        if not when:
+            continue
+        day = parse_month_day("%s %s" % (when.group(1), when.group(2)), today)
+        if not day:
+            continue
+        for column in re.findall(r'<div class="column">(.*?)</div>', block, re.S):
+            lines = [clean_text(html.unescape(re.sub(r"<[^>]+>", "", line))) for line in re.split(r"<br\s*/?>|</p>\s*<p>", column)]
+            lines = [line for line in lines if line]
+            clock = None
+            if lines and re.match(r"\d{1,2}(:\d\d)?\s*(-\s*\d{1,2}(:\d\d)?\s*)?[ap]\.?m", lines[-1], re.I):
+                clock = _range_start(lines.pop())
+            if not lines:
+                continue
+            events.append({
+                "venue": source["venue"],
+                "title": ", ".join(lines),
+                "start": combine(day, clock),
+                "url": source["url"],
+            })
+    return events
+
+
+def show_times_pages(source, fetch, today):
+    """Chanhassen Dinner Theatres: the WordPress API lists each concert, comedy and drag show
+    (`types`: post type -> category), and each show's page has a show-times table of
+    "2026-12-26 | dinner seating | 7:30PM" rows. Only the newest `limit` posts of each type are read."""
+    base = source["url"].rstrip("/")
+    events = []
+    for post_type, category in source["types"].items():
+        listing = json.loads(fetch("%s/wp-json/wp/v2/%s?per_page=%d&_fields=link,title" % (base, post_type, source.get("limit", 20))))
+        for post in listing:
+            time.sleep(1)
+            try:
+                page = fetch(post["link"])
+            except Exception:
+                continue
+            table = page.split("show-times-table", 1)
+            if len(table) < 2:
+                continue
+            image = re.search(r'<meta property="og:image" content="([^"]+)"', page)
+            for row in re.findall(r"<tr[^>]*>(.*?)</tr>", table[1].split("</table>", 1)[0], re.S):
+                cells = [clean_text(re.sub(r"<[^>]+>", "", cell)) for cell in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+                if len(cells) < 2 or not re.match(r"\d{4}-\d\d-\d\d$", cells[0]):
+                    continue
+                day = date.fromisoformat(cells[0])
+                if day < today:
+                    continue
+                events.append({
+                    "venue": source["venue"],
+                    "title": clean_text(html.unescape(post["title"]["rendered"])),
+                    "start": combine(day, parse_clock(cells[-1])),
+                    "url": post["link"],
+                    "image": image.group(1) if image else None,
+                    "category": category,
+                })
+    return events
+
+
+def wix_event_data(source, fetch, today):
+    """Wix sites whose event widget shows cards without times (Le Mondo, Bootleggers): the page's
+    embedded data has each event's scheduling (UTC start and time zone), title and slug.
+    `prefixes` maps a leading "MUSIC:" style label to a category and drops it from the title."""
+    page = fetch(source["url"])
+    base = re.match(r"https?://[^/]+", source["url"]).group(0)
+    prefixes = source.get("prefixes", {})
+    events, seen = [], set()
+    pattern = (r'"scheduling":\{"config":\{"scheduleTbd":(true|false),"startDate":"([^"]+)"[^{}]*?"timeZoneId":"([^"]+)"'
+               r'.*?\},"title":"((?:[^"\\]|\\.)*)".*?"slug":"([^"]+)"')
+    for tbd, start, zone, title, slug in re.findall(pattern, page, re.S):
+        when = datetime.fromisoformat(start.replace("Z", "+00:00")).astimezone(ZoneInfo(zone.replace("\\/", "/"))).replace(tzinfo=None)
+        if when.date() < today or slug in seen:
+            continue
+        seen.add(slug)
+        name = clean_text(html.unescape(json.loads('"%s"' % title)))
+        event = {"venue": source["venue"], "title": name, "start": when,
+                 "url": "%s/events/%s" % (base, slug)}
+        label = re.match(r"([A-Z][A-Z /&]+):\s*(.+)", name)
+        if label:
+            event["title"] = label.group(2).strip()
+            for word, category in prefixes.items():
+                if re.search(word, label.group(1), re.I):
+                    event["category_guess"] = category
+                    break
+        if tbd == "true":
+            event["start"] = datetime.combine(when.date(), datetime.min.time())
+        events.append(event)
+    if not events and '"scheduling"' not in page:
+        raise ValueError("no Wix event data found")
+    return events
+
+
+def hennepin_venue(source, fetch, today):
+    """Hennepin Arts venue pages (the Dudley Riggs Theatre, home of the Brave New Workshop): the page
+    links each run, and each run's page lists every performance as "Thursday, December 17 at 7:30 PM".
+    Runs whose JSON-LD location is not `place` are left out."""
+    base = re.match(r"https?://[^/]+", source["url"]).group(0)
+    links = []
+    for slug in re.findall(r'href="(/events/[a-z0-9-]+)"', fetch(source["url"])):
+        if slug != "/events/broadway" and slug not in links:
+            links.append(slug)
+    events = []
+    for slug in links[:source.get("limit", 20)]:
+        time.sleep(1)
+        try:
+            page = fetch(base + slug)
+        except Exception:
+            continue
+        location = re.search(r'"location":\{"@type":"Place","name":"([^"]+)"', page)
+        if source.get("place") and not (location and re.search(source["place"], location.group(1))):
+            continue
+        title = re.search(r'<meta property="og:title" content="([^"]+)"', page)
+        image = re.search(r'<meta property="og:image" content="([^"]+)"', page)
+        seen = set()
+        for row in page.split('class="performance flex')[1:]:
+            when = re.search(r'performance--date[^>]*>([^<]+)<', row)
+            if not when:
+                continue
+            text = html.unescape(when.group(1))
+            day = parse_month_day(re.sub(r"^\w+,\s*", "", text.split(" at ")[0]), today)
+            clock = parse_clock(text.split(" at ")[-1]) if " at " in text else None
+            if not day or (day, clock) in seen:
+                continue
+            seen.add((day, clock))
+            ticket = re.search(r'<a[^>]+href="(https?://[^"]+)"', row.split('class="performance flex')[0])
+            events.append({
+                "venue": source["venue"],
+                "title": clean_text(html.unescape(title.group(1))) if title else slug,
+                "start": combine(day, clock),
+                "url": base + slug,
+                "ticket_url": ticket.group(1) if ticket else base + slug,
+                "image": html.unescape(image.group(1)) if image else None,
+                "sold_out": "sold out" in row[:3000].lower(),
+            })
+    return events
