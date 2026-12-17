@@ -2235,9 +2235,10 @@ def astro_shows(source, fetch, today):
         except ValueError:
             continue
         for item in shows(data):
-            start = parse_iso(item["date"])
+            # Opendate's "date" is the doors time; "startTime", when given, is the show's.
+            start = parse_iso(item.get("startTime") or item["date"])
             key = (item["title"], item["date"])
-            if not start or key in seen:
+            if not start or key in seen or item.get("canceledAt") or item.get("isPrivate"):
                 continue
             seen.add(key)
             link = item.get("publicTicketingUrl") or item.get("venuePermalink")
@@ -2248,6 +2249,7 @@ def astro_shows(source, fetch, today):
                 "url": item.get("venuePermalink") or link,
                 "ticket_url": link,
                 "image": item.get("image") if isinstance(item.get("image"), str) else None,
+                "sold_out": bool(item.get("soldOut")),
             })
     return events
 
@@ -3493,4 +3495,88 @@ def month_cells(source, fetch, today):
                 })
         month = month % 12 + 1
         year += month == 1
+    return events
+
+
+def martyrs_calendar(source, fetch, today):
+    """Martyrs' (Chicago): a Drupal calendar view. Each row has "Thu, Dec 17th - Doors 7PM - Show 8PM"
+    and the bill as a table of band links, openers first."""
+    page = fetch(source["url"])
+    events = []
+    for row in re.split(r'<div class="views-row ', page)[1:]:
+        when = re.search(r'show-schedule-value">\s*<span class="field-content">([^<]+)<', row)
+        if not when:
+            continue
+        day = parse_month_day(when.group(1), today)
+        if not day:
+            continue
+        show = re.search(r"Show\s+(\d{1,2}(?::\d{2})?\s*[AP]M)", when.group(1), re.I)
+        bands = re.search(r'show-bands-nid">(.*?)</table>', row, re.S)
+        names = [clean_text(html.unescape(re.sub(r"<[^>]+>", "", n))).strip("\xa0 ")
+                 for n in re.findall(r"<td>(.*?)</td>", bands.group(1), re.S)] if bands else []
+        names = [n for n in reversed(names) if n and not re.search(r"click here|\btip\b|special guest|^w/|on sale|^featuring", n, re.I)]
+        if not names:
+            continue
+        image = re.search(r'<img src="([^"]+)"', row)
+        events.append({"venue": source["venue"], "title": " / ".join(names), "artists": names,
+                       "start": combine(day, parse_clock(show.group(1)) if show else parse_clock(when.group(1))),
+                       "url": source["url"], "ticket_url": source["url"],
+                       "image": image.group(1) if image else None,
+                       "sold_out": bool(re.search(r"sold\s*out", when.group(1), re.I))})
+    return events
+
+
+def petes_calendar(source, fetch, today):
+    """Pete's Candy Store (Brooklyn): a dated list, "December 17th (Thursday)", then one card per act
+    with its time."""
+    page = fetch(source["url"])
+    events = []
+    for block in re.split(r'class="CalendarStyles-module__\w+__styledDate">', page)[1:]:
+        day = parse_month_day(block[:60], today)
+        if not day:
+            continue
+        for card in re.split(r'class="CalendarStyles-module__\w+__event">', block)[1:]:
+            title = re.search(r'styledTitle">(.*?)</h3>', card, re.S)
+            if not title:
+                continue
+            clock = re.search(r'styledContent">\s*(\d{1,2}(?::\d{2})?\s*[ap]m)', card, re.I)
+            link = re.search(r'styledLink"[^>]*href="([^"]+)"', card)
+            image = re.search(r'<img src="([^"]+)"', card)
+            events.append({"venue": source["venue"], "title": clean_text(html.unescape(re.sub(r"<[^>]+>", "", title.group(1)))),
+                           "start": combine(day, parse_clock(clock.group(1)) if clock else None),
+                           "url": source["url"], "ticket_url": link.group(1) if link and "eventbrite" in link.group(1) else source["url"],
+                           "image": image.group(1) if image else None})
+    return events
+
+
+def groundplan_calendar(source, fetch, today):
+    """WordPress sites on the Groundplan calendar plugin (54 Below): a month grid of days, each with
+    its shows and their performance times. Reads `months` months (default 3) via ?month=December+2026."""
+    events, seen = [], set()
+    first = today.replace(day=1)
+    for ahead in range(source.get("months", 3)):
+        month = (first + timedelta(days=32 * ahead)).replace(day=1)
+        page = fetch(source["url"] + "?month=" + month.strftime("%B+%Y"))
+        for cell in re.split(r"<div class='date day ", page)[1:]:
+            label = re.search(r'day__month">(\w+)</span><span class="day__number">(\d+)', cell)
+            if not label:
+                continue
+            day = parse_month_day("%s %s" % label.groups(), today)
+            if not day or day < today:
+                continue
+            for item in re.split(r'<li class="event-image ', cell)[1:]:
+                title = re.search(r'<a href="([^"]+)"[^>]*>\s*<span class="title">(.*?)</span>', item, re.S)
+                if not title or re.match(r"\s*livestream", title.group(2), re.I):
+                    continue
+                image = re.search(r'\ssrc="(https://[^"]+)"', item)
+                for perf in re.findall(r'<span class="([^"]*)">(?:<a [^>]*>)?\s*<span class="performance-time">([^<]+)<', item):
+                    start = combine(day, parse_clock(perf[1]))
+                    key = (title.group(1), start)
+                    if key in seen or "cancel" in perf[0]:
+                        continue
+                    seen.add(key)
+                    events.append({"venue": source["venue"], "title": clean_text(html.unescape(title.group(2))),
+                                   "start": start, "url": title.group(1), "ticket_url": title.group(1),
+                                   "image": image.group(1) if image else None,
+                                   "sold_out": "sold" in perf[0]})
     return events
