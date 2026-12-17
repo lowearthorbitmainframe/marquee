@@ -714,10 +714,12 @@ def la_phil(source, fetch, today):
 
 def tribe_events(source, fetch, today):
     """WordPress sites running The Events Calendar, which has a public JSON feed.
-    `category_map` [[pattern, category], ...] reads the site's own event categories (The Rockwell)."""
+    `category_map` [[pattern, category], ...] reads the site's own event categories (The Rockwell).
+    `params` adds feed filters ({"categories": "tunes"}); `places` {pattern: [id, info]} keeps only
+    the locations a chain's feed names that match, each as its own venue (Truck Yard)."""
     events = []
     url = "%s/wp-json/tribe/events/v1/events?%s" % (source["url"], urllib.parse.urlencode(
-        {"per_page": 50, "start_date": today.isoformat()}))
+        dict({"per_page": 50, "start_date": today.isoformat()}, **source.get("params", {}))))
     skip = re.compile(source["skip"], re.I) if source.get("skip") else None
     for _ in range(source.get("pages", 4)):
         data = json.loads(fetch(url))
@@ -732,6 +734,11 @@ def tribe_events(source, fetch, today):
             if source.get("citywide") and (not venue.get("venue") or re.search(
                     source.get("skip_places", "$^"), "%s %s" % (name, address), re.I)):
                 continue  # a citywide series' event with no hall named, or one out of town
+            place = None
+            if source.get("places"):
+                place = next((v for pattern, v in source["places"].items() if re.search(pattern, name, re.I)), None)
+                if not place:
+                    continue
             image = item.get("image") if isinstance(item.get("image"), dict) else {}
             start = datetime.strptime(item["start_date"], "%Y-%m-%d %H:%M:%S")
             if item.get("all_day"):
@@ -739,9 +746,9 @@ def tribe_events(source, fetch, today):
             events.append({
                 # A citywide series (Columbus Jazz Orchestra) plays several halls; `venue_map` points
                 # names the app spells differently ("Lincoln Theatre") at their existing venue.
-                "venue": source.get("venue") or next((v for pattern, v in (source.get("venue_map") or {}).items()
-                                                      if re.search(pattern, name, re.I)), slugify(name)),
-                "venue_info": {"name": name, "address": address or None},
+                "venue": place[0] if place else source.get("venue") or next(
+                    (v for pattern, v in (source.get("venue_map") or {}).items() if re.search(pattern, name, re.I)), slugify(name)),
+                "venue_info": place[1] if place else {"name": name, "address": address or None},
                 "title": title,
                 "start": start,
                 "url": item.get("url"),
@@ -3301,9 +3308,11 @@ def event_pages(source, fetch, today):
             place = place[0] if isinstance(place, list) and place else place
             name = clean_text(html.unescape(str(place.get("name") or ""))) if isinstance(place, dict) else ""
             info = {"name": name, "address": json_ld_address(place)}
-            if not name or re.search(source.get("skip_places", r"^(tbd|tba|online|virtual)\b"), "%s %s" % (name, info["address"]), re.I):
+            if not name and source.get("venue"):  # one venue's own site, whose JSON-LD leaves the place out (Emmit's Place)
+                name, info = source["venue"], None
+            elif not name or re.search(source.get("skip_places", r"^(tbd|tba|online|virtual)\b"), "%s %s" % (name, info["address"]), re.I):
                 continue
-            venue = next((v for pattern, v in (source.get("venue_map") or {}).items() if re.search(pattern, name, re.I)), slugify(name))
+            venue = source.get("venue") or next((v for pattern, v in (source.get("venue_map") or {}).items() if re.search(pattern, name, re.I)), slugify(name))
             events.append({
                 "title": clean_text(html.unescape(item.get("name") or "")),
                 "start": start,
@@ -3579,4 +3588,73 @@ def groundplan_calendar(source, fetch, today):
                                    "start": start, "url": title.group(1), "ticket_url": title.group(1),
                                    "image": image.group(1) if image else None,
                                    "sold_out": "sold" in perf[0]})
+    return events
+
+
+def tickettailor_box_office(source, fetch, today):
+    """Ticket Tailor box offices (tickettailor.com/events/<name>), such as Harmonie Hall's: each listing
+    gives the title and "Thu Jan 14, 2027 7:15 PM - 10:00 PM"."""
+    events = []
+    for card in fetch(source["url"]).split('<li class="events-listing__item')[1:]:
+        link = re.search(r'<a [^>]*href="([^"]+)" class="event__link">(.*?)</a>', card, re.S)
+        when = re.search(r'class="event-meta__date">(.*?)</span>\s*<span class="event-meta__location', card, re.S)
+        if not (link and when):
+            continue
+        text = clean_text(re.sub(r"<[^>]+>", " ", when.group(1)))
+        day = re.search(r"(\w{3}) (\d{1,2}) ?, (\d{4})", text)
+        if not day:
+            continue
+        start = datetime.strptime("%s %s %s" % day.groups(), "%b %d %Y")
+        clock = parse_clock(text)
+        image = re.search(r'<img src="([^"]+)"', card)
+        events.append({
+            "venue": source["venue"],
+            "title": clean_text(html.unescape(link.group(2))),
+            "start": combine(start.date(), clock) if clock else start,
+            "url": urllib.parse.urljoin("https://www.tickettailor.com", html.unescape(link.group(1))),
+            "image": html.unescape(image.group(1)) if image else None,
+        })
+    return events
+
+
+def ticketsauce_feed(source, fetch, today):
+    """The JSON feed behind a Ticketsauce events widget (Rowdy's sells through Outhouse Tickets,
+    a Ticketsauce white label). `url` is the widget's events_by_organization address."""
+    data = json.loads(fetch(source["url"])).get("data") or {}
+    events = []
+    for entry in (data.values() if isinstance(data, dict) else data):
+        item = entry.get("Event") or {}
+        start = item.get("start") and datetime.strptime(item["start"], "%Y-%m-%d %H:%M:%S")
+        if not start or item.get("is_dateless") or item.get("password_protected"):
+            continue
+        events.append({
+            "venue": source["venue"],
+            "title": clean_text(html.unescape(item.get("name") or "")),
+            "start": start,
+            "url": item.get("url"),
+            "image": item.get("thumb_url"),
+        })
+    return events
+
+
+def rustic_music(source, fetch, today):
+    """The Rustic's per-location music pages: cards with a data-event-title, "Friday December 18"
+    and "3:00 PM - 5:00 PM"."""
+    page = fetch(source["url"])
+    events = []
+    for card in page.split('data-event-title="')[1:]:
+        title = html.unescape(card.split('"', 1)[0])
+        link = re.search(r'data-href="([^"]+)"', card)
+        day = re.search(r'data-event-rollover-date>([^<]+)<', card)
+        clock = re.search(r'data-event-rollover-time>([^<]+)<', card)
+        start = parse_month_day(day.group(1), today) if day else None
+        if not (title and start):
+            continue
+        time_of_day = parse_clock(clock.group(1)) if clock else None
+        events.append({
+            "venue": source["venue"],
+            "title": clean_text(title),
+            "start": combine(start, time_of_day) if time_of_day else datetime.combine(start, datetime.min.time()),
+            "url": urllib.parse.urljoin(source["url"], link.group(1)) if link else None,
+        })
     return events
