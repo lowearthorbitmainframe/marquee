@@ -730,7 +730,7 @@ def tribe_events(source, fetch, today):
             if skip and (skip.search(title) or skip.search(categories)):
                 continue
             venue = item.get("venue") if isinstance(item.get("venue"), dict) else {}
-            name = clean_text(venue.get("venue")) or source["name"]
+            name = clean_text(venue.get("venue")) or source.get("name") or ""
             address = ", ".join(x for x in [venue.get("address"), venue.get("city")] if x)
             if source.get("citywide") and (not venue.get("venue") or re.search(
                     source.get("skip_places", "$^"), "%s %s" % (name, address), re.I)):
@@ -3841,3 +3841,197 @@ def lager_house(source, fetch, today):
                 "image": item.get("image"),
             })
     return events
+
+
+def _range_start(text):
+    """'9:00P - 1:00A' -> (21, 0); '4:00 - 6:00P' and '12 noon-4:00pm' take the end's am/pm."""
+    text = re.sub(r"\bnoon\b", "pm", text or "", flags=re.I)
+    match = re.match(r"\s*(\d{1,2})(?::(\d{2}))?\s*([ap])?\.?m?\.?(?:\s*(?:-|–|to)\s*\d{1,2}(?::\d{2})?\s*([ap]))?", text, re.I)
+    if not match:
+        return None
+    half = (match.group(3) or match.group(4) or "").lower()
+    if not half:
+        return None
+    hour = int(match.group(1)) % 12
+    if half == "p":
+        hour += 12
+    if match.group(4) and not match.group(3) and half == "p" and int(match.group(1)) > 9 and int(match.group(1)) != 12:
+        hour -= 12  # "11:00 - 1:45P" starts in the morning
+    return hour, int(match.group(2) or 0)
+
+
+def broadway_oyster(source, fetch, today):
+    """Broadway Oyster Bar's hand-built music page: a "SATURDAY ☆ DECEMBER 19th" heading per day,
+    then each act as a Gal-subtitle with a Gal-time like "9:00P - 1:00A / $15 Cover"."""
+    events = []
+    for block in fetch(source["url"]).split('class="Gal-title">')[1:]:
+        day = parse_month_day(html.unescape(block[:120]), today)
+        if not day:
+            continue
+        for name, when in re.findall(r'class="Gal-subtitle">(.*?)</span>.*?class="Gal-time">(.*?)</span>', block, re.S):
+            links = re.findall(r'href="(https://[^"]*ticketspice[^"]*)"', block)
+            events.append({
+                "venue": source["venue"],
+                "title": clean_text(html.unescape(re.sub(r"<[^>]+>", " ", name))),
+                "start": combine(day, _range_start(when)),
+                "ticket_url": links[0] if len(links) == 1 else None,
+            })
+    return events
+
+
+def calendar_events_var(source, fetch, today):
+    """Pages that keep a FullCalendar list in `var calendarEvents = "[...]"` (Blue Strawberry):
+    id, title, show (a subtitle), start "YYYY-MM-DD HH:MM", DetailUrl, show_cover, event_type."""
+    page = fetch(source["url"])
+    match = re.search(r'var calendarEvents = "((?:[^"\\]|\\.)*)"', page)
+    if not match:
+        raise ValueError("no calendarEvents on the page")
+    events = []
+    for item in json.loads(json.loads('"%s"' % match.group(1))):
+        if item.get("event_type") == "PRIVATE" or item.get("show_status") == "CANCELED":
+            continue
+        cover = item.get("show_cover")
+        events.append({
+            "venue": source["venue"],
+            "title": clean_text(html.unescape(item.get("title") or "")),
+            "start": datetime.strptime(item["start"][:16], "%Y-%m-%d %H:%M"),
+            "url": item.get("DetailUrl"),
+            "ticket_url": item.get("TicketUrl"),
+            "image": urllib.parse.urljoin(source["url"], "/uploads/show/" + cover) if cover and source.get("images") else None,
+        })
+    return events
+
+
+def carbonhouse_venue(source, fetch, today):
+    """Carbonhouse ticketing sites (MetroTix): a venue page lists runs, and each run's detail page
+    lists every performance as "Wed. January 6, 2027 / 7:30 PM". `link` keeps the detail pages wanted."""
+    page = fetch(source["url"])
+    links = []
+    for link in re.findall(r'href="(%s)"' % source["link"], page):
+        if link not in links:
+            links.append(link)
+    events = []
+    for url in links[:source.get("limit", 30)]:
+        time.sleep(1)
+        try:
+            detail = fetch(url)
+        except Exception:
+            continue
+        title = re.search(r'<h1[^>]*>(.*?)</h1>', detail, re.S) or re.search(r"<title>([^<|]+)", detail)
+        image = re.search(r'<meta property="og:image" content="([^"]+)"', detail)
+        text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", detail))
+        seen = set()
+        for month, day, year, clock in re.findall(r"(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})\s*,\s*(\d{4})\s*/\s*(\d{1,2}:\d{2}\s*[AP]M)", text):
+            start = combine(datetime.strptime("%s %s %s" % (month, day, year), "%B %d %Y").date(), parse_clock(clock))
+            if start in seen:
+                continue
+            seen.add(start)
+            events.append({
+                "venue": source["venue"],
+                "title": clean_text(html.unescape(re.sub(r"<[^>]+>", " ", title.group(1)))) if title else url,
+                "start": start,
+                "url": url,
+                "image": image.group(1) if image else None,
+            })
+    return events
+
+
+def showare_xml(source, fetch, today):
+    """ShoWare box offices publish an XML feed: Event > Performances > Performance with
+    PerformanceName, PerformanceDateTime "1/20/2027 7:30:00 PM", PerformanceURL, PerformanceStatus
+    and VenueName. `place` is a regex for the VenueName to keep."""
+    events = []
+    for performance in re.findall(r"<Performance>(.*?)</Performance>", fetch(source["url"]), re.S):
+        field = lambda name: html.unescape((re.search(r"<%s>([^<]*)</%s>" % (name, name), performance) or [None, ""])[1]).strip()
+        if source.get("place") and not re.search(source["place"], field("VenueName"), re.I):
+            continue
+        try:
+            start = datetime.strptime(field("PerformanceDateTime"), "%m/%d/%Y %I:%M:%S %p")
+        except ValueError:
+            continue
+        events.append({
+            "venue": source["venue"],
+            "title": clean_text(html.unescape(field("PerformanceName"))),
+            "start": start,
+            "ticket_url": field("PerformanceURL") or None,
+            "sold_out": "sold out" in field("PerformanceStatus").lower(),
+        })
+    return events
+
+
+def sugar_calendar(source, fetch, today):
+    """Sugar Calendar's event-list block (WordPress): each event has an h4 title link and a
+    <time datetime="2026-12-18T20:00:00-0600">."""
+    events = []
+    for card in fetch(source["url"]).split("event-list-block__event__title")[1:]:
+        link = re.search(r'<a href="([^"]+)">(.*?)</a>', card, re.S)
+        when = re.search(r'datetime="(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})', card)
+        if not (link and when):
+            continue
+        events.append({
+            "venue": source["venue"],
+            "title": clean_text(html.unescape(re.sub(r"<[^>]+>", " ", link.group(2)))),
+            "start": datetime.strptime(when.group(1), "%Y-%m-%dT%H:%M"),
+            "url": link.group(1),
+        })
+    return events
+
+
+def simpletix_pinboard(source, fetch, today):
+    """SimpleTix's embedded "pin board" widget; the page names the store's applicationId and the
+    widget reads contact.simpletix.com/Calendar/GetPinBoard. Cards give the title, a
+    "Fri, Dec 18, 2026 7:00 PM" line, an image and category badges, which `category_map`
+    [[pattern, category], ...] reads."""
+    query = urllib.parse.urlencode({"applicationId": source["application"], "searchText": "", "dateTime": "",
+                                    "isLimitedEvent": "true", "openEventPageType": "1", "isDisplayEventCategory": "1",
+                                    "selectedEventCategories": "", "limit": "50", "affiliate": "", "activeTab": ""})
+    events = []
+    for card in fetch("https://contact.simpletix.com/Calendar/GetPinBoard?" + query).split('class="upc-card"')[1:]:
+        title = re.search(r'title="([^"]+)"', card)
+        link = re.search(r'href="([^"]+)"', card)
+        when = re.search(r"smt-event_date_time\">\s*<p>\s*[A-Za-z]{3}, ([A-Za-z]{3} \d{1,2}, \d{4} \d{1,2}:\d{2} [AP]M)", card)
+        if not (title and when):
+            continue
+        image = re.search(r"background-image:url\('([^']+)'\)", card)
+        badges = " ".join(re.findall(r'smt-badge-label[^"]*">([^<]+)<', card))
+        events.append({
+            "venue": source["venue"],
+            "title": clean_text(html.unescape(title.group(1))),
+            "start": datetime.strptime(when.group(1), "%b %d, %Y %I:%M %p"),
+            "url": html.unescape(link.group(1)) if link else None,
+            "image": image.group(1) if image else None,
+            "category_guess": next((c for pattern, c in source.get("category_map", [])
+                                    if re.search(pattern, html.unescape(badges), re.I)), None),
+        })
+    return events
+
+
+def text_schedule(source, fetch, today):
+    """A month schedule typed out as text (Bamboulas): a "DECEMBER 4" line opens each day, then
+    each act's name is followed by its hours, "4:30PM-8:30PM". Names typed with stray capitals
+    are re-cased."""
+    page = fetch(source["url"])
+    lines = []
+    for piece in re.split(r"<[^>]+>", page):
+        for line in html.unescape(piece).split("\n"):
+            line = line.strip()
+            if line and len(line) < 120 and not re.match(r"[{.@]|var |window|function", line):
+                lines.append(line)
+    events, day, name = [], None, None
+    for line in lines:
+        heading = re.match(r"(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{1,2})$", line, re.I)
+        if heading:
+            month = datetime.strptime(heading.group(1)[:3].title(), "%b").month
+            day, name = date(infer_year(month, int(heading.group(2)), today), month, int(heading.group(2))), None
+            continue
+        clock = _range_start(line) if re.match(r"\d{1,2}(?::\d{2})?\s*(?:[ap]\.?m|noon|-)", line, re.I) else None
+        if clock and day and name:
+            events.append({"venue": source["venue"], "title": name, "start": combine(day, clock)})
+            name = None
+        elif day and not re.match(r"(open|closed)\b|[a-z]*day$|\d", line, re.I):
+            name = line
+            if not re.search(r"[a-z]", name) or re.search(r"[a-z][A-Z]|^[a-z]", name):
+                name = re.sub(r"[A-Za-z]+(?:'[A-Za-z]+)?", lambda m: m.group(0)[0].upper() + m.group(0)[1:].lower(), name)
+            name = clean_text(name)
+    return events
+
