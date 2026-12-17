@@ -15,6 +15,7 @@ import time
 import unicodedata
 import urllib.parse
 import urllib.request
+import zoneinfo
 from datetime import date, date as date_type, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -3720,5 +3721,123 @@ def odeum_events(source, fetch, today):
                 "start": combine(when, clock),
                 "url": urllib.parse.urljoin(source["url"], "/events/" + slug.group(1)),
                 "ticket_url": ticket.group(1) if ticket else None,
+            })
+    return events
+
+
+def swallow_hill(source, fetch, today):
+    """Swallow Hill Music's concert list (FacetWP pages, ?_paged=2 and on) links each show; the show's
+    page gives each date's times as "8:00 PM — Daniels Hall at Swallow Hill Music". `rooms` is a
+    regex for the rooms to keep (its own halls; it also presents shows elsewhere)."""
+    links = []
+    for number in range(1, source.get("pages", 4) + 1):
+        page = fetch(source["url"] + ("?_paged=%d" % number if number > 1 else ""))
+        found = re.findall(r'event-title"><a href="([^"]+/events/[^"]+)"', page)
+        links += [link for link in found if link not in links]
+        if not found:
+            break
+    events = []
+    for number, url in enumerate(links[:source.get("limit", 45)]):
+        time.sleep(1)
+        try:
+            page = fetch(url)
+        except Exception:
+            continue
+        title = next((item.get("name") for item in json_ld_events(page) if item.get("name")), None)
+        if not title:
+            continue
+        for label, content in re.findall(r"class='tabs__label'[^>]*>([^<]+)</label>\s*<div class='tabs__content'>(.*?)</div>", page, re.S):
+            day = parse_month_day(label, today)
+            for clock, room in re.findall(r"class='showtime__time'[^>]*>([^<]+?)\s+(?:—|&mdash;|&#8212;)\s+([^<]+)<", content):
+                if not day or not re.search(source.get("rooms", "."), room, re.I):
+                    continue
+                events.append({
+                    "venue": source["venue"],
+                    "title": clean_text(html.unescape(title)),
+                    "start": combine(day, parse_clock(clock)),
+                    "url": url,
+                })
+    return events
+
+
+def hotel_congress(source, fetch, today):
+    """Hotel Congress's calendar (Tucson): schema.org microdata cards, each classed with its room
+    ("the-century-room", "club-congress", "plaza-stage"). `rooms` maps those to venue ids, or
+    [id, venue info]; other rooms are skipped."""
+    events = []
+    for card in fetch(source["url"]).split('<div class="single-event ')[1:]:
+        room = card.split(" ", 1)[0]
+        match = source["rooms"].get(room)
+        start = re.search(r'itemprop="startDate" content="([^"]+)"', card)
+        title = re.search(r'class="inner_event_name" itemprop="name">(.*?)</div>', card, re.S)
+        if not (match and start and title):
+            continue
+        venue, info = match if isinstance(match, list) else (match, None)
+        link = re.search(r'<a href="(https?://[^"]+)"', card)
+        image = re.search(r'data-src="([^"]+)"', card)
+        events.append({
+            "venue": venue,
+            "venue_info": info,
+            "title": clean_text(html.unescape(re.sub(r"<[^>]+>", " ", title.group(1)))),
+            "start": datetime.strptime(start.group(1)[:16], "%Y-%m-%d %H:%M"),
+            "ticket_url": link.group(1) if link else None,
+            "image": html.unescape(image.group(1)) if image else None,
+            "sold_out": "SOLD OUT" in card.upper().split('class="body"')[0],
+        })
+    return events
+
+
+def brownbear_calendar(source, fetch, today):
+    """Brown Bear Software month calendars (brownbearsw.com/cal/<name>), Sahara Lounge's: each day's
+    entry lists "7p Band <br>8p Band". Only lines that start with a time are shows; the rest are
+    the booker's notes. `months` is how many months to read."""
+    events = []
+    year, month = today.year, today.month
+    for number in range(source.get("months", 2)):
+        page = fetch("%s?Date=%d-%02d-01" % (source["url"], year, month))
+        for day, text in re.findall(r"PopupWindow \('[^']+', '(\d{4}/\d{2}/\d{2})'[^>]*>(.*?)</a>", page, re.S):
+            when = datetime.strptime(day, "%Y/%m/%d").date()
+            for line in re.split(r"<br\s*/?>", text):
+                line = clean_text(html.unescape(re.sub(r"<[^>]+>", " ", line)))
+                match = re.match(r"(\d{1,2})(?::(\d{2}))?(?:\s*-\s*[\d:]+)?\s*([ap])?m?\.?\s*-?\s+(.+)", line, re.I)
+                if not match:
+                    continue
+                hour = int(match.group(1)) % 12
+                if (match.group(3) or "p").lower() == "p" and hour < 12:
+                    hour += 12  # bars write "10 The Harms" for 10 pm
+                events.append({
+                    "venue": source["venue"],
+                    "title": match.group(4),
+                    "start": datetime.combine(when, datetime.min.time()).replace(hour=hour, minute=int(match.group(2) or 0)),
+                })
+        month, year = (1, year + 1) if month == 12 else (month + 1, year)
+        time.sleep(1)
+    return events
+
+
+def lager_house(source, fetch, today):
+    """The Lager House's Angular site keeps every event in its ng-state JSON: name, slug and a UTC
+    date_event."""
+    page = fetch(source["url"])
+    state = re.search(r'<script id="ng-state"[^>]*>(.*?)</script>', page, re.S)
+    if not state:
+        raise ValueError("no ng-state on the page")
+    data = json.loads(html.unescape(state.group(1)))
+    events, seen = [], set()
+    for value in data.values():
+        for item in (value.get("b") if isinstance(value, dict) and isinstance(value.get("b"), list) else []):
+            if not isinstance(item, dict) or item.get("id") in seen or item.get("status") != "publish":
+                continue
+            start = parse_iso(item.get("date_event") or "")
+            if not start or not item.get("name"):
+                continue
+            seen.add(item.get("id"))
+            local = start.astimezone(zoneinfo.ZoneInfo(source.get("zone", "America/Detroit")))
+            events.append({
+                "venue": source["venue"],
+                "title": clean_text(html.unescape(item["name"])),
+                "start": local.replace(tzinfo=None),
+                "url": "%s/%s/%s" % (source["url"].rstrip("/"), local.date().isoformat(), item.get("slug")),
+                "image": item.get("image"),
             })
     return events
