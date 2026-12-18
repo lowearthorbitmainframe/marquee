@@ -4526,3 +4526,137 @@ def wp_block_events(source, fetch, today):
                        "ticket_url": title.group(1), "image": image.group(1) if image else None,
                        "sold_out": "momm-sold-out-band" in item})
     return events
+
+
+def restportal_events(source, fetch, today):
+    """RestPortal event widgets (502 Bar): events-paginated.php returns a month of cards as JSONP,
+    each with "12/18/26<br>Fri 9:00-12:00" and the act. Times without AM/PM are evening shows.
+    Reads `months` months (default 2); `cmpid` is the widget's data-cmpid."""
+    events, seen = [], set()
+    for offset in range(source.get("months", 2)):
+        reply = fetch("https://restportal.io/widgets/events-paginated.php?cmpID=%s&monthOffset=%d&callback=cb"
+                      % (urllib.parse.quote(source["cmpid"]), offset))
+        data = json.loads(reply[reply.find("(") + 1:reply.rfind(")")])
+        page = data.get("html", "") if isinstance(data, dict) else data
+        for card in page.split('rp-event-card">')[1:]:
+            when = re.search(r"(\d{1,2})/(\d{1,2})/(\d{2})<br>\s*\w+\s+(\d{1,2})(?::(\d\d))?\s*([ap]m)?", card, re.I)
+            name = re.search(r'<span class="music">(.*?)</span>', card, re.S)
+            if not (when and name):
+                continue
+            month, day, year, hour, minute, half = when.groups()
+            hour = int(hour) % 12 + (0 if (half or "").lower() == "am" else 12)
+            start = datetime(2000 + int(year), int(month), int(day), hour % 24, int(minute or 0))
+            title = clean_text(html.unescape(re.sub(r"<[^>]+>", " ", name.group(1))))
+            if start.date() < today or (title, start) in seen:
+                continue
+            seen.add((title, start))
+            image = re.search(r'<img src="([^"]+)"', card)
+            events.append({"venue": source["venue"], "title": title, "start": start, "url": source["url"],
+                           "ticket_url": None, "image": image.group(1) if image else None})
+    return events
+
+
+def data_sort_events(source, fetch, today):
+    """Shopify event lists whose items carry data-sort="202612182000", data-title and data-url
+    (Acoustic Music Works' in-store concerts)."""
+    page = fetch(source["url"])
+    base = re.match(r"https?://[^/]+", source["url"]).group(0)
+    events = []
+    for item in re.findall(r"<li [^>]*\sdata-event\s[^>]*>", page):
+        stamp = re.search(r'data-sort="(\d{12})"', item)
+        title = re.search(r'data-title="([^"]*)"', item)
+        link = re.search(r'data-url="([^"]*)"', item)
+        if not (stamp and title):
+            continue
+        start = datetime.strptime(stamp.group(1), "%Y%m%d%H%M")
+        if start.date() < today:
+            continue
+        url = urllib.parse.urljoin(base, html.unescape(link.group(1))) if link else source["url"]
+        events.append({"venue": source["venue"], "title": clean_text(html.unescape(title.group(1))), "start": start,
+                       "url": url, "ticket_url": url})
+    return events
+
+
+def card_event_text(source, fetch, today):
+    """WordPress card lists (Wonderlove): each card-event has an h5 date ("Friday, December 18th"),
+    an h3 title, a details line with "9:00PM-2:00AM" and a tickets link."""
+    events = []
+    for card in fetch(source["url"]).split('<div class="card-event">')[1:]:
+        day = re.search(r'<h5 class="date">\s*\w+,\s*(\w+ \d{1,2})(?:st|nd|rd|th)?', card)
+        title = re.search(r"<h3[^>]*>(.*?)</h3>", card, re.S)
+        if not (day and title):
+            continue
+        date_ = parse_month_day(day.group(1), today)
+        if not date_ or date_ < today:
+            continue
+        text = clean_text(re.sub(r"<[^>]+>", " ", card))
+        clock = re.search(r"(\d{1,2}(?::\d\d)?\s*[AP]M)\s*-", text, re.I)
+        link = re.search(r'<a href="([^"]+)"[^>]*class="btn', card)
+        image = re.search(r'<img[^>]+src="([^"]+)"', card)
+        events.append({"venue": source["venue"], "title": clean_text(html.unescape(re.sub(r"<[^>]+>", "", title.group(1)))),
+                       "start": combine(date_, parse_clock(clock.group(1))) if clock else datetime.combine(date_, datetime.min.time()),
+                       "url": source["url"], "ticket_url": link.group(1) if link else None,
+                       "image": image.group(1) if image else None})
+    return events
+
+
+def wix_gallery_shows(source, fetch, today):
+    """Wix pro-gallery grids used as a show list (the Lamp Theatre): each item links to the show's
+    page, with the title and a description of "Fri. Dec. 18\\n8 PM | $25"."""
+    events = []
+    for item in fetch(source["url"]).split('data-testid="gallery-item-item"')[1:]:
+        link = re.search(r'gallery-item-click-action-link" href="([^"]+)"', item)
+        title = re.search(r'gallery-item-title"[^>]*>(.*?)</div>', item, re.S)
+        info = re.search(r'gallery-item-description"[^>]*>(.*?)</p>', item, re.S)
+        if not (title and info):
+            continue
+        text = clean_text(html.unescape(re.sub(r"<[^>]+>|\\n", " ", info.group(1))))
+        day = re.search(r"([A-Z][a-z]{2,8})\.? (\d{1,2})\b", re.sub(r"^\w+\.?\s+", "", text))
+        if not day:
+            continue
+        date_ = parse_month_day("%s %s" % day.groups(), today)
+        if not date_ or date_ < today:
+            continue
+        clock = re.search(r"\d{1,2}(?::\d\d)?\s*[AP]M", text, re.I)
+        image = re.search(r'<img src="([^"]+)"', item)
+        url = link.group(1) if link else source["url"]
+        events.append({"venue": source["venue"], "title": clean_text(html.unescape(title.group(1))),
+                       "start": combine(date_, parse_clock(clock.group(0))) if clock else datetime.combine(date_, datetime.min.time()),
+                       "url": url, "ticket_url": url, "image": re.sub(r"/v1/fill/.*$", "", image.group(1)) if image else None})
+    return events
+
+
+def day_heading_lines(source, fetch, today):
+    """A show list typed as paragraphs (the Kenton Club): a "Friday December 18" line, then the
+    bill on the lines after it, acts joined with hyphens. Lines until the next day line make up
+    the title; days whose text matches `skip` are dropped by scrape.py as usual."""
+    lines = []
+    for piece in re.split(r"<[^>]+>", fetch(source["url"])):
+        line = clean_text(html.unescape(piece))
+        if line and len(line) < 160 and not re.match(r"[{.@<]|var |window|function", line):
+            lines.append(line)
+    days = r"(?:mon|tues|wednes|thurs|fri|satur|sun)day"
+    events, current = [], None
+    for line in lines + ["Monday January 1"]:
+        heading = re.match(days + r",?\s+([a-z]+\.? \d{1,2})$", line, re.I)
+        if heading or (current and re.search(r"^(all shows|©|powered by)|@|booking|^\d+ [NSEW]\.? ", line, re.I)):
+            if current and current[1]:
+                events.append(current)
+            current = None
+            if heading:
+                date_ = parse_month_day(heading.group(1), today)
+                current = (date_, []) if date_ else None
+            continue
+        if current is not None and not re.match(r"featuring$", line, re.I):
+            current[1].append(line)
+    out = []
+    for date_, parts in events:
+        if date_ < today:
+            continue
+        title = ", ".join(parts[:source.get("max_lines", 3)])
+        if source.get("hyphen_bill"):
+            title = re.sub(r"\s*-\s*", ", ", title)
+        title = re.sub(r"(\bpresents),", r"\1:", re.sub(r",\s*,", ",", title), flags=re.I).strip(" ,")
+        out.append({"venue": source["venue"], "title": title, "start": datetime.combine(date_, datetime.min.time()),
+                    "url": source["url"], "ticket_url": None})
+    return out
