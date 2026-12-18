@@ -3572,25 +3572,32 @@ def petes_calendar(source, fetch, today):
 
 def groundplan_calendar(source, fetch, today):
     """WordPress sites on the Groundplan calendar plugin (54 Below): a month grid of days, each with
-    its shows and their performance times. Reads `months` months (default 3) via ?month=December+2026."""
+    its shows and their performance times. Reads `months` months (default 3) via ?month=December+2026.
+    Also reads the plugin's newer markup (Livermore's Bankhead Theater: event__title, action__time);
+    `skip_classes` is a regex on an event's classes (its genres) for listings to leave out."""
     events, seen = [], set()
     first = today.replace(day=1)
     for ahead in range(source.get("months", 3)):
         month = (first + timedelta(days=32 * ahead)).replace(day=1)
         page = fetch(source["url"] + "?month=" + month.strftime("%B+%Y"))
-        for cell in re.split(r"<div class='date day ", page)[1:]:
+        for cell in re.split(r"<div (?:id='[^']*' )?class='date day ", page)[1:]:
             label = re.search(r'day__month">(\w+)</span><span class="day__number">(\d+)', cell)
             if not label:
                 continue
             day = parse_month_day("%s %s" % label.groups(), today)
             if not day or day < today:
                 continue
-            for item in re.split(r'<li class="event-image ', cell)[1:]:
-                title = re.search(r'<a href="([^"]+)"[^>]*>\s*<span class="title">(.*?)</span>', item, re.S)
+            for item in re.split(r'<li class="(?:event )?event-image ', cell)[1:]:
+                if source.get("skip_classes") and re.search(source["skip_classes"], item.split('"', 1)[0]):
+                    continue
+                title = (re.search(r'<a href="([^"]+)"[^>]*>\s*<span class="title">(.*?)</span>', item, re.S)
+                         or re.search(r'<a href="([^"]+)"\s*>(?:(?!</a>).)*?<p class="event__title">(.*?)</p>', item, re.S))
                 if not title or re.match(r"\s*livestream", title.group(2), re.I):
                     continue
                 image = re.search(r'\ssrc="(https://[^"]+)"', item)
-                for perf in re.findall(r'<span class="([^"]*)">(?:<a [^>]*>)?\s*<span class="performance-time">([^<]+)<', item):
+                perfs = (re.findall(r'<span class="([^"]*)">(?:<a [^>]*>)?\s*<span class="performance-time">([^<]+)<', item)
+                         or re.findall(r'<section class="performance__actions ([^"]*)">\s*<section class="action__time">(?:<a [^>]*>)?\s*([^<]+)<', item))
+                for perf in perfs:
                     start = combine(day, parse_clock(perf[1]))
                     key = (title.group(1), start)
                     if key in seen or "cancel" in perf[0]:
@@ -4385,4 +4392,137 @@ def ticketleap_listing(source, fetch, today):
                            "start": start, "url": link, "ticket_url": link,
                            "image": urllib.parse.urljoin("https:", item["image"]) if item.get("image") else None,
                            "sold_out": bool(item.get("sold_out") or item.get("is_sold_out"))})
+    return events
+
+
+def wix_events_attr(source, fetch, today):
+    """Wix sites that hand their event list to a custom element as an events-data attribute
+    (Meyhouse Jazz): JSON with title, a UTC start, a venue key, image, url and ticketStatus.
+    `rooms` maps each venue key to a venue id, or [id, venue info]; keys not listed are left out."""
+    page = fetch(source["url"])
+    found = re.search(r'events-data="([^"]+)"', page)
+    if not found:
+        raise ValueError("no events-data attribute found")
+    zone = ZoneInfo(source.get("zone", "America/Los_Angeles"))
+    base = re.match(r"https?://[^/]+", source["url"]).group(0)
+    events = []
+    for item in json.loads(html.unescape(found.group(1))):
+        venue = source.get("rooms", {}).get(item.get("venue"))
+        if not venue or (item.get("status") or "").upper() == "CANCELED":
+            continue
+        venue, info = venue if isinstance(venue, list) else (venue, None)
+        start = datetime.fromisoformat(item["start"].replace("Z", "+00:00")).astimezone(zone).replace(tzinfo=None)
+        if start.date() < today:
+            continue
+        url = urllib.parse.urljoin(base, item.get("url") or "")
+        events.append({"venue": venue, "venue_info": info, "title": clean_text(item.get("title") or ""), "start": start,
+                       "url": url, "ticket_url": url, "image": item.get("image"),
+                       "sold_out": (item.get("ticketStatus") or "").lower() == "sold-out"})
+    return events
+
+
+def conrad_cards(source, fetch, today):
+    """The Conrad Prebys Performing Arts Center (La Jolla Music Society): pages of event cards, each
+    with a title, "Friday, December 18, 2026 &bull; 7:30 PM" (sometimes two times joined by "&amp;",
+    or a date range with no time) and the hall. `rooms` maps a hall regex to a venue id, or [id, venue
+    info]; other halls
+    are left out. Reads `pages` pages (default 6) at /page/N/."""
+    events, seen = [], set()
+    for n in range(1, source.get("pages", 6) + 1):
+        url = source["url"].rstrip("/") + ("/" if n == 1 else "/page/%d/" % n)
+        try:
+            page = fetch(url)
+        except Exception:
+            break
+        cards = page.split('<div class="c-event-card">')[1:]
+        if not cards:
+            break
+        for card in cards:
+            card = re.sub(r"(?s)<svg.*?</svg>", "", card)
+            link = re.search(r'c-event-card__link" href="([^"]+)"', card)
+            title = re.search(r'c-event-card__title">(.*?)</h3>', card, re.S)
+            when = re.search(r'c-event-card__date">(.*?)</time>', card, re.S)
+            hall = re.search(r'c-event-card__venue">(.*?)More Info', card, re.S)
+            if not (link and title and when and hall):
+                continue
+            hall = clean_text(re.sub(r"<[^>]+>", " ", hall.group(1)))
+            venue = next((v for pattern, v in source["rooms"].items() if re.search(pattern, hall, re.I)), None)
+            if not venue:
+                continue
+            venue, info = venue if isinstance(venue, list) else (venue, None)
+            text = clean_text(html.unescape(re.sub(r"<[^>]+>", " ", when.group(1))))
+            day = re.match(r"\w+, (\w+ \d+)(?:, (\d{4}))?", text)
+            year = re.findall(r"\b(20\d\d)\b", text)
+            if not (day and year):
+                continue
+            try:
+                date_ = datetime.strptime("%s %s" % (day.group(1), day.group(2) or year[-1]), "%B %d %Y").date()
+            except ValueError:
+                continue
+            if date_ < today:
+                continue
+            times = re.findall(r"\d{1,2}(?::\d\d)?\s*[AP]M", text.split("•", 1)[1] if "•" in text else "")
+            image = re.search(r'\ssrc="(https://[^"?]+)', card)
+            name = clean_text(html.unescape(re.sub(r"<[^>]+>", " ", title.group(1))))
+            for clock in times or [None]:
+                start = combine(date_, parse_clock(clock)) if clock else datetime.combine(date_, datetime.min.time())
+                if (link.group(1), start) in seen:
+                    continue
+                seen.add((link.group(1), start))
+                events.append({"venue": venue, "venue_info": info, "title": name, "start": start, "url": link.group(1),
+                               "ticket_url": link.group(1), "image": image.group(1) if image else None,
+                               "sold_out": "waitlist" in card.lower() or "sold out" in card.lower()})
+    return events
+
+
+def entry_meta_posts(source, fetch, today):
+    """WordPress listings where each post is preceded by an entry-meta line of
+    "<span class="arrow"> December 18, 2026 </span> | <span>7:30 PM</span>" (Wayward Music at the
+    Chapel Performance Space), then an h2 entry-title link and a featured image."""
+    events = []
+    for block in fetch(source["url"]).split('<div class="entry-meta">')[1:]:
+        day = re.search(r'class="arrow">\s*(\w+ \d{1,2}, \d{4})\s*</span>', block)
+        clock = re.search(r"<span>\s*(\d{1,2}(?::\d\d)?\s*[AaPp]\.?[Mm]\.?)\s*</span>", block)
+        title = re.search(r'<h2 class="entry-title"><a href="([^"]+)"[^>]*>(.*?)</a>', block, re.S)
+        if not (day and title):
+            continue
+        try:
+            date_ = datetime.strptime(day.group(1), "%B %d, %Y").date()
+        except ValueError:
+            continue
+        if date_ < today:
+            continue
+        image = re.search(r'<img[^>]+src="([^"]+)"', block)
+        events.append({"venue": source["venue"], "title": clean_text(html.unescape(re.sub(r"<[^>]+>", "", title.group(2)))),
+                       "start": combine(date_, parse_clock(clock.group(1))) if clock else datetime.combine(date_, datetime.min.time()),
+                       "url": title.group(1), "ticket_url": title.group(1), "image": image.group(1) if image else None})
+    return events
+
+
+def wp_block_events(source, fetch, today):
+    """WordPress block-theme event lists (Museum of Making Music): each <li class="wp-block-post ...">
+    has a date line ("Friday, December 18, 2026 7:00 PM" spread over spans), an h2 post-title link and
+    a featured image, with a sold-out band. `classes` is a regex the li's classes must match."""
+    events = []
+    for item in fetch(source["url"]).split('<li class="wp-block-post ')[1:]:
+        classes = item.split('"', 1)[0]
+        if source.get("classes") and not re.search(source["classes"], classes):
+            continue
+        text = clean_text(re.sub(r'<span class="[^"]*date-short[^"]*">[^<]*</span>', "", item))
+        text = clean_text(re.sub(r"<[^>]+>", " ", text))
+        when = re.search(r"(\w+) (\d{1,2}), (\d{4}) (\d{1,2}:\d\d [AP]M)", text)
+        title = re.search(r'<h2 class="wp-block-post-title[^"]*"><a href="([^"]+)"[^>]*>(.*?)</a>', item, re.S)
+        if not (when and title):
+            continue
+        try:
+            date_ = datetime.strptime("%s %s %s" % when.group(1, 2, 3), "%B %d %Y").date()
+        except ValueError:
+            continue
+        if date_ < today:
+            continue
+        image = re.search(r'<img[^>]+src="([^"]+)"', item)
+        events.append({"venue": source["venue"], "title": clean_text(html.unescape(title.group(2))),
+                       "start": combine(date_, parse_clock(when.group(4))), "url": title.group(1),
+                       "ticket_url": title.group(1), "image": image.group(1) if image else None,
+                       "sold_out": "momm-sold-out-band" in item})
     return events

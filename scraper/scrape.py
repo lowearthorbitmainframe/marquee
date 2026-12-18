@@ -14,6 +14,7 @@ import hashlib
 import json
 import os
 import re
+import string
 import sys
 import time
 import urllib.error
@@ -189,6 +190,11 @@ def scrape_city(city, run_enrich, budget, minutes, link_minutes=0):
                 # Room tags some venues put in every title ("Colour Revolt [Big Room-Upstairs]").
                 for raw in raws:
                     raw["title"] = re.sub(source["trim"], " ", raw.get("title") or "", flags=re.I).strip()
+            if source.get("uncaps"):
+                # Venues that type every title in capitals ("A VERY POI ROGERS CHRISTMAS!").
+                for raw in raws:
+                    if (raw.get("title") or "").isupper():
+                        raw["title"] = string.capwords(raw["title"].lower())
             for raw in raws:
                 guess = raw.pop("category_guess", None)
                 raw["category"] = raw.get("category") or source.get("category") or guess
