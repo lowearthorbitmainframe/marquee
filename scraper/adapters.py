@@ -11,6 +11,7 @@ import json
 import math
 import os
 import re
+import string
 import time
 import unicodedata
 import urllib.parse
@@ -2914,7 +2915,8 @@ def tnew(source, fetch, today):
             status = (performance.get("performanceStatusMessage") or "").lower()
             event = {
                 "venue": source["venue"],
-                "title": clean_text(performance.get("performanceTitle") or production.get("productionTitle") or ""),
+                "title": clean_text((production.get("productionTitle") if source.get("production_titles") else None)
+                                    or performance.get("performanceTitle") or production.get("productionTitle") or ""),
                 "start": datetime.fromisoformat(performance["performanceDate"]),
                 "url": performance.get("actionUrl") or production.get("productionSeasonActionUrl"),
                 "ticket_url": performance.get("actionUrl"),
@@ -4201,4 +4203,186 @@ def hennepin_venue(source, fetch, today):
                 "image": html.unescape(image.group(1)) if image else None,
                 "sold_out": "sold out" in row[:3000].lower(),
             })
+    return events
+
+
+def drupal_month_events(source, fetch, today):
+    """The Bishop's Drupal event list: /events for this month, then /events/YYYY-MM for the next
+    `months`. Each node has a show-title link, an optional subtitle ("w/ ..."), the-date and the-time."""
+    events = []
+    month = today.replace(day=1)
+    for n in range(source.get("months", 3)):
+        url = source["url"] if n == 0 else "%s/%s" % (source["url"].rstrip("/"), month.strftime("%Y-%m"))
+        try:
+            page = fetch(url)
+        except Exception:
+            break
+        for node in page.split('class="node node-event')[1:]:
+            link = re.search(r'class="show-title" href="([^"]+)"', node)
+            title = re.search(r'class="title[^"]*"[^>]*>\s*(.*?)\s*</h2>', node, re.S)
+            when = re.search(r'the-date[^"]*">([^<]+)<', node)
+            clock = re.search(r'the-time[^"]*">([^<]+)<', node)
+            if not (link and title and when):
+                continue
+            day = parse_month_day(re.sub(r"^\w+,\s*", "", re.sub(r"(\d)(st|nd|rd|th)\b", r"\1", when.group(1))), month)
+            if not day or day < today:
+                continue
+            subtitle = re.search(r'field-name-field-subtitle.*?field-item[^>]*>(.*?)</div>', node, re.S)
+            name = clean_text(html.unescape(re.sub(r"<[^>]+>", "", title.group(1))))
+            if subtitle:
+                name += " " + clean_text(html.unescape(re.sub(r"<[^>]+>", "", subtitle.group(1))))
+            image = re.search(r'<img[^>]+src="([^"]+)"', node)
+            url = urllib.parse.urljoin(source["url"], link.group(1))
+            events.append({"venue": source["venue"], "title": name,
+                           "start": combine(day, parse_clock(clock.group(1)) if clock else None),
+                           "url": url, "ticket_url": url, "image": image.group(1) if image else None})
+        month = (month + timedelta(days=32)).replace(day=1)
+    seen, unique = set(), []
+    for event in events:
+        if (event["url"], event["start"]) not in seen:
+            seen.add((event["url"], event["start"]))
+            unique.append(event)
+    return unique
+
+
+def lucy_grid(source, fetch, today):
+    """Lucy CMS month grids (The Music Settlement's calendar, home of the Bop Stop): /events/YYYY/MM,
+    each event a `<div class="event">` with category classes, a time, and a link
+    /events/YYYY/MM/DD/slug. `category_class` keeps one room's events; `trim` cleans titles."""
+    events = []
+    month = today.replace(day=1)
+    for _ in range(source.get("months", 3)):
+        page = fetch("%s/%s" % (source["url"].rstrip("/"), month.strftime("%Y/%m")))
+        for block in page.split('<div class="event">')[1:]:
+            if source.get("category_class") and 'class="%s"' % source["category_class"] not in block.split("</ul>")[0]:
+                continue
+            link = re.search(r'<p class="title"><a href="(/[^"]*?/(\d{4})/(\d{2})/(\d{2})/[^"]+)"[^>]*>(.*?)</a>', block, re.S)
+            if not link:
+                continue
+            day = date(int(link.group(2)), int(link.group(3)), int(link.group(4)))
+            if day < today:
+                continue
+            clock = re.search(r'<p class="time">([^<]+)</p>', block)
+            image = re.search(r"background-image: url\(([^)]+)\)", block)
+            url = urllib.parse.urljoin(source["url"], link.group(1))
+            title = clean_text(html.unescape(re.sub(r"<[^>]+>", "", link.group(5))))
+            sold_out = bool(re.match(r"\(sold out\)\s*", title, re.I))
+            events.append({"venue": source["venue"], "title": re.sub(r"^\(sold out\)\s*", "", title, flags=re.I),
+                           "start": combine(day, parse_clock(clock.group(1)) if clock else None),
+                           "url": url, "ticket_url": url, "image": image.group(1) if image else None,
+                           "sold_out": sold_out})
+        month = (month + timedelta(days=32)).replace(day=1)
+    return events
+
+
+def json_ld_months(source, fetch, today):
+    """Month calendar pages that carry every performance as JSON-LD (Great Lakes Theater's
+    /calendar/YYYY/MM, for `months` months). Times are local; the offset is dropped."""
+    events, seen = [], set()
+    month = today.replace(day=1)
+    for _ in range(source.get("months", 4)):
+        page = fetch("%s/%s" % (source["url"].rstrip("/"), month.strftime("%Y/%m")))
+        month = (month + timedelta(days=32)).replace(day=1)
+        for item in json_ld_events(page):
+            start = parse_iso(item.get("startDate"))
+            if not start or not item.get("name"):
+                continue
+            start = start.replace(tzinfo=None)
+            if start.date() < today or (item.get("name"), start) in seen:
+                continue
+            seen.add((item.get("name"), start))
+            events.append({"venue": source["venue"], "title": clean_text(html.unescape(item["name"])), "start": start,
+                           "url": item.get("url") or source["url"], "ticket_url": item.get("url"),
+                           "image": image_url(item.get("image")),
+                           "cancelled": "cancel" in str(item.get("eventStatus", "")).lower()})
+    return events
+
+
+def spotapps_events(source, fetch, today):
+    """SpotApps restaurant sites' events page (The Treehouse): each card carries
+    data-event-recurrence-type, data-event-start-date and data-event-start-time. Repeating
+    nights (karaoke, weekly music) are left out; one-off shows are kept."""
+    events = []
+    for card in fetch(source["url"]).split('class="event-calendar-card')[1:]:
+        kind = re.search(r'data-event-recurrence-type="([^"]*)"', card)
+        start = re.search(r'data-event-start-date="(\d{4}-\d{2}-\d{2})', card)
+        clock = re.search(r'data-event-start-time="(\d{1,2}):(\d{2})"', card)
+        title = re.search(r"<h2>(.*?)</h2>", card, re.S)
+        if not (start and title) or (kind and kind.group(1) != "Does not Repeat"):
+            continue
+        day = date.fromisoformat(start.group(1))
+        if day < today:
+            continue
+        image = re.search(r'<img[^>]+src="([^"]+)"', card)
+        events.append({"venue": source["venue"], "title": clean_text(html.unescape(re.sub(r"<[^>]+>", "", title.group(1)))),
+                       "start": combine(day, (int(clock.group(1)), int(clock.group(2))) if clock else None),
+                       "url": source["url"],
+                       "image": urllib.parse.urljoin("https:", image.group(1)) if image else None})
+    return events
+
+
+def elevent_next(source, fetch, today):
+    """Cinemas on Elevent's Next.js sites (Kan-Kan Cinema): the page's streamed data holds
+    `initialData.nowShowing`, each film with its showtimes (UTC, with the venue's time zone).
+    About a week of showtimes is published at a time."""
+    page = fetch(source["url"])
+    stream = "".join(json.loads(part) for part in re.findall(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', page))
+    at = stream.find('"initialData":')
+    if at < 0:
+        raise ValueError("no Elevent showtimes found")
+    data, _ = json.JSONDecoder().raw_decode(stream, at + len('"initialData":'))
+    base = re.match(r"https?://[^/]+", source["url"]).group(0)
+    kinds = source.get("event_types", {"film": "film", "live music": "music", "comedy": "comedy"})
+    events = []
+    for film in data.get("nowShowing") or []:
+        name = clean_text(film.get("name") or "")
+        if name.isupper():
+            name = string.capwords(name.lower())
+        kind = ((film.get("eventType") or {}).get("name") or "").lower()
+        url = "%s/events/%s" % (base, film.get("urlName") or "")
+        for show in film.get("showtimes") or []:
+            stamp = (show.get("startDateTime") or "").lstrip("$D")
+            if not stamp:
+                continue
+            zone = ZoneInfo((show.get("venue") or {}).get("timeZone") or source.get("zone", "America/Indiana/Indianapolis"))
+            start = datetime.fromisoformat(stamp.replace("Z", "+00:00")).astimezone(zone).replace(tzinfo=None)
+            if start.date() < today:
+                continue
+            event = {"venue": source["venue"], "title": name, "start": start, "url": url, "ticket_url": url,
+                     "image": film.get("posterImageUrl") or film.get("imageUrl")}
+            if kinds.get(kind):
+                event["category"] = kinds[kind]
+            events.append(event)
+    return events
+
+
+def ticketleap_listing(source, fetch, today):
+    """An organization's TicketLeap listing (ticketleap.events/events/<org>): the page embeds its
+    listings as JSON with event_start, listing_title, listing_slug and sold_out. Listings that run
+    for more than a day (a weekly jam spanning the year) are left out. `months` more pages are read with ?month=YYYY-MM-01."""
+    events, seen = [], set()
+    month = today.replace(day=1)
+    for n in range(source.get("months", 3)):
+        url = source["url"] if n == 0 else "%s?month=%s" % (source["url"], month.strftime("%Y-%m-01"))
+        page = fetch(url)
+        at = page.find('[{"type":"listing"')
+        month = (month + timedelta(days=32)).replace(day=1)
+        if at < 0:
+            continue
+        items, _ = json.JSONDecoder().raw_decode(page, at)
+        for item in items:
+            if item.get("type") != "listing":
+                continue
+            start = datetime.strptime(item["event_start"], "%Y-%m-%d %H:%M:%S")
+            end = datetime.strptime(item.get("event_end") or item["event_start"], "%Y-%m-%d %H:%M:%S")
+            if end - start > timedelta(days=1):  # a standing series like a weekly jam
+                continue
+            if start.date() < today or (item.get("listing_id"), start) in seen:
+                continue
+            seen.add((item.get("listing_id"), start))
+            link = "https://www.ticketleap.events/events/%s" % item.get("listing_slug", "")
+            events.append({"venue": source["venue"], "title": clean_text(html.unescape(item.get("listing_title") or "")),
+                           "start": start, "url": link, "ticket_url": link,
+                           "image": urllib.parse.urljoin("https:", item["image"]) if item.get("image") else None,
+                           "sold_out": bool(item.get("sold_out") or item.get("is_sold_out"))})
     return events
