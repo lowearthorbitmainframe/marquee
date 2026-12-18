@@ -4660,3 +4660,30 @@ def day_heading_lines(source, fetch, today):
         out.append({"venue": source["venue"], "title": title, "start": datetime.combine(date_, datetime.min.time()),
                     "url": source["url"], "ticket_url": None})
     return out
+
+
+def event_type_cards(source, fetch, today):
+    """Hand-built card lists (Bynx): each <article class="event-card"> has data-event-date, an h3
+    title, an event-type line ("Live Music", "Open Mic") and "8 PM – 11 PM". `types` is
+    [[type regex, category], ...]; cards whose type matches none (brunch, games, open mics) are left out."""
+    events = []
+    for card in re.split(r'<article\s+class="event-card"', fetch(source["url"]))[1:]:
+        day = re.search(r'data-event-date="(\d{4}-\d\d-\d\d)"', card)
+        title = re.search(r"<h3[^>]*>(.*?)</h3>", card, re.S)
+        kind = re.search(r'class="event-type"[^>]*>(.*?)<', card, re.S)
+        if not (day and title and kind):
+            continue
+        date_ = datetime.strptime(day.group(1), "%Y-%m-%d").date()
+        if date_ < today:
+            continue
+        kind = clean_text(html.unescape(kind.group(1)))
+        category = next((c for pattern, c in source["types"] if re.search(pattern, kind, re.I)), None)
+        if not category:
+            continue
+        clock = re.search(r'class="event-time"[^>]*>\s*(\d{1,2}(?::\d\d)?\s*[AP]M)', card, re.I)
+        image = re.search(r"background-image:\s*url\('([^']+)'\)", card)
+        events.append({"venue": source["venue"], "title": clean_text(html.unescape(re.sub(r"<[^>]+>", "", title.group(1)))),
+                       "category": category,
+                       "start": combine(date_, parse_clock(clock.group(1))) if clock else datetime.combine(date_, datetime.min.time()),
+                       "url": source["url"], "image": image.group(1) if image else None})
+    return events
