@@ -4968,3 +4968,60 @@ def calendar_popup_pages(source, fetch, today):
                     events.append({"venue": source["venue"], "title": title, "start": start,
                                    "url": name.group(1), "ticket_url": ticket or name.group(1)})
     return events
+
+
+def siff_day_grid(source, fetch, today):
+    """SIFF's calendar shows one day per page (`url` takes the date via %s as YYYY-MM-DD). Each
+    screening is a <div class="event ... <cinema name> <id> ..."> with a title and "12:00 pm / 150
+    minutes"; `cinemas` maps a cinema-name pattern to a venue id, `venue_info` venue ids to details."""
+    events = []
+    for offset in range(source.get("days", 14)):
+        day = today + timedelta(days=offset)
+        if offset:
+            time.sleep(source.get("delay", 1))
+        try:
+            page = fetch(source["url"] % day.isoformat())
+        except Exception:
+            continue
+        links = dict(re.findall(r'id="(modal-film-[^"]+)".*?<h2>\s*<a href="([^"]+)"', page, re.S))
+        for classes, modal, name, clock in re.findall(
+                r'<div class="event ([^"]*)"[^>]*>\s*<a[^>]*href="#(modal-film-[^"]+)"[^>]*>\s*'
+                r'<span class="title">(.*?)</span>\s*<span class="time">([^<]+)</span>', page):
+            venue = next((v for pattern, v in source["cinemas"].items() if re.search(pattern, classes, re.I)), None)
+            if not venue:
+                continue
+            url = urllib.parse.urljoin(source["url"], links.get(modal, "/calendar"))
+            events.append({"venue": venue, "title": clean_text(html.unescape(name)),
+                           "start": combine(day, parse_clock(clock.split("/")[0])), "url": url, "ticket_url": url,
+                           "venue_info": (source.get("venue_info") or {}).get(venue)})
+    return events
+
+
+def film_month_grid(source, fetch, today):
+    """Cinemas whose calendar is a month grid of days ("Tuesday, December 1, 2026") holding each
+    film's title and times ("3:30pm/7pm") (the Grand Illusion). Reads this month and the next
+    `months` via `url` + "?month=YYYY-MM"."""
+    events, first = [], today.replace(day=1)
+    for number in range(source.get("months", 2)):
+        month = (first.replace(day=28) + timedelta(days=4)).replace(day=1) if number else first
+        if number:
+            first = month
+            time.sleep(source.get("delay", 1))
+        try:
+            page = fetch(source["url"] + "?month=" + month.strftime("%Y-%m"))
+        except Exception:
+            continue
+        for block in page.split('date-display--day__full">')[1:]:
+            try:
+                day = datetime.strptime(clean_text(block.split("<", 1)[0]), "%A, %B %d, %Y").date()
+            except ValueError:
+                continue
+            if day < today:
+                continue
+            block = block.split("</li>", 1)[0]
+            for name, clocks in re.findall(r'class="film-title">(.*?)</span>\s*<div class="film-times">([^<]*)<', block, re.S):
+                for clock in re.split(r"\s*[/,]\s*", clocks.strip()):
+                    if clock:
+                        events.append({"venue": source["venue"], "title": clean_text(html.unescape(name)),
+                                       "start": combine(day, parse_clock(clock)), "url": source["url"]})
+    return events
