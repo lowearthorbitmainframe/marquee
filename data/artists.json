@@ -1163,6 +1163,9 @@
 },
 "20entry": {
 "checked": "2026-12-18T12:59:48+00:00",
+"linksChecked": "2026-12-19T21:32:31+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "$20 entry"
 },
 "20w36thst": {
@@ -58880,6 +58883,9 @@
 },
 "candlelightdanapoint": {
 "checked": "2026-12-19T17:13:55+00:00",
+"linksChecked": "2026-12-19T21:27:46+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "Candlelight Dana Point"
 },
 "candlelightdowntownla": {
@@ -158618,6 +158624,18 @@
 "linksVersion": 2,
 "name": "Hill"
 },
+"hillandaledrive": {
+"appleUrl": "https://music.apple.com/us/artist/hillandale-drive/1708685447?uo=4",
+"checked": "2026-12-19T21:37:45+00:00",
+"fans": 0,
+"genre": "Rock",
+"image": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
+"linksChecked": "2026-12-19T21:37:57+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
+"name": "Hillandale Drive",
+"related": []
+},
 "hillari": {
 "appleUrl": "https://music.apple.com/us/artist/hillari/1653647109?uo=4",
 "checked": "2026-11-16T22:29:36+00:00",
@@ -159456,6 +159474,15 @@
 "linksMatch": "ambiguous",
 "linksVersion": 2,
 "name": "Hive Mind",
+"related": []
+},
+"hlllyh": {
+"appleUrl": "https://music.apple.com/us/artist/hlllyh/1803743725?uo=4",
+"checked": "2026-12-19T21:32:22+00:00",
+"fans": 10,
+"genre": "Rock",
+"image": "https://cdn-images.dzcdn.net/images/artist/fcf153bf8d6b87d035bf00e2780c2917/250x250-000000-80-0-0.jpg",
+"name": "HLLLYH",
 "related": []
 },
 "hny": {
@@ -185127,6 +185154,18 @@
 "linksVersion": 2,
 "name": "Johnny Taylor's Storytelling Grad Show"
 },
+"johnnyvvernazza": {
+"appleUrl": "https://music.apple.com/us/artist/johnny-v-vernazza/301571543?uo=4",
+"checked": "2026-12-19T21:37:45+00:00",
+"fans": 5,
+"genre": "Blues-Rock",
+"image": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
+"linksChecked": "2026-12-19T21:37:57+00:00",
+"linksMatch": "only",
+"linksVersion": 2,
+"name": "Johnny \u201cV\u201d Vernazza",
+"related": []
+},
 "johnnyzarfati": {
 "appleUrl": "https://music.apple.com/us/artist/johnny-zarfati/1810284001?uo=4",
 "checked": "2026-11-19T10:51:09+00:00",
@@ -194335,6 +194374,9 @@
 "fans": 73,
 "genre": "Fiction & Literature",
 "image": "https://cdn-images.dzcdn.net/images/artist/f35f5b3cd41af66dd15ade5c36c6e7cc/250x250-000000-80-0-0.jpg",
+"linksChecked": "2026-12-19T21:32:31+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "Katie Cash",
 "related": []
 },
@@ -217312,6 +217354,31 @@
 "linksMatch": "no match",
 "linksVersion": 2,
 "name": "Local Love Presents"
+},
+"localnewslegend": {
+"appleUrl": "https://music.apple.com/us/artist/local-news-legend/1226357182?uo=4",
+"checked": "2026-12-19T21:27:30+00:00",
+"fans": 714,
+"genre": "Folk",
+"image": "https://cdn-images.dzcdn.net/images/artist/5fd8e321f0821f1f82b7e530ba1db64f/250x250-000000-80-0-0.jpg",
+"linksChecked": "2026-12-19T21:27:46+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
+"name": "LocalNewsLegend",
+"related": [
+"HappyHappy",
+"Apes of the State",
+"Stick and Poke",
+"AJJ",
+"Sister Wife Sex Strike",
+"Ramshackle Glory",
+"Pat The Bunny",
+"RENT STRIKE",
+"Wingnut Dishwashers Union",
+"The Taxpayers",
+"Mischief Brew",
+"Murder Person for Hire"
+]
 },
 "localscribe": {
 "checked": "2026-12-17T02:24:00+00:00",
@@ -247033,6 +247100,28 @@
 "linksVersion": 2,
 "name": "Moonalice Sunday"
 },
+"moonbandits": {
+"appleUrl": "https://music.apple.com/us/artist/moon-bandits/1420236405?uo=4",
+"checked": "2026-12-19T21:27:30+00:00",
+"fans": 210,
+"genre": "Punk",
+"image": "https://cdn-images.dzcdn.net/images/artist/553a0f17daf8e378cdc3599512c70174/250x250-000000-80-0-0.jpg",
+"name": "Moon Bandits",
+"related": [
+"Asking for It",
+"Chad Hates George",
+"Wingnut Dishwashers Union",
+"Sister Wife Sex Strike",
+"Corporate Hearts",
+"Mischief Brew",
+"Jared Mees & The Grown Children",
+"Walter Mitty and His Makeshift Orchestra",
+"Defiance Ohio",
+"Escape From The Zoo",
+"Sledding With Tigers",
+"Not Half Bad"
+]
+},
 "moonchild": {
 "appleUrl": "https://music.apple.com/us/artist/moonchild/192736023?uo=4",
 "checked": "2026-12-05T10:41:57+00:00",
@@ -248733,6 +248822,18 @@
 "TEED",
 "ARY"
 ]
+},
+"mothersdayrogers": {
+"appleUrl": "https://music.apple.com/us/artist/mothers-day-rogers/1880471309?uo=4",
+"checked": "2026-12-19T21:27:30+00:00",
+"fans": 11,
+"genre": null,
+"image": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
+"linksChecked": "2026-12-19T21:27:46+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
+"name": "Mother\u2019s Day Rogers",
+"related": []
 },
 "mothersfinest": {
 "appleUrl": "https://music.apple.com/us/artist/mothers-finest/909606?uo=4",
@@ -263331,6 +263432,9 @@
 },
 "oddsandendsandtheend": {
 "checked": "2026-12-12T09:56:07+00:00",
+"linksChecked": "2026-12-19T21:32:31+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "Odds & Ends and The End"
 },
 "oddtoddler": {
@@ -292722,6 +292826,28 @@
 "linksVersion": 2,
 "name": "The RetroNerds & Skate Culture"
 },
+"retrox": {
+"appleUrl": "https://music.apple.com/us/artist/retro-x/1245489104?uo=4",
+"checked": "2026-12-19T21:37:45+00:00",
+"fans": 12205,
+"genre": "Hip-Hop/Rap",
+"image": "https://cdn-images.dzcdn.net/images/artist/82efab6c8b04ed6a170579136d0725f6/250x250-000000-80-0-0.jpg",
+"name": "Retro-X",
+"related": [
+"JMK$",
+"thaHomey",
+"Bitsu",
+"Azur",
+"Rozzy",
+"Bricksy & 3g",
+"Rowjay",
+"8ruki",
+"Mussy",
+"Dara",
+"Dirtyiceboyz",
+"HIM$"
+]
+},
 "rettmadison": {
 "appleUrl": "https://music.apple.com/us/artist/rett-madison/1361224962?uo=4",
 "checked": "2026-12-16T07:18:15+00:00",
@@ -315253,8 +315379,8 @@
 "related": []
 },
 "shteppiandarentweamphibians": {
-"checked": "2026-11-19T19:18:59+00:00",
-"linksChecked": "2026-11-19T19:20:33+00:00",
+"checked": "2026-12-19T21:27:30+00:00",
+"linksChecked": "2026-12-19T21:27:46+00:00",
 "linksMatch": "no match",
 "linksVersion": 2,
 "name": "Shteppi and Aren't We Amphibians"
@@ -333512,6 +333638,9 @@
 "fans": 297,
 "genre": "Punk",
 "image": "https://cdn-images.dzcdn.net/images/artist/a91df68e9603ad1a2157600702991edb/250x250-000000-80-0-0.jpg",
+"linksChecked": "2026-12-19T21:32:31+00:00",
+"linksMatch": "ambiguous",
+"linksVersion": 2,
 "name": "Stranger Things",
 "related": []
 },
@@ -360291,6 +360420,12 @@
 "appleUrl": "https://music.apple.com/us/artist/updating/1701515967?uo=4",
 "checked": "2026-12-19T19:47:26+00:00",
 "genre": "Afro-Beat",
+"links": {
+"podcast": "https://podcasts.apple.com/us/podcast/brian-mann-brian-comes-back-updating-us-on-big-fish/id1460812101"
+},
+"linksChecked": "2026-12-19T21:27:46+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "UpDating"
 },
 "upinconcert": {
@@ -378490,6 +378625,15 @@
 "linksMatch": "no match",
 "linksVersion": 2,
 "name": "Your Jack",
+"related": []
+},
+"yourlocalunion": {
+"appleUrl": "https://music.apple.com/us/artist/your-local-union/6796854342?uo=4",
+"checked": "2026-12-19T21:32:22+00:00",
+"fans": 0,
+"genre": null,
+"image": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
+"name": "Your Local Union",
 "related": []
 },
 "yourmomsbestfriend": {
