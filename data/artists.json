@@ -37522,6 +37522,13 @@
 "linksVersion": 2,
 "name": "BETAMAXX Happy Hour"
 },
+"betandmore": {
+"checked": "1970-01-01T00:00:00+00:00",
+"linksChecked": "2026-12-19T17:22:40+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
+"name": "BET and more!"
+},
 "beth": {
 "appleUrl": "https://music.apple.com/us/artist/be-th/1549558491?uo=4",
 "checked": "2026-11-05T03:49:11+00:00",
@@ -44687,6 +44694,9 @@
 "fans": 5,
 "genre": "Alternative",
 "image": "https://cdn-images.dzcdn.net/images/artist/c8b8b6260a91797be800bce3e4b5f863/250x250-000000-80-0-0.jpg",
+"linksChecked": "2026-12-19T17:14:03+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "blyth3",
 "related": []
 },
@@ -58616,10 +58626,7 @@
 "name": "Candlelight Costa Mesa"
 },
 "candlelightdanapoint": {
-"checked": "2026-11-19T13:36:17+00:00",
-"linksChecked": "2026-11-19T13:36:37+00:00",
-"linksMatch": "no match",
-"linksVersion": 2,
+"checked": "2026-12-19T17:13:55+00:00",
 "name": "Candlelight Dana Point"
 },
 "candlelightdowntownla": {
@@ -93479,10 +93486,15 @@
 "genre": "Hip-Hop/Rap",
 "image": "https://cdn-images.dzcdn.net/images/artist/9d037c27a7d073da1594ce1e6dfc5c18/250x250-000000-80-0-0.jpg",
 "links": {
+"applemusic": "https://music.apple.com/us/artist/835015448",
 "instagram": "https://www.instagram.com/dejloaf/",
-"spotify": "https://open.spotify.com/artist/7kFfY4UjNdNyaeUgLIEbIF?autoplay=true",
-"youtube": "https://www.youtube.com/channel/UCGho0HsYFowWzC_-RxSdesQ"
+"spotify": "https://open.spotify.com/artist/7kFfY4UjNdNyaeUgLIEbIF",
+"website": "http://www.dejloafmusic.com/",
+"youtube": "https://www.youtube.com/channel/UCBTPbSYpsY9keVvoNKdJ_Vw"
 },
+"linksChecked": "2026-12-19T17:18:02+00:00",
+"linksMatch": "apple",
+"linksVersion": 2,
 "name": "Dej Loaf",
 "related": [
 "K Camp",
@@ -104234,6 +104246,9 @@
 "fans": 0,
 "genre": null,
 "image": "https://cdn-images.dzcdn.net/images/artist/1356f3bc710021f0a4c6907050cefe45/250x250-000000-80-0-0.jpg",
+"links": {
+"instagram": "https://www.instagram.com/thedonbrowncollective/"
+},
 "linksChecked": "2026-12-19T12:18:52+00:00",
 "linksMatch": "no match",
 "linksVersion": 2,
@@ -105455,6 +105470,9 @@
 "fans": 0,
 "genre": null,
 "image": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
+"linksChecked": "2026-12-19T17:18:02+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "Dopamine Drive",
 "related": []
 },
@@ -124743,6 +124761,13 @@
 "checked": "2026-12-12T09:56:07+00:00",
 "fans": 141,
 "image": "https://cdn-images.dzcdn.net/images/artist/8073da00c90f0073e2e6734fb6c9b0c3/250x250-000000-80-0-0.jpg",
+"links": {
+"bandcamp": "https://fangsonfur.bandcamp.com/",
+"website": "https://fangsonfur.com/"
+},
+"linksChecked": "2026-12-19T17:18:02+00:00",
+"linksMatch": "only",
+"linksVersion": 2,
 "name": "FANGS ON FUR",
 "related": []
 },
@@ -162668,6 +162693,16 @@
 "linksVersion": 2,
 "name": "Hulking Boy Giant"
 },
+"hulu": {
+"checked": "1970-01-01T00:00:00+00:00",
+"links": {
+"podcast": "https://podcasts.apple.com/us/podcast/tell-me-lies-official-podcast/id1865164234"
+},
+"linksChecked": "2026-12-19T17:22:40+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
+"name": "Hulu"
+},
 "hulvey": {
 "appleUrl": "https://music.apple.com/us/artist/hulvey/1438377315?uo=4",
 "checked": "2026-12-04T18:34:03+00:00",
@@ -175457,6 +175492,9 @@
 "fans": 9,
 "genre": "Pop",
 "image": "https://cdn-images.dzcdn.net/images/artist/37841c74e307a25bdb3b9f33d6bb565e/250x250-000000-80-0-0.jpg",
+"linksChecked": "2026-12-19T17:18:02+00:00",
+"linksMatch": "only",
+"linksVersion": 2,
 "name": "The Jaws of Brooklyn",
 "related": []
 },
@@ -201604,6 +201642,9 @@
 },
 "kornnation": {
 "checked": "2026-12-19T12:18:01+00:00",
+"links": {
+"instagram": "https://www.instagram.com/kornnationtributeband/"
+},
 "linksChecked": "2026-12-19T12:18:52+00:00",
 "linksMatch": "no match",
 "linksVersion": 2,
@@ -234987,6 +235028,13 @@
 "meetloaftheultimatetributetomeatloaf": {
 "checked": "2026-12-07T10:53:38+00:00",
 "name": "Meet Loaf: The Ultimate Tribute To Meat Loaf"
+},
+"meetthespartans": {
+"checked": "1970-01-01T00:00:00+00:00",
+"linksChecked": "2026-12-19T17:22:40+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
+"name": "Meet the Spartans"
 },
 "megacat": {
 "appleUrl": "https://music.apple.com/us/artist/mega-cat/1712210496?uo=4",
@@ -334558,8 +334606,8 @@
 ]
 },
 "sundaysessionsla": {
-"checked": "2026-11-02T06:01:51+00:00",
-"linksChecked": "2026-12-19T12:18:52+00:00",
+"checked": "2026-12-19T17:13:55+00:00",
+"linksChecked": "2026-12-19T17:14:03+00:00",
 "linksMatch": "no match",
 "linksVersion": 2,
 "name": "Sunday Sessions LA"
@@ -340790,6 +340838,9 @@
 },
 "teaeaterandjasno": {
 "checked": "2026-12-13T04:44:45+00:00",
+"linksChecked": "2026-12-19T17:18:02+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "Tea Eater and Jasno"
 },
 "teag": {
@@ -343204,6 +343255,9 @@
 },
 "thatbandfrankandthrownoutbones": {
 "checked": "2026-12-17T06:17:00+00:00",
+"linksChecked": "2026-12-19T17:18:02+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "That Band Frank and Thrown-Out Bones"
 },
 "thateightiesband": {
@@ -343422,6 +343476,9 @@
 },
 "theephantomandillharmonicorchestra": {
 "checked": "2026-12-14T10:07:52+00:00",
+"linksChecked": "2026-12-19T17:18:02+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "Thee Phantom & Illharmonic Orchestra"
 },
 "theeratcatchers": {
