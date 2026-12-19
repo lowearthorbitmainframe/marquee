@@ -4731,3 +4731,49 @@ def carbonhouse_cards(source, fetch, today):
                        "start": combine(date_, parse_clock(clock.group(0))) if clock else datetime.combine(date_, datetime.min.time()),
                        "url": title.group(1), "image": image.group(1) if image else None})
     return events
+
+
+def elevent_buttons(source, fetch, today):
+    """Cinemas whose WordPress film pages carry Elevent ticket buttons (Rodeo Cinema): the
+    listing links each film's page (`link`), and each showtime is an
+    <elevent-ticket-button-widget data-end='YYYY-MM-DD'> holding "<button>7:00 PM". The film's
+    name is the page's h1.movie-name. Fetches pause a second apiece."""
+    page = fetch(source["url"])
+    links = list(dict.fromkeys(urllib.parse.urljoin(source["url"], link)
+                               for link in re.findall(r'href="(%s)"' % source["link"], page)))[:source.get("limit", 40)]
+    events, seen = [], set()
+    for number, url in enumerate(links):
+        if number:
+            time.sleep(source.get("delay", 1))
+        try:
+            detail = fetch(url)
+        except Exception:
+            continue
+        name = re.search(r'class="movie-name"[^>]*>(.*?)</h1>', detail, re.S)
+        if not name:
+            continue
+        title = clean_text(html.unescape(re.sub(r"<[^>]+>", "", name.group(1))))
+        for day, clock in re.findall(r"<elevent-ticket-button-widget data-end='(\d{4}-\d{2}-\d{2})'[^>]*>\s*<button>\s*(\d{1,2}:\d{2}\s*[AP]M)", detail, re.I):
+            start = combine(datetime.strptime(day, "%Y-%m-%d").date(), parse_clock(clock))
+            if start.date() < today or (title, start) in seen:
+                continue
+            seen.add((title, start))
+            events.append({"venue": source["venue"], "title": title, "start": start, "url": url})
+    return events
+
+
+def bricks_calendar(source, fetch, today):
+    """WordPress Bricks calendars (Shadowbox Live's /calendar/) that keep every showtime in a
+    <script class="x-calendar-config"> JSON block: title "Show — Sat, Dec 19 · 7:00 pm", start in
+    local time, url to the ticket page. The date suffix is dropped from the title."""
+    match = re.search(r'class="x-calendar-config">(.*?)</script>', fetch(source["url"]), re.S)
+    if not match:
+        raise ValueError("no x-calendar-config on the page")
+    events = []
+    for item in json.loads(match.group(1)).get("events", []):
+        start = datetime.strptime(item["start"][:16], "%Y-%m-%dT%H:%M")
+        if start.date() < today:
+            continue
+        title = re.sub(r"\s+—\s+\w{3}, \w{3} \d{1,2}\s*·.*$", "", html.unescape(item.get("title") or ""))
+        events.append({"venue": source["venue"], "title": clean_text(title), "start": start, "url": item.get("url")})
+    return events
