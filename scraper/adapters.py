@@ -4929,3 +4929,42 @@ def film_listing_pages(source, fetch, today):
                 events.append({"venue": source["venue"], "title": title, "start": combine(day, parse_clock(clock)),
                                "url": url, "ticket_url": html.unescape(link), "image": image.group(1) if image else None})
     return events
+
+
+def calendar_popup_pages(source, fetch, today):
+    """Theaters whose show pages carry a month calendar with a hidden popup per day: "shows-date"
+    ("Wednesday, December 02, 2026"), then each "show-entry" with its title and times (Cygnet).
+    Show pages are linked from `url`; a show listed on several pages is kept once."""
+    page = fetch(source["url"])
+    links = list(dict.fromkeys(re.findall(r'href="(%s)"' % source["link"], page)))[:source.get("limit", 30)]
+    skip = re.compile(source["skip"], re.I) if source.get("skip") else None
+    events, seen = [], set()
+    for number, url in enumerate(links):
+        if number:
+            time.sleep(source.get("delay", 1))
+        try:
+            detail = fetch(url)
+        except Exception:
+            continue
+        for block in detail.split('class="shows-date">')[1:]:
+            try:
+                day = datetime.strptime(clean_text(block.split("<", 1)[0]), "%A, %B %d, %Y").date()
+            except ValueError:
+                continue
+            if day < today:
+                continue
+            for entry in block.split('class="show-entry"')[1:]:
+                name = re.search(r'class="show-title">\s*<a href="([^"]+)"[^>]*>(.*?)</a>', entry, re.S)
+                if not name:
+                    continue
+                title = clean_text(html.unescape(re.sub(r"<[^>]+>", "", name.group(2))))
+                if skip and skip.search(title):
+                    continue
+                for ticket, clock in re.findall(r"class=\"time\"><a[^>]*href='([^']*)'[^>]*>([^<]+)<", entry):
+                    start = combine(day, parse_clock(clock))
+                    if (title, start) in seen:
+                        continue
+                    seen.add((title, start))
+                    events.append({"venue": source["venue"], "title": title, "start": start,
+                                   "url": name.group(1), "ticket_url": ticket or name.group(1)})
+    return events
