@@ -4687,3 +4687,47 @@ def event_type_cards(source, fetch, today):
                        "start": combine(date_, parse_clock(clock.group(1))) if clock else datetime.combine(date_, datetime.min.time()),
                        "url": source["url"], "image": image.group(1) if image else None})
     return events
+
+
+def sugar_month_grid(source, fetch, today):
+    """Sugar Calendar's month-grid block (The Cave's /full-calendar/): each event cell has
+    data-eventurl, data-allday, a <time datetime="2026-12-18T21:00:00-0500"> and an
+    event-cell__title. Multi-day bars repeat in every day they cross, so cells are kept once."""
+    page = fetch(source["url"])
+    events, seen = [], set()
+    for match in re.finditer(r'data-eventurl="([^"]+)"', page):
+        cell = page[match.end():match.end() + 3000]
+        when = re.search(r'datetime="(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})', cell)
+        title = re.search(r'event-cell__title">(.*?)</div>', cell, re.S)
+        if not (when and title) or (match.group(1), when.group(1)) in seen:
+            continue
+        seen.add((match.group(1), when.group(1)))
+        start = datetime.strptime(when.group(1), "%Y-%m-%dT%H:%M")
+        if re.search(r'data-allday="1"', cell[:400]):
+            start = start.replace(hour=0, minute=0)
+        if start.date() < today:
+            continue
+        events.append({"venue": source["venue"], "title": clean_text(html.unescape(title.group(1))),
+                       "start": start, "url": match.group(1)})
+    return events
+
+
+def carbonhouse_cards(source, fetch, today):
+    """Carbonhouse venue pages that print each run's next date on its card (the Kentucky Center's
+    /events/venue/<hall>): "Thursday | January 14, 2027 | 7:00 PM". Cancelled runs say so in place
+    of the date and are left out. Only the first page of cards is served without scripts."""
+    events = []
+    for card in fetch(source["url"]).split('class="eventItem')[1:]:
+        title = re.search(r'<h3[^>]*>\s*<a href="([^"]+)"[^>]*>(.*?)</a>', card, re.S)
+        when = re.search(r"(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s*(\d{4})", card)
+        if not (title and when):
+            continue
+        date_ = datetime.strptime(" ".join(when.groups()), "%B %d %Y").date()
+        if date_ < today:
+            continue
+        clock = re.search(r"\d{1,2}:\d{2}\s*[AP]M", card[when.end():when.end() + 200])
+        image = re.search(r'<img src="([^"]+)"', card)
+        events.append({"venue": source["venue"], "title": clean_text(html.unescape(re.sub(r"<[^>]+>", "", title.group(2)))),
+                       "start": combine(date_, parse_clock(clock.group(0))) if clock else datetime.combine(date_, datetime.min.time()),
+                       "url": title.group(1), "image": image.group(1) if image else None})
+    return events
