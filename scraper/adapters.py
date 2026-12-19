@@ -3496,11 +3496,17 @@ def month_cells(source, fetch, today):
     """Month-grid calendars where each day cell lists the bands playing and their set times
     (Preservation Hall). `day` splits day cells; `event` splits a cell into bands; `title` is the
     band-name regex. Each band is listed once a night, at its first set. `months` is how many
-    months to read: the page itself, then "?month=Jan-2027" and on."""
+    months to read: the page itself, then "?month=Jan-2027" and on; `month_url` is a strftime
+    suffix for sites that spell later months otherwise (SAK Comedy Lab's "/january-2027")."""
     events, seen = [], set()
     year, month = today.year, today.month
     for number in range(source.get("months", 2)):
-        url = source["url"] if not number else "%s?month=%s-%d" % (source["url"], date(year, month, 1).strftime("%b"), year)
+        if not number:
+            url = source["url"]
+        elif source.get("month_url"):
+            url = source["url"] + date(year, month, 1).strftime(source["month_url"]).lower()
+        else:
+            url = "%s?month=%s-%d" % (source["url"], date(year, month, 1).strftime("%b"), year)
         for cell in re.split(source["day"], fetch(url))[1:]:
             parts = re.split(source["event"], cell)
             day = parse_month_day(clean_text(re.sub(r"<[^>]+>", " ", parts[0])), today)
@@ -4858,4 +4864,34 @@ def calendar_button_pages(source, fetch, today):
             events.append({"venue": venue, "venue_info": info or {"name": hall, "address": address},
                            "title": title, "start": start, "url": url, "ticket_url": url,
                            "image": image.group(1) if image else None})
+    return events
+
+
+def ticket_date_pages(source, fetch, today):
+    """Cinemas whose film pages list each showtime as a "ticket-date" line ("Sat, March 13, 2027
+    11:00 AM"), linked from the home page (Enzian). The film's title is the page's <h1>."""
+    page = fetch(source["url"])
+    links = list(dict.fromkeys(urllib.parse.urljoin(source["url"], link)
+                               for link in re.findall(r'href="(%s)"' % source["link"], page)))[:source.get("limit", 60)]
+    events = []
+    for number, url in enumerate(links):
+        if number:
+            time.sleep(source.get("delay", 1))
+        try:
+            detail = fetch(url)
+        except Exception:
+            continue
+        name = re.search(r"<h1[^>]*>(.*?)</h1>", detail, re.S)
+        if not name:
+            continue
+        title = clean_text(html.unescape(re.sub(r"<[^>]+>", "", name.group(1))))
+        image = re.search(r'<meta property="og:image" content="([^"]+)"', detail)
+        for stamp in dict.fromkeys(re.findall(r'class="ticket-date">([^<]+)<', detail)):
+            try:
+                start = datetime.strptime(clean_text(stamp), "%a, %B %d, %Y %I:%M %p")
+            except ValueError:
+                continue
+            if start.date() >= today:
+                events.append({"venue": source["venue"], "title": title, "start": start, "url": url,
+                               "ticket_url": url, "image": image.group(1) if image else None})
     return events
