@@ -277,7 +277,8 @@ def find_events(node):
 def json_ld_events(page):
     for block in re.findall(r"<script[^>]*ld\+json[^>]*>(.*?)</script>", page, re.S):
         try:
-            yield from find_events(json.loads(block))
+            # strict=False: some sites leave raw line breaks inside strings (Utah Symphony)
+            yield from find_events(json.loads(block, strict=False))
         except ValueError:
             continue
 
@@ -4821,4 +4822,40 @@ def webflow_show_pages(source, fetch, today):
             start = combine(when, parse_clock("%s%sm" % clock) if clock else None)
             events.append({"venue": source["venue"], "title": title, "start": start, "url": url,
                            "ticket_url": url, "image": image.group(1) if image else None})
+    return events
+
+
+def calendar_button_pages(source, fetch, today):
+    """Cinemas whose film pages give each showtime as an <add-to-calendar> element with the
+    film, hall, hall address and UTC start (Milwaukee Film's Oriental, Downer and Times).
+    `venue_map` {pattern: id or [id, info]} folds a cinema's screens ("Downer Theatre - South Cinema") into one venue."""
+    page = fetch(source["url"])
+    links = list(dict.fromkeys(urllib.parse.urljoin(source["url"], link)
+                               for link in re.findall(r'href="(%s)"' % source["link"], page)))[:source.get("limit", 60)]
+    skip = re.compile(source["skip"], re.I) if source.get("skip") else None
+    events, seen = [], set()
+    for number, url in enumerate(links):
+        if number:
+            time.sleep(source.get("delay", 1))
+        try:
+            detail = fetch(url)
+        except Exception:
+            continue
+        image = re.search(r'<meta property="og:image" content="([^"]+)"', detail)
+        for tag in re.findall(r"<add-to-calendar\b([^>]*)>", detail):
+            attrs = {k: html.unescape(v) for k, v in re.findall(r'([\w-]+)="([^"]*)"', tag)}
+            if not attrs.get("start-time") or not attrs.get("film-name"):
+                continue
+            start = datetime.fromisoformat(attrs["start-time"].replace("Z", "+00:00"))
+            title = clean_text(attrs["film-name"])
+            hall = clean_text(attrs.get("venue")) or ""
+            if start.date() < today - timedelta(days=1) or (title, start) in seen or (skip and skip.search(title)):
+                continue
+            seen.add((title, start))
+            place = next((v for pattern, v in (source.get("venue_map") or {}).items() if re.search(pattern, hall, re.I)), slugify(hall))
+            venue, info = place if isinstance(place, list) else (place, None)
+            address = clean_text(re.sub(r"\s*\n\s*", ", ", attrs.get("venue-address") or "")) or None
+            events.append({"venue": venue, "venue_info": info or {"name": hall, "address": address},
+                           "title": title, "start": start, "url": url, "ticket_url": url,
+                           "image": image.group(1) if image else None})
     return events
