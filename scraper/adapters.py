@@ -1224,12 +1224,15 @@ def club_events(source, fetch, today):
 
 def nightjar_cinema(source, fetch, today):
     """Vidiots and the Frida run on the same cinema platform, whose 'coming soon'
-    page lists every upcoming screening as JSON-LD."""
+    page lists every upcoming screening as JSON-LD. `local_time` drops a wrong "+00:00" stamped
+    on local times (the Trylon)."""
     events = []
     for item in json_ld_events(fetch(source["url"])):
         start = parse_iso(item.get("startDate"))
         if not start:
             continue
+        if source.get("local_time"):
+            start = start.replace(tzinfo=None)
         if source.get("place"):
             # One calendar for several rooms (New York Comedy Club): keep this room's shows.
             place = item.get("location") or {}
@@ -4894,4 +4897,35 @@ def ticket_date_pages(source, fetch, today):
             if start.date() >= today:
                 events.append({"venue": source["venue"], "title": title, "start": start, "url": url,
                                "ticket_url": url, "image": image.group(1) if image else None})
+    return events
+
+
+def film_listing_pages(source, fetch, today):
+    """Cinemas whose film pages group showtimes under day headings: <li class="film-listings__day">
+    with "Saturday Dec 19" in an <h4>, then each time as a ticket link (the Belcourt). Film pages
+    are linked from `url`; the title is the page's <h1>."""
+    page = fetch(source["url"])
+    links = list(dict.fromkeys(urllib.parse.urljoin(source["url"], link)
+                               for link in re.findall(r'href="(%s)"' % source["link"], page)))[:source.get("limit", 60)]
+    events = []
+    for number, url in enumerate(links):
+        if number:
+            time.sleep(source.get("delay", 1))
+        try:
+            detail = fetch(url)
+        except Exception:
+            continue
+        name = re.search(r"<h1[^>]*>(.*?)</h1>", detail, re.S)
+        if not name:
+            continue
+        title = clean_text(html.unescape(re.sub(r"<[^>]+>", " ", name.group(1))))
+        image = re.search(r'<meta property="og:image" content="([^"]+)"', detail)
+        for day_block in detail.split('class="film-listings__day"')[1:]:
+            heading = re.search(r"<h4[^>]*>(.*?)</h4>", day_block, re.S)
+            day = parse_month_day(clean_text(heading.group(1)), today) if heading else None
+            if not day or day < today:
+                continue
+            for link, clock in re.findall(r'film-listings__showing"><a href="([^"]+)"[^>]*>([^<]+)<', day_block):
+                events.append({"venue": source["venue"], "title": title, "start": combine(day, parse_clock(clock)),
+                               "url": url, "ticket_url": html.unescape(link), "image": image.group(1) if image else None})
     return events
