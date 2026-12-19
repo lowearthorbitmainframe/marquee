@@ -1258,7 +1258,12 @@ def alamo(source, fetch, today):
     for presentation in data.get("presentations") or []:
         if presentation.get("event") or presentation.get("primaryCollectionSlug"):
             special[presentation["slug"]] = presentation
-    cinemas = {c["id"]: c.get("name") for c in (data.get("market") or [{}])[0].get("cinemas") or []}
+    market = (data.get("market") or [{}])[0].get("cinemas") or []
+    cinemas = {c["id"]: c.get("name") for c in market}
+    # Each cinema's name and address, for a venue the city's list doesn't have yet.
+    info = {c["id"]: {"name": "Alamo Drafthouse %s" % c.get("name"), "lat": c.get("latitude"), "lon": c.get("longitude"),
+                      "address": "%s, %s, %s %s" % (c["street1"], c.get("city"), c.get("state"), c.get("postalCode")) if c.get("street1") else None}
+            for c in market}
     # Markets with several theaters map each one to its own venue.
     venue_for = {cid: (source.get("cinemas") or {}).get(name, source.get("venue")) for cid, name in cinemas.items()}
     events = []
@@ -1276,6 +1281,7 @@ def alamo(source, fetch, today):
             continue
         events.append({
             "venue": venue,
+            "venue_info": info.get(session.get("cinemaId")),
             "title": clean_text(event.get("title") or show.get("title")),
             "tour": series or None,
             "start": datetime.fromisoformat(session["showTimeClt"]),
@@ -4776,4 +4782,43 @@ def bricks_calendar(source, fetch, today):
             continue
         title = re.sub(r"\s+—\s+\w{3}, \w{3} \d{1,2}\s*·.*$", "", html.unescape(item.get("title") or ""))
         events.append({"venue": source["venue"], "title": clean_text(title), "start": start, "url": item.get("url")})
+    return events
+
+
+def webflow_show_pages(source, fetch, today):
+    """Webflow show lists whose cards give only a date (The Jazz Kitchen's calendar site): each
+    show's own page names its sets ("5p Show | Doors at 4p", "7:30p Show"). Shows with no set
+    times listed keep the date alone, which the app shows as time TBA."""
+    page = fetch(source["url"])
+    skip = re.compile(source["skip"], re.I) if source.get("skip") else None
+    events, seen = [], set()
+    for card in page.split(source["card"])[1:]:
+        link = re.search(r'href="(%s)"' % source["link"], card)
+        name = re.search(r'<h3[^>]*>(.*?)</h3>', card, re.S)
+        day = re.search(r'cal-start-date">([^<]+)<', card)
+        if not (link and name and day):
+            continue
+        url = urllib.parse.urljoin(source["url"], link.group(1))
+        title = clean_text(html.unescape(re.sub(r"<[^>]+>", "", name.group(1))))
+        try:
+            when = datetime.strptime(clean_text(day.group(1)), "%B %d, %Y").date()
+        except ValueError:
+            continue
+        if url in seen or when < today or (skip and skip.search(title)):
+            continue
+        seen.add(url)
+        if len(seen) > source.get("limit", 80):
+            break
+        time.sleep(source.get("delay", 1))
+        try:
+            detail = fetch(url)
+        except Exception:
+            continue
+        image = re.search(r'<meta property="og:image" content="([^"]+)"', detail)
+        text = clean_text(re.sub(r"<[^>]+>", " ", detail.split("confirm-description", 1)[-1][:6000]))
+        clocks = re.findall(r"\b(\d{1,2}(?::\d{2})?)\s*([ap])\.?m?\.?\s+show\b", text, re.I)
+        for clock in dict.fromkeys(clocks) or [None]:
+            start = combine(when, parse_clock("%s%sm" % clock) if clock else None)
+            events.append({"venue": source["venue"], "title": title, "start": start, "url": url,
+                           "ticket_url": url, "image": image.group(1) if image else None})
     return events
