@@ -291,7 +291,7 @@ BAY_AREA_CITIES = [
 
 BAY_AREA = {
     "id": "bay-area",
-    "name": "SF Bay Area",
+    "name": "San Francisco",
     "timezone": "America/Los_Angeles",
     "ready": True,
     "sources": [
@@ -701,6 +701,7 @@ FOUND_VENUES = {
         ({"adapter": "museum_cards", "label": "taft museum", "url": "https://www.taftmuseum.org/exhibitions/", "venue": "taft-museum-of-art", "card": "href=\"/exhibitions/", "kind": "exhibition", "skip": "give and join"}, {"name": "Taft Museum of Art", "neighborhood": "Downtown", "address": "316 Pike St, Cincinnati, OH 45202", "url": "https://www.taftmuseum.org/"}),
     ],
     "raleigh-durham": [
+        ({'adapter': 'alamo', 'label': 'alamo raleigh', 'category': 'film', 'url': 'https://drafthouse.com/s/mother/v2/schedule/market/raleigh', 'site': 'https://drafthouse.com/raleigh', 'venue': 'alamo-raleigh'}, {'name': 'Alamo Drafthouse Raleigh', 'neighborhood': 'East Raleigh', 'address': '2116-D New Bern Ave, Raleigh, NC 27610', 'url': 'https://drafthouse.com/raleigh'}),
         ({'adapter': 'webflow_shows', 'url': 'https://www.pourhouseraleigh.com/calendar', 'venue': 'pour-house-music-hall', 'card': 'uui-layout88_item-2 w-dyn-item', 'title': 'uui-heading-xxsmall-4', 'first_clock': True, 'category': 'music', 'trim': '^\\(\\d+\\+\\)\\s*', 'title_categories': [['dance party|after party|\\bdj\\b|dancefloor', 'party'], ['comedy', 'comedy']]}, {'name': 'The Pour House Music Hall', 'neighborhood': 'Downtown Raleigh', 'address': '224 S Blount St, Raleigh, NC 27601', 'url': 'https://www.pourhouseraleigh.com/'}),
         ({'adapter': 'rockhouse', 'url': 'https://thecarytheater.com/events/', 'venue': 'the-cary-theater', 'category': 'film', 'title_categories': [['sing-?along|concert|live\\b', 'music'], ['comedy|stand-?up', 'comedy']]}, {'name': 'The Cary Theater', 'neighborhood': 'Downtown Cary', 'address': '122 E Chatham St, Cary, NC 27511', 'url': 'https://thecarytheater.com/'}),
         ({'adapter': 'venuepilot', 'accounts': [3095], 'venue': 'rubies-on-five-points', 'site': 'https://rubiesnc.com/', 'url': 'https://rubiesnc.com/', 'category': 'music', 'skip': 'karaoke|trivia|open mic|build-a-band|free week', 'title_categories': [['\\bdj\\b|dance party|byov|rumba|\\bprom\\b', 'party'], ['comedy', 'comedy']]}, {'name': 'Rubies on Five Points', 'neighborhood': 'Downtown Durham', 'address': '347B W Main St, Durham, NC 27701', 'url': 'https://rubiesnc.com/'}),
@@ -969,6 +970,8 @@ FOUND_VENUES = {
         ({"adapter": "squarespace_events", "url": "https://themilestone.club/calendar", "venue": "the-milestone"}, {"name": "The Milestone Club", "neighborhood": "West Charlotte", "address": "3400 Tuckaseegee Rd, Charlotte, NC 28208", "url": "https://themilestone.club/"}),
     ],
     "chicago": [
+        ({'adapter': 'alamo', 'label': 'alamo chicago', 'category': 'film', 'url': 'https://drafthouse.com/s/mother/v2/schedule/market/chicago', 'site': 'https://drafthouse.com/chicago', 'venue': 'alamo-wrigleyville'}, {'name': 'Alamo Drafthouse Wrigleyville', 'neighborhood': 'Wrigleyville', 'address': '3519 N Clark St, Chicago, IL 60657', 'url': 'https://drafthouse.com/chicago'}),
+        ({'adapter': 'gcal_link_calendar', 'label': 'green mill', 'url': 'https://greenmilljazz.com/calendar/', 'venue': 'green-mill', 'category': 'music', 'uncaps': True, 'skip': '^closed\\b|jam session'}, {'name': 'Green Mill', 'neighborhood': 'Uptown', 'address': '4802 N Broadway, Chicago, IL 60640', 'url': 'https://greenmilljazz.com/'}),
         ({'adapter': 'event_pages', 'url': 'https://www.wintersjazzclub.com/', 'link': 'https://www\\.wintersjazzclub\\.com/events?/[^"]+', 'limit': 80, 'delay': 0.5, 'venue_map': {'.': 'winters-jazz-club'}, 'venue': 'winters-jazz-club', 'category': 'music'}, {'name': "Winter's Jazz Club", 'neighborhood': 'Streeterville', 'address': '465 N McClurg Ct, Chicago, IL 60611', 'url': 'https://www.wintersjazzclub.com/'}),
         ({"adapter": "tribe_events", "url": "https://www.dusablemuseum.org/", "venue": "dusable-black-history-museum", "name": "DuSable Black History Museum", "category": "museum", "skip": "\\btours?\\b|class\\b|classes|workshop|camp\\b|members?\\b|story ?time|toddler|homeschool|sensory|yoga|rental|field trip|birthday|educator|drop-in|family day|kids?\\b|preschool|meditation|virtual|online|closed|gala|donor|volunteer|teen"}, {"name": "DuSable Black History Museum", "neighborhood": "Hyde Park", "address": "740 E 56th Pl, Chicago, IL 60637", "url": "https://www.dusablemuseum.org/"}),
         ({"adapter": "rockhouse", "url": "https://rosemont.zanies.com/", "venue": "zanies-comedy-club-rosemont", "category": "comedy"}, {"name": "Zanies Rosemont", "neighborhood": "Rosemont", "address": "5437 Park Pl, Rosemont, IL 60018", "url": "https://rosemont.zanies.com/"}),

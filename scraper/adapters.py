@@ -5046,3 +5046,42 @@ def feed_show_blocks(source, fetch, today):
                            "url": name.group(1), "ticket_url": html.unescape(ticket),
                            "image": image.group(1) if image else None})
     return events
+
+
+def gcal_link_calendar(source, fetch, today):
+    """Month calendars whose shows each carry an add-to-Google-Calendar link holding the title, the
+    start ("dates=20261129T200000/...", local time) and the show page in sprop (the Green Mill,
+    WordPress Events Manager). Reads this month and the next `months - 1` via "?mo=M&yr=YYYY"."""
+    events, seen, month = [], set(), today.replace(day=1)
+    for number in range(source.get("months", 2)):
+        if number:
+            month = (month.replace(day=28) + timedelta(days=4)).replace(day=1)
+            time.sleep(source.get("delay", 1))
+        try:
+            page = html.unescape(fetch("%s?mo=%d&yr=%d" % (source["url"], month.month, month.year)))
+        except Exception:
+            continue
+        for query in re.findall(r'google\.com/calendar/event\?action=TEMPLATE&([^"\']+)', page):
+            fields = urllib.parse.parse_qs(query)
+            dates = (fields.get("dates") or [""])[0]
+            try:
+                start = datetime.strptime(dates.split("/")[0][:15], "%Y%m%dT%H%M%S")
+            except ValueError:
+                continue
+            text = clean_text((fields.get("text") or [""])[0])
+            # Late sets ("(1am - 4am) ...") are stamped 23:59 on the evening before.
+            early = re.match(r"\(?\s*(\d{1,2})(?::(\d\d))?\s*am\b", text, re.I)
+            if start.hour == 23 and start.minute == 59:
+                # With no time in the title it is an after-midnight start: midnight, which reads as TBA.
+                hour = int(early.group(1)) % 12 if early else 0
+                start = datetime.combine(start.date() + timedelta(days=1), datetime.min.time()).replace(
+                    hour=hour if hour < 6 else 0, minute=int(early.group(2) or 0) if early and hour < 6 else 0)
+            title = clean_text(re.sub(r"^\(?[^()]{0,30}\)\s*", "", text))
+            if source.get("skip") and re.search(source["skip"], title, re.I):
+                continue
+            url = next((p for p in fields.get("sprop", []) if p.startswith("http")), source["url"])
+            if start.date() < today or (title, start) in seen:
+                continue
+            seen.add((title, start))
+            events.append({"venue": source["venue"], "title": title, "start": start, "url": url})
+    return events

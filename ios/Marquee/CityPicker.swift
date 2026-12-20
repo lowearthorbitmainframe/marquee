@@ -6,7 +6,7 @@ struct CityPicker: View {
     @EnvironmentObject private var store: FeedStore
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
-    /// The covered city nearest to a town that isn't one of ours ("San Jose" finds the SF Bay Area).
+    /// The covered city nearest to a town that isn't one of ours ("Santa Rosa" finds San Francisco).
     @State private var nearby: NearbyRegion?
     @State private var lookingUp = false
 
@@ -23,7 +23,7 @@ struct CityPicker: View {
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 
-    /// The other name the search matched ("San Francisco" for the SF Bay Area), when the city's own name didn't.
+    /// The other name the search matched ("Oakland" for San Francisco), when the city's own name didn't.
     private func alias(for region: Region) -> String? {
         guard !term.isEmpty, !region.name.localizedCaseInsensitiveContains(term) else { return nil }
         return CityAliases.names[region.id]?.first { $0.localizedCaseInsensitiveContains(term) }
@@ -140,7 +140,7 @@ struct NearbyRegion: Equatable {
 enum CityAliases {
     static let names: [String: [String]] = [
         "los-angeles": ["LA", "Hollywood", "Long Beach", "Pasadena", "Anaheim", "Orange County"],
-        "bay-area": ["San Francisco", "Oakland", "San Jose", "Berkeley", "SF"],
+        "bay-area": ["Bay Area", "SF Bay Area", "Oakland", "San Jose", "Berkeley", "SF"],
         "new-york": ["New York", "NYC", "Brooklyn", "Manhattan", "Queens", "Jersey City"],
         "dallas": ["Dallas", "Fort Worth", "Arlington", "Denton", "DFW"],
         "minneapolis": ["St. Paul", "Saint Paul", "Twin Cities"],
