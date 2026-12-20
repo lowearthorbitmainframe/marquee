@@ -5010,6 +5010,8 @@ def film_month_grid(source, fetch, today):
         try:
             page = fetch(source["url"] + "?month=" + month.strftime("%Y-%m"))
         except Exception:
+            if not number:
+                raise  # this month's page failed: report why instead of "no events found"
             continue
         for block in page.split('date-display--day__full">')[1:]:
             try:
