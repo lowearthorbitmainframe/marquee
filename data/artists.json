@@ -32077,6 +32077,9 @@
 },
 "baltimoretoharlem": {
 "checked": "2026-12-10T18:59:02+00:00",
+"linksChecked": "2026-12-20T19:38:46+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "Baltimore to Harlem"
 },
 "baltra": {
@@ -53677,6 +53680,9 @@
 },
 "brooklynbridgesoireesunsetseries": {
 "checked": "2026-12-20T10:21:31+00:00",
+"linksChecked": "2026-12-20T20:13:10+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "Brooklyn Bridge Soir\u00e9e Sunset Series"
 },
 "brooklynchoirproject": {
@@ -82630,6 +82636,9 @@
 "fans": 82,
 "genre": "Worldwide",
 "image": "https://cdn-images.dzcdn.net/images/artist/7d959df9d478c681252f318eac0a43d6/250x250-000000-80-0-0.jpg",
+"linksChecked": "2026-12-20T19:38:46+00:00",
+"linksMatch": "ambiguous",
+"linksVersion": 2,
 "name": "CROSS",
 "related": []
 },
@@ -85861,6 +85870,9 @@
 "fans": 0,
 "genre": "Alternative",
 "image": "https://cdn-images.dzcdn.net/images/artist/6e936844b42b1ec46ad3228c31f944ed/250x250-000000-80-0-0.jpg",
+"linksChecked": "2026-12-20T19:38:46+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "Dalton H. Regnier",
 "related": []
 },
@@ -86874,6 +86886,9 @@
 },
 "danduvalsfreejazzchristmas": {
 "checked": "2026-12-18T20:13:55+00:00",
+"linksChecked": "2026-12-20T19:44:38+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "Dan Duval's Free Jazz Christmas"
 },
 "daneanthony": {
@@ -116166,6 +116181,10 @@
 "checked": "2026-12-18T07:31:57+00:00",
 "name": "Electric Spring"
 },
+"electricstomp": {
+"checked": "2026-12-20T19:43:25+00:00",
+"name": "The Electric Stomp"
+},
 "electricsunrise": {
 "appleUrl": "https://music.apple.com/us/artist/electric-sunrise/1744744016?uo=4",
 "checked": "2026-11-07T07:15:17+00:00",
@@ -118183,10 +118202,7 @@
 ]
 },
 "elovators": {
-"checked": "2026-11-12T22:34:45+00:00",
-"linksChecked": "2026-11-14T10:28:08+00:00",
-"linksMatch": "no match",
-"linksVersion": 2,
+"checked": "2026-12-20T19:43:25+00:00",
 "name": "The Elovators"
 },
 "elpotrodesinaloa": {
@@ -132433,6 +132449,10 @@
 "checked": "2026-12-19T19:53:03+00:00",
 "name": "FLOWSTATE at NIKU"
 },
+"flowtenderspowerfriday": {
+"checked": "2026-12-20T19:43:25+00:00",
+"name": "The Flowtenders Power Friday"
+},
 "flowti": {
 "appleUrl": "https://music.apple.com/us/artist/flowti/1436567089?uo=4",
 "checked": "2026-12-19T01:08:50+00:00",
@@ -138401,6 +138421,15 @@
 "Ivory"
 ]
 },
+"furcoats": {
+"appleUrl": "https://music.apple.com/us/artist/the-fur-coats/1348805414?uo=4",
+"checked": "2026-12-20T19:43:25+00:00",
+"fans": 30,
+"genre": "Pop",
+"image": "https://cdn-images.dzcdn.net/images/artist/05012dc1e6fb07c9bc16e57751f7a96b/250x250-000000-80-0-0.jpg",
+"name": "The Fur Coats",
+"related": []
+},
 "furfoxen": {
 "appleUrl": "https://music.apple.com/us/artist/fur-foxen/1438292625?uo=4",
 "checked": "2026-12-15T11:08:18+00:00",
@@ -143129,6 +143158,10 @@
 "linksVersion": 2,
 "name": "Get the Led Out"
 },
+"gettight": {
+"checked": "2026-12-20T19:43:25+00:00",
+"name": "The Get Tight!"
+},
 "getupmondays": {
 "appleUrl": "https://music.apple.com/us/artist/the-get-up-mondays/6846429794?uo=4",
 "checked": "2026-12-17T19:15:59+00:00",
@@ -146236,6 +146269,15 @@
 "name": "Godstar Megamax",
 "related": []
 },
+"godwinlouis": {
+"appleUrl": "https://music.apple.com/us/artist/godwin-louis/1450882086?uo=4",
+"checked": "2026-12-20T20:11:56+00:00",
+"fans": 51,
+"genre": "Jazz",
+"image": "https://cdn-images.dzcdn.net/images/artist/d3124e0a1ed372b5a64bc872d63502a3/250x250-000000-80-0-0.jpg",
+"name": "Godwin Louis",
+"related": []
+},
 "godzilla": {
 "appleUrl": "https://music.apple.com/us/artist/godzilla/1511965591?uo=4",
 "checked": "2026-11-05T04:06:01+00:00",
@@ -147900,10 +147942,7 @@
 ]
 },
 "gothamjazz": {
-"checked": "2026-11-16T22:44:39+00:00",
-"linksChecked": "2026-11-17T17:02:13+00:00",
-"linksMatch": "no match",
-"linksVersion": 2,
+"checked": "2026-12-20T20:11:56+00:00",
 "name": "Gotham Jazz"
 },
 "gothardsisters": {
@@ -148088,11 +148127,13 @@
 ]
 },
 "gr33nn3edle": {
-"checked": "1970-01-01T00:00:00+00:00",
-"links": {
-"instagram": "https://www.instagram.com/gr33nn3edle/"
-},
-"name": "Gr33nN3edle"
+"appleUrl": "https://music.apple.com/us/artist/gr33nn3edle/1892695417?uo=4",
+"checked": "2026-12-20T20:11:56+00:00",
+"fans": 6,
+"genre": null,
+"image": "https://cdn-images.dzcdn.net/images/artist/9eb4ce53b10230f315608d7dad3d5797/250x250-000000-80-0-0.jpg",
+"name": "Gr33nN3edle",
+"related": []
 },
 "gr3g": {
 "appleUrl": "https://music.apple.com/us/artist/gr3g/1612861228?uo=4",
@@ -148709,6 +148750,10 @@
 "linksMatch": "no match",
 "linksVersion": 2,
 "name": "Grand Ole Opry Country Music Show"
+},
+"grandstyleorchestra": {
+"checked": "2026-12-20T19:43:25+00:00",
+"name": "The Grand Style Orchestra"
 },
 "grandtheftafterdark": {
 "checked": "2026-12-14T05:14:40+00:00",
@@ -150888,11 +150933,13 @@
 "name": "Groove Motive"
 },
 "groovepoolcollective": {
-"checked": "1970-01-01T00:00:00+00:00",
-"links": {
-"instagram": "https://www.instagram.com/groovepoolcollective"
-},
-"name": "Groove Pool Collective"
+"appleUrl": "https://music.apple.com/us/artist/groove-pool-collective/6816199578?uo=4",
+"checked": "2026-12-20T20:11:56+00:00",
+"fans": 0,
+"genre": null,
+"image": "https://cdn-images.dzcdn.net/images/artist/4e95b68570912eeb9bb19cd9821b8ff8/250x250-000000-80-0-0.jpg",
+"name": "Groove Pool Collective",
+"related": []
 },
 "grooveportal": {
 "checked": "2026-11-12T07:40:56+00:00",
@@ -151156,10 +151203,7 @@
 ]
 },
 "grownfolksadultskate": {
-"checked": "2026-11-17T04:54:16+00:00",
-"linksChecked": "2026-11-24T10:51:48+00:00",
-"linksMatch": "no match",
-"linksVersion": 2,
+"checked": "2026-12-20T20:11:56+00:00",
 "name": "Grown Folks Adult Skate"
 },
 "grrrizzly": {
@@ -151812,6 +151856,28 @@
 "linksVersion": 2,
 "name": "Guilty as Charged",
 "related": []
+},
+"guiltypleasures": {
+"appleUrl": "https://music.apple.com/us/artist/guilty-pleasures/1590890117?uo=4",
+"checked": "2026-12-20T20:11:56+00:00",
+"fans": 508,
+"genre": "Rock",
+"image": "https://cdn-images.dzcdn.net/images/artist/8e00b470c609edc5264d9a894abdbaf3/250x250-000000-80-0-0.jpg",
+"name": "Guilty Pleasures",
+"related": [
+"Arcade Player",
+"The Greatest Bits",
+"Retro Crowd",
+"Blue Brew Music",
+"Qumu",
+"String Player Gamer",
+"The Versions",
+"Super Mario Bros",
+"Henriko Magnifico",
+"Grant Kirkhope",
+"Game & Sound",
+"The Marcus Hedges Trend Orchestra"
+]
 },
 "guiltystrangers": {
 "appleUrl": "https://music.apple.com/us/artist/guilty-strangers/351254414?uo=4",
@@ -152913,7 +152979,7 @@
 ]
 },
 "gyalhattan": {
-"checked": "2026-11-17T04:54:16+00:00",
+"checked": "2026-12-20T20:11:56+00:00",
 "name": "Gyalhattan"
 },
 "gyasi": {
@@ -154007,6 +154073,15 @@
 "name": "Hallie Austin",
 "related": []
 },
+"halloffame": {
+"appleUrl": "https://music.apple.com/us/artist/hall-of-fame/1453884008?uo=4",
+"checked": "2026-12-20T20:11:56+00:00",
+"fans": 54,
+"genre": "Hip-Hop/Rap",
+"image": "https://cdn-images.dzcdn.net/images/artist/bc2b5e513ddb1c538e38fca7a7d5626d/250x250-000000-80-0-0.jpg",
+"name": "Hall of Fame",
+"related": []
+},
 "hallows": {
 "appleUrl": "https://music.apple.com/us/artist/hallows/1500173328?uo=4",
 "checked": "2026-10-31T03:16:23+00:00",
@@ -154503,6 +154578,12 @@
 "name": "Handholder",
 "related": []
 },
+"handle": {
+"appleUrl": "https://music.apple.com/us/artist/handle/336591076?uo=4",
+"checked": "2026-12-20T20:11:56+00:00",
+"genre": "Alternative",
+"name": "HANDLE"
+},
 "handrenseavey": {
 "checked": "1970-01-01T00:00:00+00:00",
 "links": {
@@ -154615,10 +154696,7 @@
 "related": []
 },
 "hankazariaandtheezstreetband": {
-"checked": "2026-11-17T10:56:19+00:00",
-"links": {
-"website": "https://www.ezstreetnyc.com/"
-},
+"checked": "2026-12-20T20:11:56+00:00",
 "name": "Hank Azaria and the EZ Street Band"
 },
 "hankjackson": {
@@ -154668,6 +154746,15 @@
 "linksMatch": "only",
 "linksVersion": 2,
 "name": "Hank Weaver",
+"related": []
+},
+"hannahbakke": {
+"appleUrl": "https://music.apple.com/us/artist/hannah-bakke/1628179718?uo=4",
+"checked": "2026-12-20T20:11:56+00:00",
+"fans": 0,
+"genre": "Folk",
+"image": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
+"name": "Hannah Bakke",
 "related": []
 },
 "hannahcohen": {
@@ -154907,6 +154994,15 @@
 "linksMatch": "no match",
 "linksVersion": 2,
 "name": "Hannah Schoen"
+},
+"hannahstone": {
+"appleUrl": "https://books.apple.com/us/author/hannah-stone/id458334947?uo=4",
+"checked": "2026-12-20T20:11:56+00:00",
+"fans": 53,
+"genre": "Reference",
+"image": "https://cdn-images.dzcdn.net/images/artist/1a34cf2bd13ce1b3446118c5a64ca412/250x250-000000-80-0-0.jpg",
+"name": "Hannah Stone",
+"related": []
 },
 "hannahswann": {
 "appleUrl": "https://music.apple.com/us/artist/hannah-swann/1645187545?uo=4",
@@ -155623,6 +155719,15 @@
 "checked": "2026-12-17T08:42:54+00:00",
 "name": "Harlem Holiday"
 },
+"harlemnights": {
+"appleUrl": "https://music.apple.com/us/artist/harlem-nights/326158476?uo=4",
+"checked": "2026-12-20T20:11:56+00:00",
+"fans": 9,
+"genre": "Dance",
+"image": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
+"name": "Harlem Nights",
+"related": []
+},
 "harlemnightsandmotownlights": {
 "checked": "2026-12-17T08:42:54+00:00",
 "name": "Harlem Nights & Motown Lights"
@@ -155726,6 +155831,10 @@
 "linksVersion": 2,
 "name": "Harrell \"Young Rell\" Davenport",
 "related": []
+},
+"harriettubmanandtheundergroundrailroad": {
+"checked": "2026-12-20T20:11:56+00:00",
+"name": "Harriet Tubman and the Underground Railroad"
 },
 "harrisongoodell": {
 "appleUrl": "https://music.apple.com/us/artist/harrison-goodell/1669144171?uo=4",
@@ -156151,7 +156260,7 @@
 "related": []
 },
 "hausofjoon": {
-"checked": "2026-11-17T17:00:57+00:00",
+"checked": "2026-12-20T20:11:56+00:00",
 "name": "Haus of Joon"
 },
 "hauswyfeinthegarden": {
@@ -156808,6 +156917,10 @@
 "name": "Heading North",
 "related": []
 },
+"headlevelpipe": {
+"checked": "2026-12-20T20:11:56+00:00",
+"name": "Head Level Pipe"
+},
 "headlinermoniquemarvez": {
 "checked": "2026-12-15T11:55:01+00:00",
 "name": "Headliner Monique Marvez"
@@ -157060,6 +157173,10 @@
 },
 "name": "heartstopmiami",
 "related": []
+},
+"heartsupafterdark": {
+"checked": "2026-12-20T20:11:56+00:00",
+"name": "Hearts Up After Dark"
 },
 "heartwreckers": {
 "checked": "2026-12-17T07:45:56+00:00",
@@ -159654,6 +159771,15 @@
 "AmiiFy",
 "Andrew Garden"
 ]
+},
+"hiddenfigures": {
+"appleUrl": "https://music.apple.com/us/artist/hidden-figures/1536208592?uo=4",
+"checked": "2026-12-20T20:11:56+00:00",
+"fans": 51,
+"genre": "Metal",
+"image": "https://cdn-images.dzcdn.net/images/artist/2d092a28a0809472a30b8c7bc29fd367/250x250-000000-80-0-0.jpg",
+"name": "HIDDEN FIGURES",
+"related": []
 },
 "hiddenhonkytonk": {
 "checked": "2026-12-11T11:13:23+00:00",
@@ -162612,6 +162738,10 @@
 "name": "The Honey Badgers",
 "related": []
 },
+"honeybanddjshannon": {
+"checked": "2026-12-20T20:11:56+00:00",
+"name": "HONEY B & DJ Shannon"
+},
 "honeybear": {
 "appleUrl": "https://music.apple.com/us/artist/honeybear/535711855?uo=4",
 "checked": "2026-12-11T11:13:23+00:00",
@@ -164741,6 +164871,10 @@
 "linksVersion": 2,
 "name": "How The Baddies Stole Christmas"
 },
+"howthegrinchstolechristmas": {
+"checked": "2026-12-20T20:02:08+00:00",
+"name": "How the Grinch Stole Christmas"
+},
 "howtomakeabomb": {
 "appleUrl": "https://music.apple.com/us/artist/how-to-make-a-bomb/1730293727?uo=4",
 "checked": "2026-12-10T04:49:34+00:00",
@@ -165074,6 +165208,10 @@
 "image": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
 "name": "Hugo Martinez",
 "related": []
+},
+"hugsbritestradie": {
+"checked": "2026-12-20T19:43:25+00:00",
+"name": "The Hugs // Brites // Tradie"
 },
 "hui": {
 "appleUrl": "https://music.apple.com/us/artist/h-ui/6781422596?uo=4",
@@ -175706,6 +175844,10 @@
 "linksVersion": 2,
 "name": "James Lee Stanley",
 "related": []
+},
+"jameslowirregulars": {
+"checked": "2026-12-20T19:43:25+00:00",
+"name": "The James Low Irregulars"
 },
 "jamesmaddock": {
 "appleUrl": "https://music.apple.com/us/artist/james-maddock/875652?uo=4",
@@ -194503,6 +194645,15 @@
 "name": "Kal Mara",
 "related": []
 },
+"kalos": {
+"appleUrl": "https://music.apple.com/us/artist/kalos/1684012230?uo=4",
+"checked": "2026-12-20T19:53:34+00:00",
+"fans": 16,
+"genre": "Traditional Celtic",
+"image": "https://cdn-images.dzcdn.net/images/artist/9a015f5285b820851e9fcd705e6d1e72/250x250-000000-80-0-0.jpg",
+"name": "Kalos",
+"related": []
+},
 "kaluki": {
 "checked": "1970-01-01T00:00:00+00:00",
 "linksChecked": "2026-12-06T09:55:33+00:00",
@@ -194675,6 +194826,15 @@
 "linksMatch": "no match",
 "linksVersion": 2,
 "name": "Kamikaze Co-Pilot",
+"related": []
+},
+"kamikazejoyride": {
+"appleUrl": "https://music.apple.com/us/artist/kamikaze-joy-ride/6835296887?uo=4",
+"checked": "2026-12-20T19:53:34+00:00",
+"fans": 0,
+"genre": null,
+"image": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
+"name": "Kamikaze Joy Ride",
 "related": []
 },
 "kamikehoe": {
@@ -195006,6 +195166,10 @@
 "linksMatch": "no match",
 "linksVersion": 2,
 "name": "Kappa Khristmas Jam"
+},
+"kaptainandpurecolors": {
+"checked": "2026-12-20T19:53:34+00:00",
+"name": "Kaptain & Pure Colors"
 },
 "kapturecon": {
 "checked": "2026-12-05T10:16:46+00:00",
@@ -195443,11 +195607,16 @@
 "name": "Karlous Miller"
 },
 "karlysbasement": {
-"checked": "1970-01-01T00:00:00+00:00",
-"linksChecked": "2026-12-20T00:21:47+00:00",
+"appleUrl": "https://music.apple.com/us/artist/karlys-basement/1895874166?uo=4",
+"checked": "2026-12-20T19:53:34+00:00",
+"fans": 0,
+"genre": "Alternative",
+"image": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
+"linksChecked": "2026-12-20T19:54:50+00:00",
 "linksMatch": "no match",
 "linksVersion": 2,
-"name": "Karly\u2019s Basement"
+"name": "Karly\u2019s Basement",
+"related": []
 },
 "karmaknows": {
 "appleUrl": "https://music.apple.com/us/artist/karma-knows/1160950230?uo=4",
@@ -196271,6 +196440,10 @@
 "linksVersion": 2,
 "name": "Kathleen Madigan"
 },
+"kathleenparksandtonewoodstringband": {
+"checked": "2026-12-20T19:53:34+00:00",
+"name": "Kathleen Parks & Tonewood String Band"
+},
 "kathryngoodsonandfriends": {
 "checked": "2026-12-16T20:10:56+00:00",
 "linksChecked": "2026-12-16T20:12:10+00:00",
@@ -196363,6 +196536,10 @@
 "linksVersion": 2,
 "name": "Katie Cash",
 "related": []
+},
+"katiecouriel": {
+"checked": "2026-12-20T19:53:34+00:00",
+"name": "Katie Couriel"
 },
 "katiefonda": {
 "appleUrl": "https://music.apple.com/us/artist/katie-fonda/1638463541?uo=4",
@@ -197021,6 +197198,10 @@
 "Virtual Riot",
 "Ray Volpe"
 ]
+},
+"kazandcoe": {
+"checked": "2026-12-20T19:53:34+00:00",
+"name": "Kaz & Coe"
 },
 "kazha": {
 "appleUrl": "https://music.apple.com/us/artist/kazha/330947585?uo=4",
@@ -198719,6 +198900,15 @@
 "Don West"
 ]
 },
+"kennyslogin": {
+"appleUrl": "https://music.apple.com/us/artist/kennys-login/1394179622?uo=4",
+"checked": "2026-12-20T19:53:34+00:00",
+"fans": 5,
+"genre": "Rock",
+"image": "https://cdn-images.dzcdn.net/images/artist/a6421b6b53f3200dcd69e96dc90a44db/250x250-000000-80-0-0.jpg",
+"name": "Kenny\u2019s Login",
+"related": []
+},
 "kennywashington": {
 "appleUrl": "https://music.apple.com/us/artist/kenny-washington/2431239?uo=4",
 "checked": "2026-12-12T09:56:07+00:00",
@@ -199100,6 +199290,15 @@
 "linksMatch": "no match",
 "linksVersion": 2,
 "name": "keonpolee"
+},
+"keota": {
+"appleUrl": "https://music.apple.com/us/artist/keota/549135903?uo=4",
+"checked": "2026-12-20T19:53:34+00:00",
+"fans": 73,
+"genre": "Alternative",
+"image": "https://cdn-images.dzcdn.net/images/artist/f91ce77e37e36d22117f088dfa15245d/250x250-000000-80-0-0.jpg",
+"name": "Keota",
+"related": []
 },
 "kerihilson": {
 "appleUrl": "https://music.apple.com/us/artist/keri-hilson/17768347?uo=4",
@@ -199535,6 +199734,15 @@
 "Dreamer Isioma",
 "Bakar"
 ]
+},
+"kevinbang": {
+"appleUrl": "https://music.apple.com/us/artist/kevin-bang/1863864235?uo=4",
+"checked": "2026-12-20T19:53:34+00:00",
+"fans": 1,
+"genre": null,
+"image": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
+"name": "Kevin Bang",
+"related": []
 },
 "kevincampbell": {
 "appleUrl": "https://music.apple.com/us/artist/kevin-campbell/128807892?uo=4",
@@ -200406,6 +200614,15 @@
 "Lil Wayne"
 ]
 },
+"kidkayd3": {
+"appleUrl": "https://music.apple.com/us/artist/kidkayd3/1497429112?uo=4",
+"checked": "2026-12-20T19:53:34+00:00",
+"fans": 3,
+"genre": "Electronica",
+"image": "https://cdn-images.dzcdn.net/images/artist/a8d9f8881328b0046955a4ea3d1692f8/250x250-000000-80-0-0.jpg",
+"name": "Kidkayd3",
+"related": []
+},
 "kidlaroi": {
 "appleUrl": "https://music.apple.com/us/artist/the-kid-laroi/1435848034?uo=4",
 "checked": "2026-11-17T16:53:56+00:00",
@@ -200556,6 +200773,13 @@
 "website": "https://kids.kidzbop.com/dance-parties/"
 },
 "name": "KIDZ BOP Dance Parties"
+},
+"kiefurban": {
+"checked": "2026-12-20T19:38:42+00:00",
+"linksChecked": "2026-12-20T19:38:46+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
+"name": "KIEF URBAN"
 },
 "kiisfmsjingleball": {
 "checked": "2026-12-05T07:53:17+00:00",
@@ -202365,7 +202589,11 @@
 "related": []
 },
 "kinji": {
-"checked": "1970-01-01T00:00:00+00:00",
+"appleUrl": "https://music.apple.com/us/artist/kinji/1717832733?uo=4",
+"checked": "2026-12-20T19:53:34+00:00",
+"fans": 95,
+"genre": "Pop",
+"image": "https://cdn-images.dzcdn.net/images/artist/d64adae6c5acdacf745ff6faa73c1d4e/250x250-000000-80-0-0.jpg",
 "links": {
 "applemusic": "https://music.apple.com/sz/artist/kinji/1717832733",
 "instagram": "https://www.instagram.com/__kinjiro__/",
@@ -202373,7 +202601,21 @@
 "spotify": "https://open.spotify.com/artist/52BlbTWmOsQ3K4hA1tOluh",
 "youtube": "https://www.youtube.com/channel/UCEs_MzV3alFokmvzTq6u5bw"
 },
-"name": "Kinji"
+"name": "Kinji",
+"related": [
+"Chezile",
+"Vacations",
+"Sports",
+"camille blackman",
+"Love Spells",
+"Yot Club",
+"Passion Mango",
+"Eyedress",
+"Strawberry Guy",
+"54 Ultra",
+"The Walters",
+"Josh Conway"
+]
 },
 "kinji00": {
 "appleUrl": "https://music.apple.com/us/artist/kinji00/1740620916?uo=4",
@@ -204271,6 +204513,15 @@
 "name": "KOGEE SOUL REPRISE",
 "related": []
 },
+"koionkitten": {
+"appleUrl": "https://music.apple.com/us/artist/koion-kitten/1437728874?uo=4",
+"checked": "2026-12-20T19:53:34+00:00",
+"fans": 0,
+"genre": "Jazz",
+"image": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
+"name": "Koion Kitten",
+"related": []
+},
 "kojoantwi": {
 "appleUrl": "https://music.apple.com/us/artist/kojo-antwi/301615533?uo=4",
 "checked": "2026-12-05T10:41:57+00:00",
@@ -205234,6 +205485,15 @@
 "name": "Krantz",
 "related": []
 },
+"krate": {
+"appleUrl": "https://music.apple.com/us/artist/krate/1745911257?uo=4",
+"checked": "2026-12-20T19:53:34+00:00",
+"fans": 10,
+"genre": "Metal",
+"image": "https://cdn-images.dzcdn.net/images/artist/0a5a11c2816b434b2bdbea95a15dab62/250x250-000000-80-0-0.jpg",
+"name": "Krate",
+"related": []
+},
 "kraus": {
 "appleUrl": "https://music.apple.com/us/artist/kraus/1343991340?uo=4",
 "checked": "2026-12-20T12:25:48+00:00",
@@ -206097,6 +206357,15 @@
 "name": "Kudzu",
 "related": []
 },
+"kuhlin": {
+"appleUrl": "https://music.apple.com/us/artist/kuhlin/1237296895?uo=4",
+"checked": "2026-12-20T19:53:34+00:00",
+"fans": 14,
+"genre": "Electronic",
+"image": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
+"name": "Kuhlin",
+"related": []
+},
 "kuko": {
 "appleUrl": "https://music.apple.com/us/artist/kuko/1649486274?uo=4",
 "checked": "2026-12-06T10:18:03+00:00",
@@ -206703,6 +206972,12 @@
 "linksVersion": 2,
 "name": "Kyleigh",
 "related": []
+},
+"kylekerns": {
+"appleUrl": "https://music.apple.com/us/artist/kyle-kerns/1570732999?uo=4",
+"checked": "2026-12-20T19:53:34+00:00",
+"genre": null,
+"name": "Kyle Kerns"
 },
 "kylekinane": {
 "appleUrl": "https://music.apple.com/us/artist/kyle-kinane/350449264?uo=4",
@@ -210631,6 +210906,10 @@
 "linksMatch": "no match",
 "linksVersion": 2,
 "name": "Las Vegas Live Comedy Club"
+},
+"laswastedyouth": {
+"checked": "2026-12-20T19:53:34+00:00",
+"name": "LA's Wasted Youth"
 },
 "laszewo": {
 "checked": "2026-11-30T04:56:08+00:00",
@@ -218303,6 +218582,15 @@
 "Danger Danger"
 ]
 },
+"litchbrothers": {
+"appleUrl": "https://music.apple.com/us/artist/the-litch-brothers/1725081941?uo=4",
+"checked": "2026-12-20T19:43:25+00:00",
+"fans": 1,
+"genre": "Country",
+"image": "https://cdn-images.dzcdn.net/images/artist/3e66f6cf8f67b9fa1806465bc23af62a/250x250-000000-80-0-0.jpg",
+"name": "The Litch Brothers",
+"related": []
+},
 "littlebessie": {
 "checked": "1970-01-01T00:00:00+00:00",
 "linksChecked": "2026-12-18T20:23:03+00:00",
@@ -218385,6 +218673,15 @@
 "linksMatch": "only",
 "linksVersion": 2,
 "name": "Little Critter ",
+"related": []
+},
+"littledrummerboy": {
+"appleUrl": "https://music.apple.com/us/artist/the-little-drummer-boy/485450086?uo=4",
+"checked": "2026-12-20T19:43:25+00:00",
+"fans": 158,
+"genre": "Soundtrack",
+"image": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
+"name": "The Little Drummer Boy",
 "related": []
 },
 "littlefeat": {
@@ -222105,6 +222402,15 @@
 "name": "Lost Legacy",
 "related": []
 },
+"lostnote": {
+"appleUrl": "https://music.apple.com/us/artist/lostnote/1818519478?uo=4",
+"checked": "2026-12-20T19:53:34+00:00",
+"fans": 106,
+"genre": "Alternative",
+"image": "https://cdn-images.dzcdn.net/images/artist/0ff6adc3be920ee8f753e900a644eecc/250x250-000000-80-0-0.jpg",
+"name": "LOSTNOTE",
+"related": []
+},
 "lostox": {
 "appleUrl": "https://music.apple.com/us/artist/lost-ox/1358167647?uo=4",
 "checked": "2026-12-19T09:49:06+00:00",
@@ -224857,6 +225163,15 @@
 "linksMatch": "no match",
 "linksVersion": 2,
 "name": "Luenell brings outrageous honesty"
+},
+"lugh": {
+"appleUrl": "https://music.apple.com/us/artist/lugh/1761467957?uo=4",
+"checked": "2026-12-20T19:53:34+00:00",
+"fans": 2,
+"genre": "Dance",
+"image": "https://cdn-images.dzcdn.net/images/artist/6e596d3ccaba4d8ddb177d1167687e78/250x250-000000-80-0-0.jpg",
+"name": "LUGH!",
+"related": []
 },
 "luhkel": {
 "appleUrl": "https://music.apple.com/us/artist/luh-kel/1371341324?uo=4",
@@ -230481,6 +230796,15 @@
 "Mon Rov\u00eea",
 "Liang Lawrence"
 ]
+},
+"mantis": {
+"appleUrl": "https://music.apple.com/us/artist/the-mantis/1874977310?uo=4",
+"checked": "2026-12-20T19:43:25+00:00",
+"fans": 325,
+"genre": null,
+"image": "https://cdn-images.dzcdn.net/images/artist/f1def21ce8c529d3a87d9b0d8297da79/250x250-000000-80-0-0.jpg",
+"name": "The Mantis",
+"related": []
 },
 "manukahoney": {
 "appleUrl": "https://music.apple.com/us/artist/manuka-honey/1484343014?uo=4",
@@ -244035,13 +244359,7 @@
 "related": []
 },
 "mikedillonband": {
-"checked": "2026-11-12T22:34:45+00:00",
-"links": {
-"website": "https://www.mikedillonvibes.com/"
-},
-"linksChecked": "2026-11-13T10:44:16+00:00",
-"linksMatch": "only",
-"linksVersion": 2,
+"checked": "2026-12-20T19:43:25+00:00",
 "name": "The Mike Dillon Band"
 },
 "mikedipirro": {
@@ -247076,6 +247394,10 @@
 "checked": "2026-12-20T10:09:01+00:00",
 "name": "Mitch Watkins Trio"
 },
+"mitchwhitakerband": {
+"checked": "2026-12-20T19:43:25+00:00",
+"name": "The Mitch Whitaker Band"
+},
 "miten": {
 "appleUrl": "https://music.apple.com/us/artist/miten/1345089471?uo=4",
 "checked": "2026-11-17T19:39:51+00:00",
@@ -249949,6 +250271,13 @@
 "fans": 3,
 "genre": "Rock",
 "image": "https://cdn-images.dzcdn.net/images/artist/8b1026e570f1b8b02ebd651d0f445706/250x250-000000-80-0-0.jpg",
+"links": {
+"bandcamp": "https://moonshy.bandcamp.com/",
+"spotify": "https://open.spotify.com/artist/0VvtkLuTHpwINgIugPl2UU"
+},
+"linksChecked": "2026-12-20T19:38:46+00:00",
+"linksMatch": "only",
+"linksVersion": 2,
 "name": "Moon Shy",
 "related": []
 },
@@ -251518,10 +251847,7 @@
 "related": []
 },
 "mothstoryslam": {
-"checked": "1970-01-01T00:00:00+00:00",
-"linksChecked": "2026-12-14T09:54:03+00:00",
-"linksMatch": "no match",
-"linksVersion": 2,
+"checked": "2026-12-20T19:43:25+00:00",
 "name": "The Moth StorySLAM"
 },
 "motifv": {
@@ -253664,6 +253990,10 @@
 "linksVersion": 2,
 "name": "The Music of Duke Ellington"
 },
+"musicofelliottsmith": {
+"checked": "2026-12-20T19:43:25+00:00",
+"name": "The Music of Elliott Smith"
+},
 "musicofhanszimmerandothers": {
 "checked": "2026-11-13T04:41:01+00:00",
 "links": {
@@ -253762,10 +254092,7 @@
 "name": "The Music of Prince"
 },
 "musicofqueen": {
-"checked": "2026-11-12T22:34:45+00:00",
-"linksChecked": "2026-11-14T04:37:31+00:00",
-"linksMatch": "ambiguous",
-"linksVersion": 2,
+"checked": "2026-12-20T19:43:25+00:00",
 "name": "The Music of Queen"
 },
 "musicofsonnyrollins": {
@@ -253782,6 +254109,10 @@
 "musicofthebeatles": {
 "checked": "2026-12-15T11:32:03+00:00",
 "name": "The Music of the Beatles"
+},
+"musicofthebeattles": {
+"checked": "2026-12-20T19:43:25+00:00",
+"name": "The Music of The Beattles"
 },
 "musicofthedoors": {
 "checked": "2026-12-05T07:53:17+00:00",
@@ -265945,8 +266276,8 @@
 "name": "O.C. Brothers"
 },
 "occidentaltourists": {
-"checked": "1970-01-01T00:00:00+00:00",
-"linksChecked": "2026-12-20T09:54:23+00:00",
+"checked": "2026-12-20T19:43:25+00:00",
+"linksChecked": "2026-12-20T19:44:38+00:00",
 "linksMatch": "no match",
 "linksVersion": 2,
 "name": "The Occidental Tourists"
@@ -266333,6 +266664,15 @@
 "odenandfatzolive": {
 "checked": "2026-12-08T21:57:03+00:00",
 "name": "Oden & Fatzo LIVE"
+},
+"odetojoy": {
+"appleUrl": "https://music.apple.com/us/artist/ode-to-joy/1660809404?uo=4",
+"checked": "2026-12-20T20:02:08+00:00",
+"fans": 2,
+"genre": "Dance",
+"image": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
+"name": "Ode to Joy",
+"related": []
 },
 "odezenne": {
 "appleUrl": "https://music.apple.com/us/artist/odezenne/422027690?uo=4",
@@ -267308,10 +267648,7 @@
 "name": "Old No. 7 Goes West"
 },
 "oldschoololdschool": {
-"checked": "2026-11-15T22:27:05+00:00",
-"linksChecked": "2026-11-28T16:35:53+00:00",
-"linksMatch": "no match",
-"linksVersion": 2,
+"checked": "2026-12-20T20:02:08+00:00",
 "name": "Old School Old School"
 },
 "oldschoolreggaetonfriendsgivingedition": {
@@ -268448,6 +268785,9 @@
 },
 "oneinthebjork": {
 "checked": "2026-12-16T19:43:10+00:00",
+"linksChecked": "2026-12-20T19:38:46+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "One in the Bjork"
 },
 "oneirishroverband": {
@@ -271744,6 +272084,15 @@
 "linksVersion": 2,
 "name": "Owen Smith"
 },
+"owenstroud": {
+"appleUrl": "https://music.apple.com/us/artist/owen-stroud/1370744815?uo=4",
+"checked": "2026-12-20T20:02:08+00:00",
+"fans": 3,
+"genre": "Singer/Songwriter",
+"image": "https://cdn-images.dzcdn.net/images/artist/af4801500cdb59dd1f67d58bd6ad82e9/250x250-000000-80-0-0.jpg",
+"name": "Owen Stroud",
+"related": []
+},
 "oweyoupain": {
 "appleUrl": "https://music.apple.com/us/artist/owe-you-pain/6821509725?uo=4",
 "checked": "2026-12-07T10:29:09+00:00",
@@ -272068,14 +272417,7 @@
 "name": "The Ozzy Experience"
 },
 "paack": {
-"checked": "2026-11-16T05:15:28+00:00",
-"links": {
-"instagram": "https://www.instagram.com/paackmusic/",
-"website": "https://paackmusic.com/home"
-},
-"linksChecked": "2026-11-16T17:07:42+00:00",
-"linksMatch": "only",
-"linksVersion": 2,
+"checked": "2026-12-20T20:02:08+00:00",
 "name": "PAACK"
 },
 "pabloalboran": {
@@ -272934,7 +273276,7 @@
 ]
 },
 "palomaso": {
-"checked": "1970-01-01T00:00:00+00:00",
+"checked": "2026-12-20T20:02:08+00:00",
 "name": "Palo Maso"
 },
 "palomazonorteno": {
@@ -273040,10 +273382,7 @@
 "related": []
 },
 "panamahats": {
-"checked": "1970-01-01T00:00:00+00:00",
-"linksChecked": "2026-12-19T10:07:22+00:00",
-"linksMatch": "no match",
-"linksVersion": 2,
+"checked": "2026-12-20T20:02:08+00:00",
 "name": "Panama Hats"
 },
 "panamericannutcrackersuite": {
@@ -273694,6 +274033,15 @@
 "name": "Paradisco",
 "related": []
 },
+"paradiseband": {
+"appleUrl": "https://music.apple.com/us/artist/the-paradise-band/357214948?uo=4",
+"checked": "2026-12-20T19:43:25+00:00",
+"fans": 3,
+"genre": "Christian",
+"image": "https://cdn-images.dzcdn.net/images/artist/b817d6562909b61126baa1ab809ba5d8/250x250-000000-80-0-0.jpg",
+"name": "The Paradise Band",
+"related": []
+},
 "paradisevice": {
 "appleUrl": "https://music.apple.com/us/artist/paradise-vice/6817759567?uo=4",
 "checked": "2026-11-04T07:29:01+00:00",
@@ -273973,10 +274321,7 @@
 ]
 },
 "parkerhouseband": {
-"checked": "2026-11-16T05:15:28+00:00",
-"linksChecked": "2026-11-16T05:16:55+00:00",
-"linksMatch": "no match",
-"linksVersion": 2,
+"checked": "2026-12-20T20:02:08+00:00",
 "name": "Parker House Band"
 },
 "parkerhousebandandfriends": {
@@ -274819,6 +275164,10 @@
 "linksVersion": 2,
 "name": "The Pat Byrne Christmas Pageant"
 },
+"patbyrnesholidayshow": {
+"checked": "2026-12-20T20:02:08+00:00",
+"name": "Pat Byrne\u2019s Holiday Show"
+},
 "patch": {
 "appleUrl": "https://music.apple.com/us/artist/patch/1534816343?uo=4",
 "checked": "2026-10-31T03:16:23+00:00",
@@ -275427,6 +275776,15 @@
 "Conjunto Atardecer",
 "Banda Machos"
 ]
+},
+"pattersonbarrett": {
+"appleUrl": "https://music.apple.com/us/artist/patterson-barrett/261025196?uo=4",
+"checked": "2026-12-20T20:02:08+00:00",
+"fans": 2,
+"genre": "Country",
+"image": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
+"name": "Patterson Barrett",
+"related": []
 },
 "pattersonhood": {
 "appleUrl": "https://music.apple.com/us/artist/patterson-hood/7291581?uo=4",
@@ -276337,6 +276695,10 @@
 "Norman Brown"
 ]
 },
+"paulteneyuqueandcarlosrumbaut": {
+"checked": "2026-12-20T20:02:08+00:00",
+"name": "Paul Teneyuque & Carlos Rumbaut"
+},
 "paulthorn": {
 "appleUrl": "https://music.apple.com/us/artist/paul-thorn/16481996?uo=4",
 "checked": "2026-12-05T10:24:16+00:00",
@@ -276374,10 +276736,7 @@
 "name": "Paul Val @10pm"
 },
 "paulval1145pm": {
-"checked": "1970-01-01T00:00:00+00:00",
-"linksChecked": "2026-12-19T01:19:00+00:00",
-"linksMatch": "no match",
-"linksVersion": 2,
+"checked": "2026-12-20T20:02:08+00:00",
 "name": "Paul Val @11:45pm"
 },
 "paulvandyk": {
@@ -278678,6 +279037,15 @@
 "Klaus Nomi"
 ]
 },
+"peterkeane": {
+"appleUrl": "https://books.apple.com/us/author/peter-keane/id2703334?uo=4",
+"checked": "2026-12-20T20:02:08+00:00",
+"fans": 10,
+"genre": "Horror",
+"image": "https://cdn-images.dzcdn.net/images/artist/63080a189b298251ba90631e41592090/250x250-000000-80-0-0.jpg",
+"name": "Peter Keane",
+"related": []
+},
 "peterkim": {
 "checked": "1970-01-01T00:00:00+00:00",
 "links": {
@@ -278865,6 +279233,10 @@
 "linksVersion": 2,
 "name": "The Peterson Brothers",
 "related": []
+},
+"petersonbrothersband": {
+"checked": "2026-12-20T20:02:08+00:00",
+"name": "Peterson Brothers Band"
 },
 "petersonfamily": {
 "checked": "1970-01-01T00:00:00+00:00",
@@ -279740,14 +280112,13 @@
 "name": "Phil Heywood"
 },
 "philhollie": {
-"checked": "1970-01-01T00:00:00+00:00",
-"links": {
-"spotify": "https://open.spotify.com/artist/5fTvg8U7sQmkEtjeXioJ3e"
-},
-"linksChecked": "2026-12-15T07:33:50+00:00",
-"linksMatch": "only",
-"linksVersion": 2,
-"name": "Phil Hollie"
+"appleUrl": "https://music.apple.com/us/artist/phil-hollie/1515316576?uo=4",
+"checked": "2026-12-20T20:02:08+00:00",
+"fans": 14,
+"genre": "Alternative Country",
+"image": "https://cdn-images.dzcdn.net/images/artist/c84c6a223e795f0e1000913d6da6110e/250x250-000000-80-0-0.jpg",
+"name": "Phil Hollie",
+"related": []
 },
 "philiplindsay": {
 "checked": "1970-01-01T00:00:00+00:00",
@@ -280714,10 +281085,7 @@
 "name": "Pierre & His Nightcats"
 },
 "pierreandsnightcats": {
-"checked": "2026-11-16T05:15:28+00:00",
-"linksChecked": "2026-11-19T16:51:36+00:00",
-"linksMatch": "no match",
-"linksVersion": 2,
+"checked": "2026-12-20T20:02:08+00:00",
 "name": "Pierre & s Nightcats"
 },
 "pierrebensusan": {
@@ -281626,6 +281994,15 @@
 "Beatrice Rana"
 ]
 },
+"pipe": {
+"appleUrl": "https://music.apple.com/us/artist/pipe/1770607632?uo=4",
+"checked": "2026-12-20T20:02:08+00:00",
+"fans": 119,
+"genre": "Metal",
+"image": "https://cdn-images.dzcdn.net/images/artist/b55b20d749456b87e2f43a8bc15c37f3/250x250-000000-80-0-0.jpg",
+"name": "Pipe",
+"related": []
+},
 "piperleone": {
 "appleUrl": "https://music.apple.com/us/artist/piper-leone/1708862821?uo=4",
 "checked": "2026-11-05T05:08:57+00:00",
@@ -281934,6 +282311,10 @@
 "linksMatch": "no match",
 "linksVersion": 2,
 "name": "PJ BUTTA"
+},
+"pjlilesandthepercolators": {
+"checked": "2026-12-20T20:02:08+00:00",
+"name": "PJ Liles and the Percolators"
 },
 "pjmorton": {
 "appleUrl": "https://music.apple.com/us/artist/pj-morton/44719201?uo=4",
@@ -290845,6 +291226,9 @@
 },
 "raineiros": {
 "checked": "2026-12-14T09:44:15+00:00",
+"linksChecked": "2026-12-20T19:38:46+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "The Raineiros"
 },
 "raineremartin": {
@@ -297281,6 +297665,10 @@
 "Isaac Stern",
 "Nikolaus Harnoncourt"
 ]
+},
+"ricfaceandlogentry": {
+"checked": "2026-12-20T20:02:08+00:00",
+"name": "RICFACE and Lo Gentry"
 },
 "richardashcroft": {
 "appleUrl": "https://music.apple.com/us/artist/richard-ashcroft/653319?uo=4",
@@ -322777,6 +323165,13 @@
 "EJECA"
 ]
 },
+"skrimps": {
+"checked": "1970-01-01T00:00:00+00:00",
+"linksChecked": "2026-12-20T19:44:38+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
+"name": "The Skrimps"
+},
 "skulls": {
 "appleUrl": "https://music.apple.com/us/artist/the-skulls/19999839?uo=4",
 "checked": "2026-12-03T15:11:18+00:00",
@@ -338737,6 +339132,10 @@
 "linksMatch": "no match",
 "linksVersion": 2,
 "name": "Stuart B. Thompson"
+},
+"stubbyshillelaghs": {
+"checked": "1970-01-01T00:00:00+00:00",
+"name": "The Stubby Shillelaghs"
 },
 "stubtoe": {
 "appleUrl": "https://music.apple.com/us/artist/stubtoe/1746463479?uo=4",
@@ -365703,6 +366102,14 @@
 },
 "utley3": {
 "checked": "1970-01-01T00:00:00+00:00",
+"links": {
+"spotify": "https://open.spotify.com/artist/1iTDiTnoSrsWixjFghsY2v",
+"website": "http://www.utley3.com/",
+"youtube": "https://music.youtube.com/channel/UCaId8irCIb9ey7KClAZBy2w"
+},
+"linksChecked": "2026-12-20T20:03:21+00:00",
+"linksMatch": "only",
+"linksVersion": 2,
 "name": "Utley3"
 },
 "uwstudiojazzensemble": {
@@ -384775,6 +385182,9 @@
 "fans": 6,
 "genre": "Alternative",
 "image": "https://cdn-images.dzcdn.net/images/artist/c74f53b5656da8d30632d5cfb26153c0/250x250-000000-80-0-0.jpg",
+"linksChecked": "2026-12-20T19:38:46+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "Zach Montana",
 "related": []
 },
