@@ -5025,3 +5025,24 @@ def film_month_grid(source, fetch, today):
                         events.append({"venue": source["venue"], "title": clean_text(html.unescape(name)),
                                        "start": combine(day, parse_clock(clock)), "url": source["url"]})
     return events
+
+
+def feed_show_blocks(source, fetch, today):
+    """Cinemas listing each film as a <div class="feed-show"> with its title in an <h2> link and
+    each showing as "sat. dec, 19" plus a ticket link holding "1:15 PM" (Coral Gables Art Cinema)."""
+    events = []
+    for block in fetch(source["url"]).split('class="feed-show')[1:]:
+        name = re.search(r'<h2><a href="([^"]+)">(.*?)</a></h2>', block, re.S)
+        if not name:
+            continue
+        title = clean_text(html.unescape(re.sub(r"<[^>]+>", "", name.group(2))))
+        image = re.search(r'<img[^>]+src="([^"]+)"', block)
+        for date_text, ticket, clock in re.findall(
+                r'class="cust-date">([^<]+)</span>\s*<span class="cust-time">\s*<a href="([^"]+)">([^<]+)<', block):
+            day = parse_month_day(date_text, today)
+            if not day or day < today:
+                continue
+            events.append({"venue": source["venue"], "title": title, "start": combine(day, parse_clock(clock)),
+                           "url": name.group(1), "ticket_url": html.unescape(ticket),
+                           "image": image.group(1) if image else None})
+    return events
