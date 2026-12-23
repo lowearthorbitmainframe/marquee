@@ -745,6 +745,7 @@ FOUND_VENUES = {
         ({"adapter": "tribe_events", "url": "https://thespacelv.com", "venue": "the-space-lv", "name": "The Space"}, {"name": "The Space", "neighborhood": "Chinatown", "address": "3460 Cavaretta Ct, Las Vegas, NV 89103", "url": "https://thespacelv.com/"}),
     ],
     "cincinnati": [
+        ({'adapter': 'wix_event_data', 'url': 'https://www.thebrightsidedayton.com/', 'venue': 'the-brightside-dayton', 'category': 'music', 'title_categories': [['silent disco|dance party', 'party'], ['movie party|dinner theater', 'film'], ['story slam', 'other']], 'skip': 'sound bath|tournament|series pass|trivia|karaoke|open mic|market|private'}, {'name': 'The Brightside', 'neighborhood': 'Dayton', 'address': '905 E 3rd St, Dayton, OH 45402', 'url': 'https://www.thebrightsidedayton.com/'}),
         ({'adapter': 'turntable', 'url': 'https://caffe-vivace.turntabletickets.com', 'venue': 'caffe-vivace', 'category': 'music'}, {'name': 'Caffè Vivace', 'neighborhood': 'Walnut Hills', 'address': '975 E McMillan St, Cincinnati, OH 45206', 'url': 'https://caffevivace.com/'}),
         ({'adapter': 'simpletix_pinboard', 'label': 'commonwealth comedy club', 'url': 'https://commonwealthcomedyclub.simpletix.com/', 'application': '3cdc61db-50ec-40be-97b4-c2591cccad37', 'venue': 'commonwealth-comedy-club', 'category': 'comedy', 'uncaps': True, 'skip': 'open mic|class\\b|workshop', 'trim': '\\s*presented by commonwealth(?: comedy club)?\\s*$'}, {'name': 'Commonwealth Comedy Club', 'neighborhood': 'Dayton, KY', 'address': '522 5th Ave, Dayton, KY 41074', 'url': 'https://www.commonwealthcomedyclub.com/'}),
         ({'adapter': 'event_pages', 'url': 'https://www.northsidetav.com/', 'link': 'https://www\\.northsidetav\\.com/events?/[^"]+', 'limit': 80, 'delay': 0.5, 'venue_map': {'.': 'northside-tavern-oh'}, 'venue': 'northside-tavern-oh', 'category': 'music', 'skip': 'karaoke|trivia|market'}, {'name': 'Northside Tavern', 'neighborhood': 'Northside', 'address': '4163 Hamilton Ave, Cincinnati, OH 45223', 'url': 'https://www.northsidetav.com/'}),
@@ -1020,6 +1021,7 @@ FOUND_VENUES = {
         ({"adapter": "squarespace_events", "url": "https://themilestone.club/calendar", "venue": "the-milestone"}, {"name": "The Milestone Club", "neighborhood": "West Charlotte", "address": "3400 Tuckaseegee Rd, Charlotte, NC 28208", "url": "https://themilestone.club/"}),
     ],
     "chicago": [
+        ({'adapter': 'prekindle', 'url': 'https://www.prekindle.com/events/rogue-barrister-productions', 'venue': 'law-office-pub', 'category': 'music', 'title_categories': [['silent disco', 'party']], 'skip': 'open mic|trivia|karaoke|bingo'}, {'name': 'The Law Office Pub & Music Hall', 'neighborhood': 'Yorkville', 'address': '226 S Bridge St, Yorkville, IL 60560', 'url': 'https://lawofficepub.com/'}),
         ({'adapter': 'alamo', 'label': 'alamo chicago', 'category': 'film', 'url': 'https://drafthouse.com/s/mother/v2/schedule/market/chicago', 'site': 'https://drafthouse.com/chicago', 'venue': 'alamo-wrigleyville'}, {'name': 'Alamo Drafthouse Wrigleyville', 'neighborhood': 'Wrigleyville', 'address': '3519 N Clark St, Chicago, IL 60657', 'url': 'https://drafthouse.com/chicago'}),
         ({'adapter': 'gcal_link_calendar', 'label': 'green mill', 'url': 'https://greenmilljazz.com/calendar/', 'venue': 'green-mill', 'category': 'music', 'uncaps': True, 'skip': '^closed\\b|jam session'}, {'name': 'Green Mill', 'neighborhood': 'Uptown', 'address': '4802 N Broadway, Chicago, IL 60640', 'url': 'https://greenmilljazz.com/'}),
         ({'adapter': 'event_pages', 'url': 'https://www.wintersjazzclub.com/', 'link': 'https://www\\.wintersjazzclub\\.com/events?/[^"]+', 'limit': 80, 'delay': 0.5, 'venue_map': {'.': 'winters-jazz-club'}, 'venue': 'winters-jazz-club', 'category': 'music'}, {'name': "Winter's Jazz Club", 'neighborhood': 'Streeterville', 'address': '465 N McClurg Ct, Chicago, IL 60611', 'url': 'https://www.wintersjazzclub.com/'}),
@@ -1246,6 +1248,8 @@ FOUND_VENUES = {
         ({"adapter": "wix_events", "url": "https://www.bluedoorokc.com/shows", "venue": "the-blue-door"}, {"name": "The Blue Door", "neighborhood": "Uptown", "address": "2805 N McKinley Ave, Oklahoma City, OK 73106", "url": "https://www.bluedoorokc.com/"}),
     ],
     "philadelphia": [
+        ({'adapter': 'heading_cards', 'url': 'https://godfreydaniels.org/upcoming-events/', 'venue': 'godfrey-daniels', 'card': '<a class="small-12 medium-6 large-4 cell event-cta', 'heading': 'span', 'heading_class': 'heading2', 'category': 'music', 'skip': 'open mi[ck]e?|jam\\b|workshop|class\\b'}, {'name': 'Godfrey Daniels', 'neighborhood': 'Bethlehem', 'address': '7 E 4th St, Bethlehem, PA 18015', 'url': 'https://godfreydaniels.org/'}),
+        ({'adapter': 'dice_venues', 'label': 'dice elkton music hall', 'url': 'https://dice.fm/venue/', 'venues': ['elkton-music-hall-v9lv'], 'venue': 'elkton-music-hall', 'category': 'music'}, {'name': 'Elkton Music Hall', 'neighborhood': 'Elkton, MD', 'address': '107 North St, Elkton, MD 21921', 'url': 'https://www.elktonmusichall.com/'}),
         ({'adapter': 'tickettailor_box_office', 'url': 'https://www.tickettailor.com/events/harmoniehall', 'venue': 'harmonie-hall', 'category': 'music'}, {'name': 'Harmonie Hall', 'neighborhood': 'Manayunk', 'address': '4372 Fleming St, Philadelphia, PA 19128', 'url': 'https://harmoniehall.com'}),
         ({'adapter': 'rockhouse', 'url': 'https://kungfunecktie.com/events/', 'venue': 'kung-fu-necktie', 'category': 'music', 'skip': 'karaoke'}, {'name': 'Kung Fu Necktie', 'neighborhood': 'Fishtown', 'address': '1250 N Front St, Philadelphia, PA 19122', 'url': 'https://kungfunecktie.com/'}),
         ({'adapter': 'greek', 'url': 'https://milkboyphilly.com/events/', 'venue': 'milkboy-philadelphia', 'category': 'music', 'fill_only': True}, {'name': 'MilkBoy', 'neighborhood': 'Midtown Village', 'address': '1100 Chestnut St, Philadelphia, PA 19107', 'url': 'https://milkboyphilly.com/'}),
@@ -1306,6 +1310,7 @@ FOUND_VENUES = {
         ({"adapter": "tribe_events", "url": "https://wilfsrestaurant.com", "name": "Wilf's Restaurant & Jazz Bar", "venue": "wilfs"}, {"name": "Wilf's Restaurant & Jazz Bar", "neighborhood": "Old Town", "address": "800 NW 6th Ave, Portland, OR 97209", "url": "https://wilfsrestaurant.com/"}),
     ],
     "salt-lake-city": [
+        ({'adapter': 'event_previews', 'url': 'https://powdermountain.com/venues/powder-keg', 'venue': 'powder-keg', 'category': 'music'}, {'name': 'Powder Keg', 'neighborhood': 'Powder Mountain, Eden', 'url': 'https://powdermountain.com/venues/powder-keg'}),
         ({'adapter': 'event_pages', 'label': 'utah symphony and opera', 'url': 'https://utahsymphony.org/schedule/', 'link': 'https://(?:utahsymphony|utahopera)\\.org/event/id/\\d+/', 'local_time': True, 'category': 'music', 'fill_only': True, 'skip': 'finishing touches|rehearsal', 'skip_places': 'carbon high|price, ut', 'venue_map': {'abravanel': 'abravanel-hall', 'capitol theatre': 'janet-quinney-lawson-capitol-theatre'}}, None),
         ({'adapter': 'ticketsauce', 'url': 'https://liquidjoes.ticketsauce.com/', 'venue': 'liquid-joes', 'category': 'music'}, {'name': "Liquid Joe's", 'neighborhood': 'Millcreek', 'address': '1249 E 3300 S, Salt Lake City, UT 84106', 'url': 'https://www.liquidjoes.net'}),
         ({'adapter': 'eventcalendarapp', 'account': 10761, 'widget': '02e112b7-44aa-41fc-9d2d-1d0fe0e960d0', 'url': 'https://velourlive.com/shows', 'venue': 'velour', 'category': 'music', 'skip': 'closed|open[- ]?mic|prep day'}, {'name': 'Velour Live Music Gallery', 'neighborhood': 'Provo', 'address': '135 N University Ave, Provo, UT 84601', 'url': 'https://velourlive.com/'}),
@@ -1338,6 +1343,7 @@ FOUND_VENUES = {
         ({"adapter": "squarespace_events", "url": "https://www.pourhouseoceanside.com/events", "venue": "pour-house-oceanside"}, {"name": "The Pour House", "neighborhood": "Oceanside", "address": "1903 S Coast Hwy, Oceanside, CA 92054", "url": "https://www.pourhouseoceanside.com/"}),
     ],
     "st-louis": [
+        ({'adapter': 'eventbrite_organizer', 'url': 'https://www.eventbrite.com/o/ste-genevieve-music-114799684711', 'venue': 'midnight-slip', 'category': 'music', 'place': 'genevieve', 'skip': 'open mic|workshop|membership'}, {'name': 'Midnight Slip', 'neighborhood': 'Ste. Genevieve', 'address': '9 N Main St, Ste. Genevieve, MO 63670', 'url': 'https://midnightslip.com/'}),
         ({'adapter': 'alamo', 'label': 'alamo st. louis', 'category': 'film', 'url': 'https://drafthouse.com/s/mother/v2/schedule/market/st-louis', 'site': 'https://drafthouse.com/st-louis', 'venue': 'alamo-city-foundry'}, {'name': 'Alamo Drafthouse City Foundry', 'neighborhood': 'Midtown', 'address': '3765 Foundry Way, St. Louis, MO 63110', 'url': 'https://drafthouse.com/st-louis'}),
         ({'adapter': 'event_pages', 'label': 'hi-pointe theatre', 'url': 'https://hipointetheatre.org/', 'link': 'https://hipointetheatre.org/movies/[^\\"/]+/', 'local_time': True, 'venue': 'hi-pointe-theatre', 'category': 'film', 'trim': '\\s+-\\s+\\d{1,2}/\\d{1,2}/\\d{2}\\s+@.*$'}, {'name': 'Hi-Pointe Theatre', 'neighborhood': 'Hi-Pointe', 'address': '1005 McCausland Ave, St. Louis, MO 63117', 'url': 'https://hipointetheatre.org/'}),
         ({'adapter': 'event_pages', 'label': 'hi-pointe theatre coming soon', 'url': 'https://hipointetheatre.org/coming-soon/', 'link': 'https://hipointetheatre.org/movies/[^\\"/]+/', 'local_time': True, 'venue': 'hi-pointe-theatre', 'category': 'film', 'trim': '\\s+-\\s+\\d{1,2}/\\d{1,2}/\\d{2}\\s+@.*$'}, None),
@@ -1387,7 +1393,7 @@ for city in CITIES:
             city["venues"].setdefault(source["venue"], info)
 
 # Fever (feverup.com): music, comedy, theater and dance, Candlelight included. Listed after
-# Ticketmaster so its listing wins when both have the same show. Columbus has no Fever page.
+# Ticketmaster so its listing wins when both have the same show. Columbus, Flagstaff and Burlington have no Fever page.
 FEVER_CITIES = {
     "los-angeles": "los-angeles", "bay-area": "san-francisco", "san-diego": "san-diego", "seattle": "seattle",
     "portland": "portland", "las-vegas": "las-vegas", "denver": "denver", "austin": "austin", "phoenix": "phoenix",
@@ -1405,3 +1411,13 @@ for city in CITIES:
     if city["id"] in FEVER_CITIES:
         city["sources"].append({"adapter": "fever_city", "label": "fever", "city": FEVER_CITIES[city["id"]],
                                 "max_reads": 20})
+# The smaller metros use their own id as Fever's city name. Fever's Birmingham is England's and its Toledo is
+# Spain's; Alabama's Birmingham shows are on the Montgomery page. Venues outside the circle are dropped.
+SMALL_FEVER = {"greensboro": ["greensboro", "winston-salem"], "norfolk": ["norfolk", "virginia-beach"],
+               "birmingham": ["montgomery"], "toledo": [], "flagstaff": [], "burlington": []}
+for city in SMALL_CITIES:
+    for name in SMALL_FEVER.get(city["id"], [city["id"]]):
+        city["sources"].append({"adapter": "fever_city", "label": "fever" if name == city["id"] else "fever " + name, "city": name,
+                                "max_reads": 10, "center": city["center"], "radius": city["sources"][-1].get("radius", 50),
+                                # Fever files outings and classes with its shows in these cities.
+                                "skip": r"audio app|(adventure|walking|bus|boat|guided) tour|rental|walk of|\bclass(es)?\b|workshop|at (dave & buster|main event)"})
