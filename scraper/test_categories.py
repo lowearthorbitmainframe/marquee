@@ -69,6 +69,10 @@ class CategoryTests(unittest.TestCase):
         self.assertEqual(run(show("Kansas City Ballet: The Nutcracker", "other", "kauffman"),
                              show("Trivia Tuesday", "other", "bar")), (["theater", "other"], []))
 
+    def test_symphony_concerts_are_music_but_ballets_are_not(self):
+        self.assertEqual(run(show("Mahler Symphony No. 1", "theater", "hall", ["Florida Orchestra"]),
+                             show("Swan Lake Ballet with the Tucson Symphony", "theater", "hall"))[0], ["music", "theater"])
+
     def test_title_naming_its_category_stays(self):
         events = [show("Emo Night Brooklyn", "party", "a")] + [show("Emo Night Brooklyn", "music", v) for v in "bcdefg"]
         self.assertEqual(run(*events)[0][0], "party")

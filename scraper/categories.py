@@ -47,6 +47,8 @@ GENERIC = re.compile(
 ABOUT = re.compile(r"\btribute\b|\bvs\b|\brave\b", re.I)
 # Ticketmaster files many concerts under arts and theater, so these stay music.
 CONCERT = re.compile(r"\b(orchestra|symphony|philharmonic|sinfonia|sinfonietta|in concert)\b", re.I)
+# A symphony's own concerts are music, wherever they're filed.
+SYMPHONY = re.compile(r"\b(symphony|philharmonic|orchestra)\b(?! (?:hall|center|space|theat(?:er|re)))", re.I)
 TITLE_PATTERNS = dict(CATEGORIES)
 # Stage shows Ticketmaster leaves in "other" that may have nothing to compare with.
 STAGE = re.compile(r"\b(ballets?|nutcracker|opera|musical|cirque|flamenco|dance (?:company|theat(?:er|re)))\b|\s-\s+play$", re.I)
@@ -115,6 +117,10 @@ def judge(event, votes, decisions, records):
             if decided == "ask":
                 return "ask", None, key
             return ("keep", current, key) if decided in ("varies", current) else ("fix", decided, key)
+    lead = (event["artists"] or [""])[0]
+    if current == "theater" and (SYMPHONY.search(event["title"]) or SYMPHONY.search(lead)) \
+            and not STAGE.search(event["title"] + " " + lead):
+        return "fix", "music", keys[0] if keys else None
     # A title that names its own category ("Emo Night Brooklyn") outranks the comparison.
     if current != "other" and current in TITLE_PATTERNS and TITLE_PATTERNS[current].search(event["title"]):
         return "keep", current, None
