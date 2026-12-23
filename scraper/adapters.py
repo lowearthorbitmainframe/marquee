@@ -3193,6 +3193,9 @@ def fever_city(source, fetch, today):
         venue = entry.get("venue") or ""
         if not venue or "secret" in venue.lower() or "secret" in (entry.get("address") or "").lower():
             continue
+        # City names Fever shares between places (Birmingham, Charleston, Columbia): keep only this one's venues.
+        if source.get("center") and not within(entry, source["center"], source.get("radius", 50)):
+            continue
         kind = category
         if category == "theater" and FEVER_COMEDY.search(entry.get("name") or ""):
             kind = "comedy"
@@ -4185,6 +4188,19 @@ def wix_event_data(source, fetch, today):
         events.append(event)
     if not events and '"scheduling"' not in page:
         raise ValueError("no Wix event data found")
+    return events
+
+
+def event_previews(source, fetch, today):
+    """Powder Mountain's venue pages: each act's name beside a <time> tag holding its UTC start."""
+    zone = ZoneInfo(source.get("zone", "America/Denver"))
+    page = fetch(source["url"])
+    events = []
+    for title, start in re.findall(r'eventPreviewInline_title__\w+">(.*?)</p>.*?<time dateTime="([^"]+)"', page, re.S):
+        when = datetime.fromisoformat(start.replace("Z", "+00:00")).astimezone(zone)
+        if when.date() >= today:
+            events.append({"venue": source["venue"], "title": clean_text(html.unescape(title)), "start": when,
+                           "url": source["url"]})
     return events
 
 
