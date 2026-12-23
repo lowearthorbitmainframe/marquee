@@ -215,7 +215,7 @@ LOS_ANGELES = {
         "academy-la": {"name": "Academy LA", "neighborhood": "Hollywood", "address": "6021 Hollywood Blvd, Los Angeles, CA 90028", "url": "https://academy.la/events/"},
         "avalon-hollywood": {"name": "Avalon Hollywood", "neighborhood": "Hollywood", "address": "1735 Vine St, Los Angeles, CA 90028", "url": "https://avalonhollywood.com/events/"},
         "hollywood-improv": {"name": "Hollywood Improv", "neighborhood": "Hollywood", "address": "8162 Melrose Ave, Los Angeles, CA 90046", "url": "https://improv.com/hollywood/"},
-        "brea-improv": {"name": "Brea Improv", "neighborhood": "Brea", "address": "120 S Brea Blvd, Brea, CA 92821", "url": "https://improv.com/brea/"},
+        "brea-improv": {"name": "Brea Improv", "neighborhood": "Brea", "address": "180 S Brea Blvd, Brea, CA 92821", "url": "https://improv.com/brea/"},
         "irvine-improv": {"name": "Irvine Improv", "neighborhood": "Irvine", "address": "527 Spectrum Center Dr, Irvine, CA 92618", "url": "https://improv.com/irvine/"},
         "the-comedy-store": {"name": "The Comedy Store", "neighborhood": "West Hollywood", "address": "8433 W Sunset Blvd, West Hollywood, CA 90069", "url": "https://thecomedystore.com/calendar"},
         "dynasty-typewriter": {"name": "Dynasty Typewriter", "neighborhood": "Westlake", "address": "2511 Wilshire Blvd, Los Angeles, CA 90057", "url": "https://www.dynastytypewriter.com/"},
@@ -278,7 +278,7 @@ LOS_ANGELES = {
         "lodge-room": {"name": "Lodge Room", "neighborhood": "Highland Park", "address": "104 N Avenue 56, Los Angeles, CA 90042", "lat": 34.1105, "lon": -118.1916, "url": "https://www.lodgeroomhlp.com/"},
         "1720": {"name": "1720", "neighborhood": "Arts District", "address": "1720 E 16th St, Los Angeles, CA 90021", "lat": 34.0197, "lon": -118.2378, "url": "https://1720.la/"},
         "the-mint": {"name": "The Mint", "neighborhood": "Mid-City", "address": "6010 W Pico Blvd, Los Angeles, CA 90035", "lat": 34.0543, "lon": -118.3690, "url": "https://themintla.com/"},
-        "permanent-records-roadhouse": {"name": "Permanent Records Roadhouse", "neighborhood": "Cypress Park", "address": "3 Cypress Ave, Los Angeles, CA 90065", "url": "http://roadhouse.permanentrecordsla.com/"},
+        "permanent-records-roadhouse": {"name": "Permanent Records Roadhouse", "neighborhood": "Cypress Park", "address": "1906 Cypress Ave, Los Angeles, CA 90065", "url": "http://roadhouse.permanentrecordsla.com/"},
     },
 }
 
@@ -381,7 +381,7 @@ BAY_AREA = {
         "uc-theatre": {"name": "The UC Theatre", "neighborhood": "Berkeley", "address": "2036 University Ave, Berkeley, CA 94704", "url": "https://www.theuctheatre.org/"},
         "cornerstone": {"name": "Cornerstone", "neighborhood": "Berkeley", "address": "2367 Shattuck Ave, Berkeley, CA 94704", "url": "https://www.cornerstoneberkeley.com/"},
         "yoshis": {"name": "Yoshi's", "neighborhood": "Oakland", "address": "510 Embarcadero W, Oakland, CA 94607", "url": "https://yoshis.com/"},
-        "sweetwater-music-hall": {"name": "Sweetwater Music Hall", "neighborhood": "Mill Valley", "address": "19 Corte Madera Ave, Mill Valley, CA 94941", "url": "https://www.sweetwatermusichall.com/"},
+        "sweetwater-music-hall": {"name": "Sweetwater Music Hall", "neighborhood": "Mill Valley", "address": "19 Corte Madera Ave, Mill Valley, CA 94941", "url": "https://sweetwatermusichall.org/"},
         "the-catalyst": {"name": "The Catalyst", "neighborhood": "Santa Cruz", "address": "1011 Pacific Ave, Santa Cruz, CA 95060", "url": "https://www.catalystclub.com/"},
         "moes-alley": {"name": "Moe's Alley", "neighborhood": "Santa Cruz", "address": "1535 Commercial Way, Santa Cruz, CA 95065", "url": "https://www.moesalley.com/"},
         "kuumbwa-jazz": {"name": "Kuumbwa Jazz Center", "neighborhood": "Santa Cruz", "address": "320 Cedar St, Santa Cruz, CA 95060", "url": "https://kuumbwajazz.org/"},
@@ -390,7 +390,7 @@ BAY_AREA = {
         "san-jose-improv": {"name": "San Jose Improv", "neighborhood": "San Jose", "address": "62 S 2nd St, San Jose, CA 95113", "url": "https://improv.com/sanjose/"},
         "roxie-theater": {"name": "Roxie Theater", "neighborhood": "Mission", "address": "3117 16th St, San Francisco, CA 94103", "url": "https://roxie.com/"},
         "bampfa": {"name": "BAMPFA", "neighborhood": "Berkeley", "address": "2155 Center St, Berkeley, CA 94704", "url": "https://bampfa.org/"},
-        "artists-television-access": {"name": "Artists' Television Access", "neighborhood": "Mission", "address": "992 Valencia St, San Francisco, CA 94110", "url": "https://www.artiststelevisionaccess.org/"},
+        "artists-television-access": {"name": "Artists' Television Access", "neighborhood": "Mission", "address": "992 Valencia St, San Francisco, CA 94110", "url": "https://www.atasite.org/"},
         "alamo-new-mission": {"name": "Alamo Drafthouse New Mission", "neighborhood": "Mission", "address": "2550 Mission St, San Francisco, CA 94110", "url": "https://drafthouse.com/sf"},
         "alamo-mountain-view": {"name": "Alamo Drafthouse Mountain View", "neighborhood": "Mountain View", "address": "2306 Charleston Rd, Mountain View, CA 94043", "url": "https://drafthouse.com/sf"},
         "alamo-valley-fair": {"name": "Alamo Drafthouse Valley Fair", "neighborhood": "San Jose", "address": "2855 Stevens Creek Blvd, Santa Clara, CA 95050", "url": "https://drafthouse.com/sf"},
@@ -440,9 +440,9 @@ SAN_DIEGO = {
         "the-holding-company": {"name": "The Holding Company", "neighborhood": "Ocean Beach", "address": "5046 Newport Ave, San Diego, CA 92107", "url": "https://www.theholdingcompanyob.com/"},
         "whistle-stop": {"name": "Whistle Stop", "neighborhood": "South Park", "address": "2236 Fern St, San Diego, CA 92104", "url": "https://www.whistlestopbar.com/"},
         "mic-drop-comedy": {"name": "Mic Drop Comedy", "neighborhood": "Sports Arena", "address": "3595 Sports Arena Blvd, San Diego, CA 92110", "url": "https://micdropcomedy.com/"},
-        "mad-house-comedy": {"name": "Mad House Comedy Club", "neighborhood": "Horton Plaza", "address": "502 Horton Plaza, San Diego, CA 92101", "url": "https://www.madhousecomedyclub.com/"},
+        "mad-house-comedy": {"name": "Mad House Comedy Club", "neighborhood": "Gaslamp", "address": "801 Fourth Ave, San Diego, CA 92101", "url": "https://www.madhousecomedyclub.com/"},
         "digital-gym-cinema": {"name": "Digital Gym Cinema", "neighborhood": "East Village", "address": "1100 Market St, San Diego, CA 92101", "url": "https://digitalgym.org/"},
-        "nova-sd": {"name": "Nova SD", "neighborhood": "Gaslamp", "address": "500 4th Ave, San Diego, CA 92101", "url": "https://www.novasd.com/"},
+        "nova-sd": {"name": "Nova SD", "neighborhood": "Gaslamp", "address": "454 6th Ave, San Diego, CA 92101", "url": "https://www.novasd.com/"},
     },
 }
 
@@ -556,7 +556,7 @@ AUSTIN = {
         "paramount-stateside": {"name": "Paramount & Stateside Theatres", "neighborhood": "Congress Avenue", "address": "713 Congress Ave, Austin, TX 78701", "url": "https://austintheatre.org/"},
         "elephant-room": {"name": "Elephant Room", "neighborhood": "Congress Avenue", "address": "315 Congress Ave, Austin, TX 78701", "url": "https://elephantroom.com/"},
         "parker-jazz-club": {"name": "Parker Jazz Club", "neighborhood": "Warehouse District", "address": "117 W 4th St, Austin, TX 78701", "url": "https://parkerjazzclub.com/"},
-        "creek-and-the-cave": {"name": "The Creek and The Cave", "neighborhood": "East 7th Street", "address": "611 E 7th St, Austin, TX 78701", "url": "https://thecreekandthecave.com/"},
+        "creek-and-the-cave": {"name": "The Creek and The Cave", "neighborhood": "East 7th Street", "address": "611 E 7th St, Austin, TX 78701", "url": "https://creekandcave.com/"},
         "vulcan-gas-company": {"name": "Vulcan Gas Company", "neighborhood": "6th Street", "address": "418 E 6th St, Austin, TX 78701", "url": "https://vulcanatx.com/"},
         "the-contemporary-austin": {"name": "The Contemporary Austin", "neighborhood": "Downtown", "address": "700 Congress Ave, Austin, TX 78701", "url": "https://thecontemporaryaustin.org/"},
         "alamo-village": {"name": "Alamo Drafthouse Village", "neighborhood": "Allandale", "address": "2700 W Anderson Ln, Austin, TX 78757", "url": "https://drafthouse.com/austin"},
@@ -841,7 +841,7 @@ FOUND_VENUES = {
     ],
     "boise": [
         ({'adapter': 'event_pages', 'label': 'boise philharmonic calendar', 'url': 'https://boisephil.org/calendar/', 'link': 'https://boisephil.org/event/[^\\"/]+/', 'local_time': True, 'category': 'music', 'skip': 'nutcracker|brunch|encore ball|bpyo', 'venue_map': {'morrison': 'morrison-center-for-the-performing-arts', 'egyptian': 'the-egyptian-theatre', 'special events center': 'special-event-center-boise-state-university'}}, None),
-        ({'adapter': 'squarespace_events', 'url': 'https://sapphireboise.com/sapphire-room', 'venue': 'sapphire-room', 'category': 'music'}, {'name': 'The Sapphire Room', 'neighborhood': 'Garden City', 'address': '2900 W Chinden Blvd, Garden City, ID 83714', 'url': 'https://sapphireboise.com/sapphire-room'}),
+        ({'adapter': 'squarespace_events', 'url': 'https://sapphireboise.com/sapphire-room', 'venue': 'sapphire-room', 'category': 'music'}, {'name': 'The Sapphire Room', 'neighborhood': 'Garden City', 'address': '2900 W Chinden Blvd, Garden City, ID 83714', 'url': 'https://sapphiresocietyboise.com/events'}),
         ({'adapter': 'ical_feed', 'url': 'https://calendar.google.com/calendar/ical/c_1c6f4a51dd60bc04d87fcfd89e01b7f9b211fbfba68c7034c5340cdc70338a5d%40group.calendar.google.com/public/basic.ics', 'venue': 'boise-hive', 'category': 'music', 'skip': 'support group|board of directors|meeting|reprise|open mic'}, {'name': 'Boise Hive', 'neighborhood': 'Bench', 'address': '3907 Custer Dr, Boise, ID 83705', 'url': 'https://boisehive.org/'}),
         ({'adapter': 'greek', 'url': 'https://www.loungeboise.com/tickets', 'venue': 'the-comedy-lounge', 'category': 'comedy', 'trim': '\\s+at The Comedy Lounge,? Boise\\s*$'}, {'name': 'The Comedy Lounge', 'neighborhood': 'Bench', 'address': '2417 Bank Dr, Boise, ID 83705', 'url': 'https://www.loungeboise.com/'}),
         ({'adapter': 'tribe_events', 'url': 'https://idahoshakespeare.org', 'venue': 'idaho-shakespeare-festival', 'name': 'Idaho Shakespeare Festival', 'category': 'theater'}, {'name': 'Idaho Shakespeare Festival Amphitheater', 'neighborhood': 'Barber Park', 'address': '5657 Warm Springs Ave, Boise, ID 83716', 'url': 'https://idahoshakespeare.org/'}),
@@ -866,7 +866,7 @@ FOUND_VENUES = {
     "seattle": [
         ({'adapter': 'siff_day_grid', 'label': 'siff cinema', 'category': 'film', 'url': 'https://www.siff.net/calendar?view=grid&date=%s', 'days': 14, 'venue': 'siff-cinema-uptown', 'cinemas': {'downtown': 'siff-cinema-downtown', 'uptown': 'siff-cinema-uptown'}, 'venue_info': {'siff-cinema-downtown': {'name': 'SIFF Cinema Downtown', 'neighborhood': 'Belltown', 'address': '2100 4th Ave, Seattle, WA 98121', 'url': 'https://www.siff.net/'}}}, {'name': 'SIFF Cinema Uptown', 'neighborhood': 'Lower Queen Anne', 'address': '511 Queen Anne Ave N, Seattle, WA 98109', 'url': 'https://www.siff.net/'}),
         ({'adapter': 'film_month_grid', 'label': 'grand illusion cinema', 'category': 'film', 'url': 'https://grandillusioncinema.org/calendar/', 'venue': 'grand-illusion-cinema'}, {'name': 'Grand Illusion Cinema', 'neighborhood': 'University District', 'address': '4730 University Way NE #1330, Seattle, WA 98105', 'url': 'https://grandillusioncinema.org/'}),
-        ({'adapter': 'venuepilot', 'accounts': [3390], 'venue': 'add-a-ball', 'site': 'https://www.addaball.com/', 'url': 'https://www.addaball.com/', 'category': 'music'}, {'name': 'Add-A-Ball', 'neighborhood': 'Fremont', 'address': '315 N 36th St, Seattle, WA 98103', 'url': 'https://www.addaball.com/'}),
+        ({'adapter': 'venuepilot', 'accounts': [3390], 'venue': 'add-a-ball', 'site': 'https://www.addaball.com/', 'url': 'https://www.addaball.com/', 'category': 'music'}, {'name': 'Add-A-Ball', 'neighborhood': 'Fremont', 'address': '315 N 36th St, Seattle, WA 98103', 'url': 'http://add-a-ball.com/'}),
         ({'adapter': 'squarespace_events', 'url': 'https://www.realarttacoma.com/calendar', 'venue': 'real-art-tacoma', 'category': 'music'}, {'name': 'Real Art Tacoma', 'neighborhood': 'Tacoma', 'address': '5412 S Tacoma Way, Tacoma, WA 98409', 'url': 'https://www.realarttacoma.com/'}),
         ({'adapter': 'entry_meta_posts', 'url': 'https://www.waywardmusic.org/', 'venue': 'chapel-performance-space', 'category': 'music'}, {'name': 'Chapel Performance Space (Wayward Music)', 'neighborhood': 'Wallingford', 'address': '4649 Sunnyside Ave N, Seattle, WA 98103', 'url': 'https://www.waywardmusic.org/'}),
         ({'adapter': 'ticketweb_plugin', 'url': 'https://chopsuey.com/', 'venue': 'chop-suey', 'category': 'music', 'skip': 'karaoke|trivia|gameshow|game show', 'title_categories': [['dance party|dance night|legendz', 'party']]}, {'name': 'Chop Suey', 'neighborhood': 'Capitol Hill', 'address': '1325 E Madison St, Seattle, WA 98122', 'url': 'https://chopsuey.com/'}),
@@ -986,7 +986,7 @@ FOUND_VENUES = {
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["the-worthington-92887"], "venue": "the-worthington"}, {"name": "The Worthington", "neighborhood": "Baltimore", "address": "2900 O'donnell Street, Baltimore, Maryland 21224", "url": "https://dice.fm/venue/the-worthington-92887"}),
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["metro-baltimore-xaya"], "venue": "metro-baltimore"}, {"name": "Metro Baltimore", "neighborhood": "Baltimore", "address": "1700 North Charles Street, Baltimore, Maryland 21201", "url": "https://dice.fm/venue/metro-baltimore-xaya"}),
         ({"adapter": "live_nation", "url": "https://www.the8x10.com/", "venue": "the-8x10"}, {"name": "The 8x10", "neighborhood": "Federal Hill", "address": "10 E Cross St, Baltimore, MD 21230", "url": "https://www.the8x10.com/"}),
-        ({"adapter": "live_nation", "url": "https://www.magoobys.com/", "category": "comedy", "venue": "magoobys-joke-house"}, {"name": "Magooby's Joke House", "neighborhood": "Timonium", "address": "9603 Deereco Rd, Timonium, MD 21093", "url": "https://www.magoobys.com/"}),
+        ({"adapter": "live_nation", "url": "https://www.magoobys.com/", "category": "comedy", "venue": "magoobys-joke-house"}, {"name": "Magooby's Joke House", "neighborhood": "Timonium", "address": "9603 Deereco Rd, Timonium, MD 21093", "url": "https://www.magoobysjokehouse.com/"}),
     ],
     "boston": [
         ({'adapter': 'alamo', 'label': 'alamo boston', 'category': 'film', 'url': 'https://drafthouse.com/s/mother/v2/schedule/market/boston', 'site': 'https://drafthouse.com/boston', 'venue': 'alamo-seaport'}, {'name': 'Alamo Drafthouse Seaport', 'neighborhood': 'Seaport', 'address': '60 Seaport Blvd, Boston, MA 02210', 'url': 'https://drafthouse.com/boston'}),
@@ -1151,7 +1151,7 @@ FOUND_VENUES = {
         ({'adapter': 'tribe_events', 'url': 'https://miamibeachbandshell.com', 'venue': 'miami-beach-bandshell', 'name': 'Miami Beach Bandshell', 'category': 'music', 'skip': 'frozen|run santa|art by the sea|benefit'}, {'name': 'Miami Beach Bandshell', 'neighborhood': 'North Beach', 'address': '7275 Collins Ave, Miami Beach, FL 33141', 'url': 'https://miamibeachbandshell.com/'}),
         ({"adapter": "tribe_events", "url": "https://thebass.org/", "venue": "the-bass", "name": "The Bass", "category": "museum", "skip": "\\btours?\\b|class\\b|classes|workshop|camp\\b|members?\\b|story ?time|toddler|homeschool|sensory|yoga|rental|field trip|birthday|educator|drop-in|family day|kids?\\b|preschool|meditation|virtual|online|closed|gala|donor|volunteer|teen|open studio|art passport|pop up|the shop"}, {"name": "The Bass", "neighborhood": "Miami Beach", "address": "2100 Collins Ave, Miami Beach, FL 33139", "url": "https://thebass.org/"}),
         ({"adapter": "live_nation", "url": "https://www.palmbeachimprov.com/", "venue": "palm-beach-improv", "category": "comedy"}, {"name": "Palm Beach Improv", "neighborhood": "Wellington", "address": "10300 Forest Hill Blvd, Wellington, FL 33414", "url": "https://www.palmbeachimprov.com/"}),
-        ({"adapter": "live_nation", "url": "https://www.improvftl.com/", "venue": "fort-lauderdale-improv", "category": "comedy"}, {"name": "Fort Lauderdale Improv", "neighborhood": "Hollywood", "address": "5700 Seminole Way, Hollywood, FL 33314", "url": "https://www.improvftl.com/"}),
+        ({"adapter": "live_nation", "url": "https://www.improvftl.com/", "venue": "fort-lauderdale-improv", "category": "comedy"}, {"name": "Fort Lauderdale Improv", "neighborhood": "Dania Beach", "address": "177 N Pointe Dr, Dania Beach, FL 33004", "url": "https://www.improvftl.com/"}),
         ({"adapter": "live_nation", "url": "https://www.miamiimprov.com/", "venue": "miami-improv-comedy-club-and-dinner-theater", "category": "comedy"}, {"name": "Miami Improv", "neighborhood": "Doral", "address": "3450 NW 83rd Ave #224, Doral, FL 33122", "url": "https://www.miamiimprov.com/"}),
         ({"adapter": "museum_cards", "label": "ica miami", "url": "https://icamiami.org/exhibitions/", "venue": "ica-miami", "card": "href=\"https://icamiami.org/exhibition/", "kind": "exhibition"}, {"name": "ICA Miami", "neighborhood": "Design District", "address": "61 NE 41st St, Miami, FL 33137", "url": "https://icamiami.org/"}),
         ({"adapter": "turntable", "url": "https://all-that-jazz.turntabletickets.com", "venue": "all-that-jazz", "category": "music"}, {"name": "All That Jazz", "neighborhood": "Sunrise", "address": "3491 Hiatus Rd, Sunrise, FL 33351", "url": "https://www.allthatjazzcafe.com/"}),
@@ -1183,7 +1183,7 @@ FOUND_VENUES = {
     ],
     "nashville": [
         ({'adapter': 'film_listing_pages', 'url': 'https://www.belcourt.org/films/', 'link': 'https://www.belcourt.org/films/[a-z0-9-]+/', 'venue': 'belcourt-theatre', 'category': 'film', 'uncaps': True}, {'name': 'Belcourt Theatre', 'neighborhood': 'Hillsboro Village', 'address': '2102 Belcourt Ave, Nashville, TN 37212', 'url': 'https://www.belcourt.org/'}),
-        ({'adapter': 'squarespace_events', 'url': 'https://nashvillejazz.org/concerts-1', 'venue': 'nashville-jazz-workshop', 'category': 'music', 'skip': 'jazz on the move|at the frist'}, {'name': 'Nashville Jazz Workshop (Jazz Cave)', 'neighborhood': 'Germantown', 'address': '1319 Adams St, Nashville, TN 37208', 'url': 'https://nashvillejazz.org/'}),
+        ({'adapter': 'squarespace_events', 'url': 'https://www.nashvillejazz.org/concerts', 'venue': 'nashville-jazz-workshop', 'category': 'music', 'skip': 'jazz on the move|at the frist'}, {'name': 'Nashville Jazz Workshop (Jazz Cave)', 'neighborhood': 'North Nashville', 'address': '1012 Buchanan St, Nashville, TN 37208', 'url': 'https://nashvillejazz.org/'}),
         ({'adapter': 'wix_event_data', 'url': 'https://bootleggersnashville.com/', 'venue': 'bootleggers-inn', 'category': 'music'}, {'name': 'Bootleggers Inn', 'neighborhood': 'Lower Broadway', 'address': '207 Broadway, Nashville, TN 37201', 'url': 'https://bootleggersnashville.com/'}),
         ({'adapter': 'tribe_events', 'url': 'https://stationinn.com', 'venue': 'station-inn', 'name': 'The Station Inn', 'category': 'music', 'trim': '\\s*\\$\\d+(\\.\\d\\d)?\\s*$'}, {'name': 'The Station Inn', 'neighborhood': 'The Gulch', 'address': '402 12th Ave S, Nashville, TN 37203', 'url': 'https://stationinn.com/'}),
         ({'adapter': 'greek', 'url': 'https://listeningroomcafe.com/nashville-shows/', 'venue': 'listening-room-cafe', 'category': 'music'}, {'name': 'Listening Room Cafe', 'neighborhood': 'SoBro', 'address': '618 4th Ave S, Nashville, TN 37210', 'url': 'https://listeningroomcafe.com/'}),
@@ -1318,7 +1318,7 @@ FOUND_VENUES = {
         ({'adapter': 'tix24', 'room': '^kilby court', 'venue': 'kilby-court', 'category': 'music', 'skip': 'karaoke|trivia|bingo|the musical'}, {'name': 'Kilby Court', 'neighborhood': 'Granary District', 'address': '741 S Kilby Ct, Salt Lake City, UT 84101', 'url': 'https://www.kilbycourt.com/'}),
         ({'adapter': 'tix24', 'room': 'urban lounge', 'venue': 'the-urban-lounge', 'category': 'music', 'skip': 'karaoke|trivia|bingo|the musical'}, {'name': 'The Urban Lounge', 'neighborhood': 'East Downtown', 'address': '241 S 500 E, Salt Lake City, UT 84102', 'url': 'https://www.theurbanloungeslc.com/'}),
         ({'adapter': 'tix24', 'room': '^metro music hall', 'venue': 'metro-music-hall', 'category': 'music', 'skip': 'karaoke|trivia|bingo|the musical'}, {'name': 'Metro Music Hall', 'neighborhood': 'Downtown', 'address': '615 W 100 S, Salt Lake City, UT 84101', 'url': 'https://www.metromusichall.com/'}),
-        ({'adapter': 'tix24', 'room': 'dlc at quarters', 'venue': 'the-dlc-at-quarters', 'category': 'music', 'skip': 'karaoke|trivia|bingo|the musical'}, {'name': 'The DLC at Quarters', 'neighborhood': 'Downtown', 'address': '5 E 400 S, Salt Lake City, UT 84111', 'url': 'https://www.quartersarcadebar.com/'}),
+        ({'adapter': 'tix24', 'room': 'dlc at quarters', 'venue': 'the-dlc-at-quarters', 'category': 'music', 'skip': 'karaoke|trivia|bingo|the musical'}, {'name': 'The DLC at Quarters', 'neighborhood': 'Downtown', 'address': '5 E 400 S, Salt Lake City, UT 84111'}),
         ({'adapter': 'tix24', 'room': '^international bar', 'venue': 'international-bar', 'category': 'music', 'skip': 'karaoke|trivia|bingo|the musical'}, {'name': 'International Bar', 'neighborhood': 'Downtown', 'address': '342 S State St, Salt Lake City, UT 84111', 'url': 'https://www.internationalbarslc.com/'}),
         ({'adapter': 'heading_cards', 'url': 'https://soundwellslc.com/events', 'venue': 'soundwell', 'card': '<div class="event-wrapper"', 'heading_class': 'class="event-name"', 'category': 'music'}, {'name': 'Soundwell', 'neighborhood': 'Downtown', 'address': '149 W 200 S, Salt Lake City, UT 84101', 'url': 'https://soundwellslc.com/'}),
         ({"adapter": "tribe_events", "url": "https://thepearlonmain.com", "venue": "the-pearl-on-main", "name": "The Pearl on Main", "category": "music", "skip": "church"}, {"name": "The Pearl on Main", "neighborhood": "Midvale", "address": "7711 S Main St, Midvale, UT 84047", "url": "https://thepearlonmain.com/"}),
@@ -1410,7 +1410,9 @@ FEVER_CITIES = {
 for city in CITIES:
     if city["id"] in FEVER_CITIES:
         city["sources"].append({"adapter": "fever_city", "label": "fever", "city": FEVER_CITIES[city["id"]],
-                                "max_reads": 20})
+                                # Wide enough for Palm Springs; keeps out Fever's trips abroad
+                                # (a Red Sea festival was filed under Las Vegas).
+                                "max_reads": 20, "center": city["center"], "radius": 118})
 # The smaller metros use their own id as Fever's city name. Fever's Birmingham is England's and its Toledo is
 # Spain's, its Rochester is Minnesota's; Alabama's Birmingham shows are on the Montgomery page. Venues outside the circle are dropped.
 SMALL_FEVER = {"greensboro": ["greensboro", "winston-salem"], "norfolk": ["norfolk", "virginia-beach"],

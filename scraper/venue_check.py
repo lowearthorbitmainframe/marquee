@@ -81,11 +81,12 @@ CONTACT_LINK = re.compile(r"contact|visit|location|direction|about|find-us|info"
 
 def words(text):
     parts = re.findall(r"[a-z0-9]+", (text or "").lower().replace("'", "").replace("’", ""))
-    return [STREET_WORDS.get(w, w) for w in parts]
+    # "NW 83rd Ave" and "NW 83 Avenue" are one street.
+    return [re.sub(r"^(\d+)(?:st|nd|rd|th)$", r"\1", STREET_WORDS.get(w, w)) for w in parts]
 
 
 def street_key(address):
-    """(house number, first telling street word): '315 N 36th St, Seattle' -> ('315', '36th')."""
+    """(house number, first telling street word): '315 N 36th St, Seattle' -> ('315', '36')."""
     parts = words((address or "").split(",")[0])
     if not parts or not parts[0][0].isdigit():
         return None
@@ -141,7 +142,9 @@ def compare_address(address, pages):
         if mentions(words(text), key) or any(street_key(s) == key for s in streets):
             return "match", None
         for found in streets + PAGE_ADDRESS.findall(text):
-            if street_key(found):
+            # The same house number is one building under another street name (SE 39th Ave
+            # became César E. Chávez Blvd).
+            if street_key(found) and street_key(found)[0] != key[0]:
                 others.setdefault(street_key(found), found.strip())
     if len(others) == 1:
         return "differs", next(iter(others.values()))

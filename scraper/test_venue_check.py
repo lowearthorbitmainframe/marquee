@@ -37,6 +37,10 @@ class Websites(unittest.TestCase):
         self.assertEqual(kinds(site(page)), ["address"])
         self.assertEqual(kinds(site("<p>Visit: 900 Pine St, Seattle, WA 98101</p>")), ["address"])
 
+    def test_same_building_written_differently(self):
+        for page in ("<p>315 N 36 Street</p>", "<p>315 Troll Ave, Seattle, WA 98103</p>"):
+            self.assertEqual(kinds(site(page)), [], page)
+
     def test_chain_or_event_addresses_prove_nothing(self):
         page = "<p>900 Pine St, Seattle, WA 98101</p><p>12 Oak Ave, Tacoma, WA 98402</p>"
         self.assertEqual(site(page), ([], "read"))
