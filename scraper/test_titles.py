@@ -1,11 +1,13 @@
 import unittest
 from datetime import datetime
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from adapters import image_url, parse_iso, parse_ticketmaster, slugify, ticketmaster_category
 from links import apple_id, collect_links
 from scrape import normalize, remove_duplicates
 from titles import artist_key, classify, display_title, is_sold_out, parse_artists
+from venues import CITIES, FOUND_VENUES
 
 
 class ParseArtists(unittest.TestCase):
@@ -194,6 +196,31 @@ class Helpers(unittest.TestCase):
         self.assertEqual(display_title("The Earl (Sold Out)"), "The Earl")
         self.assertEqual(classify("Stand-Up Comedy Night"), "comedy")
         self.assertEqual(classify("Gilla Band"), "music")
+
+    def test_ticketmaster_time_zones(self):
+        def show(zone):
+            return {"name": "Hapa", "dates": {"timezone": zone, "start": {"localDate": "2027-01-09", "localTime": "19:30:00"}},
+                    "_embedded": {"venues": [{"name": "Blue Note Hawaii"}]}}
+        self.assertIsNotNone(parse_ticketmaster(show("Pacific/Honolulu")))
+        self.assertIsNotNone(parse_ticketmaster(show("America/Anchorage")))
+        self.assertIsNone(parse_ticketmaster(show("Australia/Adelaide")))
+
+
+class Cities(unittest.TestCase):
+    def test_city_lists_agree(self):
+        """Every city needs a unique id, a place in the picker, and a spot in the website's venue form."""
+        site = Path(__file__).resolve().parent.parent / "site"
+        form = (site / "public/venues.html").read_text(encoding="utf-8")
+        submit = (site / "functions/api/submit.js").read_text(encoding="utf-8")
+        ids = [c["id"] for c in CITIES if c.get("ready", True)]
+        self.assertEqual(len(ids), len(set(ids)))
+        for city in CITIES:
+            ZoneInfo(city["timezone"])
+            self.assertTrue(city.get("area") and city.get("center"), city["id"])
+        for city_id in ids:
+            self.assertIn('<option value="%s">' % city_id, form)
+            self.assertIn('"%s": ' % city_id, submit)
+        self.assertEqual(set(FOUND_VENUES) - set(ids), set())
 
 
 if __name__ == "__main__":

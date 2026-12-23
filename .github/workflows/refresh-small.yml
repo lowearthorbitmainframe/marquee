@@ -1,0 +1,43 @@
+name: Refresh listings (small cities)
+
+# The smaller metros ("group": 4 in scraper/venues.py), twice a day. Shares the "listings" queue
+# with the other three refreshes, so they never run at once (all four update data/artists.json).
+on:
+  schedule:
+    - cron: "7 8,20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: listings
+  cancel-in-progress: false
+  queue: max  # wait in line; by default a newer refresh would cancel one already waiting
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # After 40 minutes the remaining cities skip artist lookups. The step stops at 75
+      # minutes either way, and Publish still runs, since each city's file is complete
+      # once written.
+      - run: python scrape.py --group 4 --budget 100 --minutes 4 --link-minutes 3 --lookup-limit 40
+        timeout-minutes: 75
+        working-directory: scraper
+        env:
+          TM_API_KEY: ${{ secrets.TM_API_KEY }}
+      - name: Publish
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name "marquee-bot"
+          git config user.email "marquee-bot@users.noreply.github.com"
+          git add data/*.json
+          git diff --cached --quiet || git commit -m "Refresh listings (small cities)"
+          git pull --rebase -X theirs origin main
+          git push

@@ -932,7 +932,7 @@ def parse_ticketmaster(item):
     # Ticketmaster sometimes files an overseas show under a local venue with a similar name
     # (Adelaide tours turned up at North Hollywood's Comedy Chateau). The show's own time zone gives it away.
     zone = (item.get("dates") or {}).get("timezone") or ""
-    if zone and not zone.startswith("America/"):
+    if zone and not zone.startswith("America/") and zone != "Pacific/Honolulu":
         return None
     embedded = item.get("_embedded") or {}
     venue = (embedded.get("venues") or [{}])[0]
@@ -1017,6 +1017,10 @@ def ticketmaster(source, fetch, today):
             for item in (data.get("_embedded") or {}).get("events") or []:
                 event = parse_ticketmaster(item)
                 if not event:
+                    continue
+                # A neighboring state whose own city has its own list.
+                venue = ((item.get("_embedded") or {}).get("venues") or [{}])[0]
+                if (venue.get("state") or {}).get("stateCode") in (source.get("skip_states") or []):
                     continue
                 inside = (within(event["venue_info"], center, source.get("radius", 50)) if center
                           else event["venue_info"]["city"] in cities)
