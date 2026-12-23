@@ -52,6 +52,13 @@ Other AEG cities (Denver, San Francisco, Seattle) already have the same feed for
 After editing the app's file list or settings in `ios/project.yml`, run `xcodegen generate`
 from `ios/`.
 
+## Categories
+
+After each refresh, `scraper/categories.py` compares every show's category with the same act's
+other listings in all cities and corrects clear mismatches (a comedian a concert hall filed as
+"other"). The ones it can't settle are listed in `data/category-review.json`. Settle one by
+adding the act's key to `scraper/category_decisions.json`.
+
 ## Checking the app without Xcode
 
 `ios/harness/main.swift` compiles the app's code as a Mac program, runs logic checks on

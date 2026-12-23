@@ -34,6 +34,13 @@ jobs:
         working-directory: scraper
         env:
           TM_API_KEY: ${{ secrets.TM_API_KEY }}
+      # Compares each act's category across every city (scraper/categories.py). Listings still
+      # publish if it fails.
+      - name: Check categories
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python categories.py
+        working-directory: scraper
       - name: Publish
         if: ${{ !cancelled() }}
         run: |
