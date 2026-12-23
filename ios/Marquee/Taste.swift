@@ -128,6 +128,23 @@ final class TasteStore: ObservableObject {
     }
     func toggleGenre(_ genre: String) { profile.genres.toggle(genre) }
 
+    /// Moves follows and saved shows to the listing that stays when two listings of one venue
+    /// are merged. Ids that match nothing are left alone, since they may belong to another city.
+    func carryOver(from feed: Feed) {
+        var updated = profile
+        for venue in feed.venues {
+            for old in venue.formerIds ?? [] where updated.followedVenues.remove(old) != nil {
+                updated.followedVenues.insert(venue.id)
+            }
+        }
+        for event in feed.events {
+            for old in event.formerIds ?? [] where updated.savedEvents.remove(old) != nil {
+                updated.savedEvents.insert(event.id)
+            }
+        }
+        if updated != profile { profile = updated }
+    }
+
     /// Keeps a copy of every saved show in the loaded city, and drops copies of shows that
     /// were unsaved or ended more than a day ago.
     func rememberSaved(from store: FeedStore) {

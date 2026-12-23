@@ -203,7 +203,8 @@ struct RootView: View {
         }
         // Copy saved shows whenever a city's listings load or you save something, so they
         // stay on the You page while you browse elsewhere.
-        .onChange(of: "\(store.regionId)-\(store.events.count)-\(taste.profile.savedEvents.count)", initial: true) {
+        .onChange(of: "\(store.regionId)-\(store.feed?.generatedAt.timeIntervalSince1970 ?? 0)-\(store.events.count)-\(taste.profile.savedEvents.count)", initial: true) {
+            if let feed = store.feed { taste.carryOver(from: feed) }
             taste.rememberSaved(from: store)
             if store.feed != nil { taste.addHeadlinersOfSavedShows() }
         }

@@ -61,6 +61,15 @@ import SwiftUI
     check(service?.absoluteString == "https://open.spotify.com/search/Sigur%20R%C3%B3s%20%26%20Friends/artists", "Spotify link encodes names: \(service?.absoluteString ?? "nil")")
     check(MusicService.youtube.url(for: "AC/DC", info: nil) != nil, "YouTube link handles a slash")
 
+    // Two listings of one venue merged into one: follows and saved shows move to the one that stays.
+    var mergedFeed = feed
+    mergedFeed.venues[0].formerIds = ["old-venue"]
+    mergedFeed.events[0].formerIds = ["old-show"]
+    taste.profile = TasteProfile(followedVenues: ["old-venue", "elsewhere"], savedEvents: ["old-show", "other-show"])
+    taste.carryOver(from: mergedFeed)
+    check(taste.profile.followedVenues == [mergedFeed.venues[0].id, "elsewhere"], "a merged venue stays followed")
+    check(taste.profile.savedEvents == [mergedFeed.events[0].id, "other-show"], "a merged show stays saved")
+
     // Render with a realistic profile.
     taste.profile = TasteProfile(followedVenues: ["echoplex", "the-echo", "lodge-room", "teragram-ballroom"], favoriteArtists: ["Slow Pulp", "Big Thief"], genres: ["Indie Rock", "Alternative"], finishedSetup: true)
     let out = root.appendingPathComponent("ios/preview")

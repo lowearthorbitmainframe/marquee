@@ -28,7 +28,7 @@ import adapters
 import enrich as enricher
 import links as linker
 from titles import artist_key, classify, display_title, is_cancelled, is_sold_out, merge_artists, parse_artists, title_category, VENUE_NIGHTS
-from venues import CITIES
+from venues import CITIES, MERGED_VENUES, MERGE_VENUES
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
@@ -154,6 +154,36 @@ def remove_duplicates(events, fill_only=()):
     return kept
 
 
+def merge_venues(events, venues, merged):
+    """Files a second listing of one venue under the first. `merged` maps the retired venue id
+    to the one that stays. Shows keep their ids, so phones don't take them for new ones; when
+    both listings carry a show, one copy stays. `formerIds` names what a venue or show
+    replaced, which lets the app move follows and saved shows across."""
+    def names(event):
+        return {artist_key(n) for n in event["artists"] or [event["title"]]}
+
+    for old, kept in merged.items():
+        retired = venues.pop(old, None)
+        if not retired:
+            continue
+        home = venues.setdefault(kept, dict(retired, id=kept))
+        for field, value in retired.items():
+            home.setdefault(field, value)
+        home["formerIds"] = sorted(set(home.get("formerIds", [])) | {old})
+        staying = [e for e in events.values() if e["venueId"] == kept]
+        for event in [e for e in events.values() if e["venueId"] == old]:
+            twin = next((e for e in staying if e["start"] == event["start"] and
+                         (not event.get("timeTBA") or names(e) & names(event))), None)
+            if not twin:
+                twin = next((e for e in staying if e["start"][:10] == event["start"][:10] and names(e) & names(event)
+                             and (e.get("timeTBA") or event.get("timeTBA") or e.get("source") != event.get("source"))), None)
+            if twin:
+                twin["formerIds"] = sorted(set(twin.get("formerIds", [])) | {event["id"]})
+                del events[event["id"]]
+            else:
+                event["venueId"] = kept
+
+
 def load_json(path, default):
     try:
         return json.loads(path.read_text())
@@ -244,6 +274,9 @@ def scrape_city(city, run_enrich, budget, minutes, link_minutes=0):
         sources.append(status)
         print("%-30s %s" % (label, status.get("count", "FAILED: %s" % status.get("error"))))
         time.sleep(PAUSE_BETWEEN_SOURCES)
+
+    if MERGE_VENUES:
+        merge_venues(events, venues, MERGED_VENUES.get(city["id"], {}))
 
     # A show is only useful if the app can name where it is.
     unnamed = {e["venueId"] for e in events.values() if e["venueId"] not in venues}

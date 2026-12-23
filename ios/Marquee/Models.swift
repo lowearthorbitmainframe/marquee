@@ -44,6 +44,8 @@ struct Venue: Codable, Identifiable, Hashable {
     var lat: Double?
     var lon: Double?
     var url: String?
+    /// Listings of the same place that were merged into this one (see TasteStore.carryOver).
+    var formerIds: [String]?
 }
 
 struct ArtistInfo: Codable, Hashable {
@@ -76,6 +78,8 @@ struct Event: Codable, Identifiable, Hashable {
     /// Museum exhibitions are on view from `start` until `end`.
     var end: Date?
     var exhibition: Bool?
+    /// Duplicate listings of this show that it replaced.
+    var formerIds: [String]?
 }
 
 struct SourceStatus: Codable, Hashable {

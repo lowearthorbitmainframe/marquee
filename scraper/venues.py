@@ -1423,3 +1423,32 @@ for city in SMALL_CITIES:
                                 "max_reads": 14, "center": city["center"], "radius": city["sources"][-1].get("radius", 50),
                                 # Fever files outings and classes with its shows in these cities.
                                 "skip": r"audio app|(adventure|walking|bus|boat|guided) tour|rental|walk of|\bclass(es)?\b|workshop|at (dave & buster|main event)"})
+
+# Venues that two sources spell differently, by city: the listing that goes and the one that
+# stays. Kept per city because names repeat (Raleigh and Washington both have a Lincoln Theatre).
+MERGED_VENUES = {
+    "bay-area": {"the-castro-theatre": "the-castro", "the-uc-theatre": "uc-theatre", "warfield": "the-warfield"},
+    "denver": {"bluebird-theatre": "bluebird-theater"},
+    "detroit": {"the-detroit-masonic-temple": "masonic-temple-detroit"},
+    "kansas-city": {"the-comedy-club-of-kansas-city": "comedy-club-of-kansas-city"},
+    "los-angeles": {"coach-house": "the-coach-house", "queen-mary": "the-queen-mary",
+                    "the-ricardo-montalban-theatre": "ricardo-montalban-theatre"},
+    "memphis": {"soundstage-at-graceland": "graceland-soundstage"},
+    "milwaukee": {"riverside-theatre-wi": "riverside-theater-wi"},
+    "nashville": {"3rd-lindsley": "3rd-and-lindsley", "national-museum-of-african-american-music": "nmaam"},
+    "new-york": {"lincoln-center-vivian-beaumont": "lincoln-center-vivian-beaumont-theater",
+                 "lincoln-center-mitzi-e-newhouse": "lincoln-center-mitzi-e-newhouse-theater",
+                 "brooklyn-monarch": "the-brooklyn-monarch", "the-town-hall": "town-hall"},
+    "orlando": {"tuffy-s-music-box": "tuffys-music-box"},
+    "pittsburgh": {"mr-smalls-theater": "mr-smalls-theatre", "the-funhouse-mr-smalls": "the-funhouse-at-mr-smalls"},
+    "raleigh-durham": {"lincoln-theatre": "lincoln-theatre-nc"},
+    "salt-lake-city": {"pearl-on-main": "the-pearl-on-main"},
+    "san-antonio": {"aztec-theater": "aztec-theatre"},
+    "seattle": {"the-moore-theatre": "moore-theatre", "the-national-nordic-museum": "nordic-museum"},
+    "st-louis": {"the-sheldon-concert-hall": "sheldon-concert-hall"},
+    "tampa-bay": {"tampa-theatre": "tampa-theater"},
+    "washington-dc": {"songbyrd-music-house": "songbyrd", "the-howard-theatre": "howard-theatre"},
+}
+# Follows and saved shows live on people's phones, and only app 1.0.2 and later can move them
+# to the listing that stays (TasteStore.carryOver). Turn this on once that version is out.
+MERGE_VENUES = False
