@@ -1,0 +1,36 @@
+name: Weekly report
+
+# Emails the owner a summary every Monday at 8:00 AM Pacific standard time (9:00 in summer).
+# It only reads, commits nothing, and so doesn't wait in the "listings" queue.
+# Logs here are public: the script prints which parts worked and never their contents.
+on:
+  schedule:
+    - cron: "0 16 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest test_weekly_report
+        working-directory: reports
+      - run: python weekly_report.py
+        working-directory: reports
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPORT_TO: ${{ secrets.REPORT_TO }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CK_CONTAINER: ${{ secrets.CK_CONTAINER }}
+          CK_KEY_ID: ${{ secrets.CK_KEY_ID }}
+          CK_PRIVATE_KEY: ${{ secrets.CK_PRIVATE_KEY }}
