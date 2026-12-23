@@ -1427,10 +1427,12 @@ for city in SMALL_CITIES:
 # Venues that two sources spell differently, by city: the listing that goes and the one that
 # stays. Kept per city because names repeat (Raleigh and Washington both have a Lincoln Theatre).
 MERGED_VENUES = {
-    "bay-area": {"the-castro-theatre": "the-castro", "the-uc-theatre": "uc-theatre", "warfield": "the-warfield"},
+    "bay-area": {"the-castro-theatre": "the-castro", "the-uc-theatre": "uc-theatre", "warfield": "the-warfield",
+                 "the-theater-at-bill-graham-civic-auditorium": "bill-graham-civic-auditorium"},
     "denver": {"bluebird-theatre": "bluebird-theater"},
     "detroit": {"the-detroit-masonic-temple": "masonic-temple-detroit"},
     "kansas-city": {"the-comedy-club-of-kansas-city": "comedy-club-of-kansas-city"},
+    "las-vegas": {"mgm-grand": "mgm-grand-theater"},
     "los-angeles": {"coach-house": "the-coach-house", "queen-mary": "the-queen-mary",
                     "the-ricardo-montalban-theatre": "ricardo-montalban-theatre"},
     "memphis": {"soundstage-at-graceland": "graceland-soundstage"},
@@ -1447,7 +1449,8 @@ MERGED_VENUES = {
     "seattle": {"the-moore-theatre": "moore-theatre", "the-national-nordic-museum": "nordic-museum"},
     "st-louis": {"the-sheldon-concert-hall": "sheldon-concert-hall"},
     "tampa-bay": {"tampa-theatre": "tampa-theater"},
-    "washington-dc": {"songbyrd-music-house": "songbyrd", "the-howard-theatre": "howard-theatre"},
+    "washington-dc": {"songbyrd-music-house": "songbyrd", "the-howard-theatre": "howard-theatre",
+                      "the-sage-theater": "the-sage"},
 }
 # Follows and saved shows live on people's phones, and only app 1.0.2 and later can move them
 # to the listing that stays (TasteStore.carryOver). Turn this on once that version is out.
