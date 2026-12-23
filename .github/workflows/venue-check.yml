@@ -1,0 +1,47 @@
+name: Venue check (monthly)
+
+# Checks that each venue's website, address and listings still hold up, on the 1st of each
+# month. It never touches main or the listings: the report goes to the "venue-check" branch,
+# which also remembers what was already reported. Uses no Ticketmaster requests.
+on:
+  schedule:
+    - cron: "5 17 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: venue-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest test_venue_check
+        working-directory: scraper
+      - name: Get the last report
+        run: |
+          git config user.name "marquee-bot"
+          git config user.email "marquee-bot@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin venue-check; then
+            git fetch --depth 1 origin venue-check
+            git worktree add -B venue-check "$RUNNER_TEMP/report" FETCH_HEAD
+          else
+            git worktree add --orphan -b venue-check "$RUNNER_TEMP/report"
+          fi
+      - run: python venue_check.py --out "$RUNNER_TEMP/report"
+        working-directory: scraper
+      - name: Save the report
+        run: |
+          cd "$RUNNER_TEMP/report"
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          git add report.md report.json
+          git diff --cached --quiet || git commit -m "Venue check $(date -u +%F)"
+          git push origin HEAD:venue-check
