@@ -568,7 +568,7 @@ AUSTIN = {
 }
 
 PHOENIX_CITIES = ["Phoenix", "Tempe", "Scottsdale", "Mesa", "Chandler", "Glendale", "Gilbert", "Peoria", "Avondale",
-                  "Goodyear", "Surprise", "Tucson"]
+                  "Goodyear", "Surprise"]
 PHOENIX = {
     "id": "phoenix", "name": "Phoenix", "timezone": "America/Phoenix", "ready": True, "second_run": True,
     "sources": [
@@ -616,14 +616,14 @@ NEW_YORK = {
 # Refreshed by the third workflow (refresh-new.yml, "group": 3) twice a day. Ticketmaster searches six months
 # ahead here (not twelve) to stay inside the key's 5,000 requests a day; big markets search each segment on its
 # own so the 1,000-result cap doesn't cut them off. Independent venues are added city by city as they're found.
-def new_city(id, name, lat, lon, timezone, area, dice=None, big=False, sources=(), venues=None):
-    tm = {"adapter": "ticketmaster", "url": TICKETMASTER_URL, "center": (lat, lon), "radius": 50, "months": 6}
+def new_city(id, name, lat, lon, timezone, area, dice=None, big=False, sources=(), venues=None, group=3, radius=50):
+    tm = {"adapter": "ticketmaster", "url": TICKETMASTER_URL, "center": (lat, lon), "radius": radius, "months": 6}
     if big:
         tm["split_segments"] = True
     found = list(sources)
     if dice:
         found.append({"adapter": "dice_city", "label": "dice.fm city", "url": "https://dice.fm/browse/" + dice, "categories": DICE_CATEGORIES})
-    return {"id": id, "name": name, "timezone": timezone, "ready": True, "group": 3, "area": area, "center": (lat, lon),
+    return {"id": id, "name": name, "timezone": timezone, "ready": True, "group": group, "area": area, "center": (lat, lon),
             "sources": found + [tm], "venues": venues or {}}
 
 
@@ -660,6 +660,61 @@ LOUISVILLE = new_city("louisville", "Louisville", 38.2527, -85.7585, "America/Ke
 MEMPHIS = new_city("memphis", "Memphis", 35.1495, -90.049, "America/Chicago", "South", dice=None, big=False)
 NEW_CITIES = [CHICAGO, SALT_LAKE_CITY, ST_LOUIS, KANSAS_CITY, ATLANTA, NEW_ORLEANS, DALLAS, HOUSTON, PHILADELPHIA, MINNEAPOLIS, BOISE, WASHINGTON_DC, MIAMI, NASHVILLE, CHARLOTTE, INDIANAPOLIS, CLEVELAND, BOSTON, COLUMBUS, OKLAHOMA_CITY, BALTIMORE, SAN_ANTONIO, PITTSBURGH, MILWAUKEE, TAMPA_BAY, ORLANDO, SACRAMENTO, RALEIGH_DURHAM, CINCINNATI, LOUISVILLE, MEMPHIS]
 
+# ---------- Smaller metros added after the first 42 ----------
+# Refreshed by the fourth workflow (refresh-small.yml, "group": 4) twice a day. `radius` is 50 miles unless a
+# neighbor calls for something else: tighter where a covered city is close (Providence, Toledo, Colorado Springs,
+# Greensboro, Asheville, Greenville, Baton Rouge), wider to take in a sister city (Santa Fe, Pensacola, Auburn, Lincoln).
+SMALL_CITIES = [
+    new_city("honolulu", "Honolulu", 21.3069, -157.8583, "Pacific/Honolulu", "Alaska & Hawaii", group=4),
+    new_city("anchorage", "Anchorage", 61.2181, -149.9003, "America/Anchorage", "Alaska & Hawaii", group=4),
+    new_city("el-paso", "El Paso", 31.7619, -106.485, "America/Denver", "Texas & Oklahoma", group=4),
+    new_city("tulsa", "Tulsa", 36.154, -95.9928, "America/Chicago", "Texas & Oklahoma", group=4),
+    new_city("albuquerque", "Albuquerque", 35.0844, -106.6504, "America/Denver", "Mountain & Desert", group=4, radius=60),
+    new_city("tucson", "Tucson", 32.2226, -110.9747, "America/Phoenix", "Mountain & Desert", group=4),
+    new_city("flagstaff", "Flagstaff", 35.1983, -111.6513, "America/Phoenix", "Mountain & Desert", group=4),
+    new_city("colorado-springs", "Colorado Springs", 38.8339, -104.8214, "America/Denver", "Mountain & Desert", group=4, radius=45),
+    new_city("reno", "Reno", 39.5296, -119.8138, "America/Los_Angeles", "Mountain & Desert", group=4),
+    new_city("spokane", "Spokane", 47.6588, -117.426, "America/Los_Angeles", "West Coast", group=4),
+    new_city("madison", "Madison", 43.0731, -89.4012, "America/Chicago", "Midwest", group=4),
+    new_city("des-moines", "Des Moines", 41.5868, -93.625, "America/Chicago", "Midwest", group=4),
+    new_city("omaha", "Omaha", 41.2565, -95.9345, "America/Chicago", "Midwest", group=4, radius=55),
+    new_city("toledo", "Toledo", 41.6528, -83.5379, "America/New_York", "Midwest", group=4, radius=35),
+    new_city("fort-wayne", "Fort Wayne", 41.0793, -85.1394, "America/Indiana/Indianapolis", "Midwest", group=4),
+    new_city("grand-rapids", "Grand Rapids", 42.9634, -85.6681, "America/Detroit", "Midwest", group=4),
+    new_city("wichita", "Wichita", 37.6872, -97.3301, "America/Chicago", "Midwest", group=4),
+    new_city("little-rock", "Little Rock", 34.7465, -92.2896, "America/Chicago", "South", group=4),
+    new_city("shreveport", "Shreveport", 32.5252, -93.7502, "America/Chicago", "South", group=4),
+    new_city("baton-rouge", "Baton Rouge", 30.4515, -91.1871, "America/Chicago", "South", group=4, radius=45),
+    new_city("jackson", "Jackson, MS", 32.2988, -90.1848, "America/Chicago", "South", group=4),
+    new_city("birmingham", "Birmingham", 33.5186, -86.8104, "America/Chicago", "South", group=4),
+    new_city("montgomery", "Montgomery", 32.3792, -86.3077, "America/Chicago", "South", group=4, radius=55),
+    new_city("mobile", "Mobile", 30.6954, -88.0399, "America/Chicago", "South", group=4, radius=55),
+    new_city("savannah", "Savannah", 32.0809, -81.0912, "America/New_York", "South", group=4),
+    new_city("charleston", "Charleston, SC", 32.7765, -79.9311, "America/New_York", "South", group=4),
+    new_city("columbia", "Columbia, SC", 34.0007, -81.0348, "America/New_York", "South", group=4),
+    new_city("greenville", "Greenville, SC", 34.8526, -82.394, "America/New_York", "South", group=4, radius=45),
+    new_city("asheville", "Asheville", 35.5951, -82.5515, "America/New_York", "South", group=4, radius=45),
+    new_city("greensboro", "Greensboro–Winston-Salem", 36.0726, -79.792, "America/New_York", "South", group=4, radius=40),
+    new_city("knoxville", "Knoxville", 35.9606, -83.9207, "America/New_York", "South", group=4),
+    new_city("chattanooga", "Chattanooga", 35.0456, -85.3097, "America/New_York", "South", group=4),
+    new_city("lexington", "Lexington", 38.0406, -84.5037, "America/New_York", "South", group=4),
+    new_city("richmond", "Richmond", 37.5407, -77.436, "America/New_York", "South", group=4),
+    new_city("norfolk", "Norfolk–Virginia Beach", 36.8508, -76.2859, "America/New_York", "South", group=4),
+    new_city("tallahassee", "Tallahassee", 30.4383, -84.2807, "America/New_York", "South", group=4),
+    new_city("jacksonville", "Jacksonville", 30.3322, -81.6557, "America/New_York", "South", group=4),
+    new_city("buffalo", "Buffalo", 42.8864, -78.8784, "America/New_York", "Northeast", group=4),
+    new_city("rochester", "Rochester", 43.1566, -77.6088, "America/New_York", "Northeast", group=4),
+    new_city("syracuse", "Syracuse", 43.0481, -76.1474, "America/New_York", "Northeast", group=4),
+    new_city("albany", "Albany", 42.6526, -73.7562, "America/New_York", "Northeast", group=4),
+    new_city("hartford", "Hartford", 41.7658, -72.6734, "America/New_York", "Northeast", group=4),
+    new_city("providence", "Providence", 41.824, -71.4128, "America/New_York", "Northeast", group=4, radius=30),
+    new_city("portland-me", "Portland, ME", 43.6591, -70.2568, "America/New_York", "Northeast", group=4),
+    new_city("burlington", "Burlington", 44.4759, -73.2121, "America/New_York", "Northeast", group=4),
+]
+
+# Providence has its own list, so Boston's circle leaves Rhode Island to it. (Foxborough and Mansfield stay in both.)
+BOSTON["sources"][-1]["skip_states"] = ["RI"]
+
 # Where the first eleven sit in the app's city picker, and their centers.
 for city, area, center in [
     (LOS_ANGELES, "West Coast", (34.0522, -118.2437)), (BAY_AREA, "West Coast", (37.7749, -122.4194)),
@@ -672,7 +727,7 @@ for city, area, center in [
     city.setdefault("area", area)
     city.setdefault("center", center)
 
-CITIES = [LOS_ANGELES, BAY_AREA, SAN_DIEGO, SEATTLE, PORTLAND, LAS_VEGAS, DENVER, AUSTIN, PHOENIX, DETROIT, NEW_YORK] + NEW_CITIES
+CITIES = [LOS_ANGELES, BAY_AREA, SAN_DIEGO, SEATTLE, PORTLAND, LAS_VEGAS, DENVER, AUSTIN, PHOENIX, DETROIT, NEW_YORK] + NEW_CITIES + SMALL_CITIES
 
 
 # ---------- Venues found through Bandsintown and Songkick (batches 1 and 2, Dec 2026) ----------
@@ -798,8 +853,6 @@ FOUND_VENUES = {
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["hap-hap-lounge-2nva"], "venue": "hap-hap-lounge"}, {"name": "Hap Hap Lounge", "neighborhood": "Boise", "address": "722 West Broad Street Second Floor, Boise, Idaho 83702", "url": "https://dice.fm/venue/hap-hap-lounge-2nva"}),
     ],
     "phoenix": [
-        ({'adapter': 'hotel_congress', 'url': 'https://hotelcongress.com/calendar/', 'venue': 'club-congress', 'category': 'music', 'rooms': {'club-congress': 'club-congress', 'the-century-room': ['century-room', {'name': 'The Century Room', 'neighborhood': 'Downtown Tucson', 'address': '311 E Congress St, Tucson, AZ 85701', 'url': 'https://hotelcongress.com/venues/centuryroom'}], 'plaza-stage': ['hotel-congress-plaza', {'name': 'Hotel Congress Plaza Stage', 'neighborhood': 'Downtown Tucson', 'address': '311 E Congress St, Tucson, AZ 85701', 'url': 'https://hotelcongress.com'}]}, 'title_categories': [['storytelling', 'theater']]}, {'name': 'Club Congress', 'neighborhood': 'Downtown Tucson', 'address': '311 E Congress St, Tucson, AZ 85701', 'url': 'https://hotelcongress.com'}),
-        ({'adapter': 'tickettailor_box_office', 'url': 'https://www.tickettailor.com/events/groundworkstucson', 'venue': 'groundworks-tucson', 'category': 'music'}, {'name': 'Groundworks', 'neighborhood': 'Tucson', 'address': '2919 E Grant Rd, Tucson, AZ 85716', 'url': 'https://www.groundworkstucson.com'}),
         ({'adapter': 'squarespace_events', 'url': 'https://yuccatap.com/events', 'venue': 'yucca-tap-room', 'category': 'music', 'skip': 'open mic|networking|flea swap'}, {'name': 'Yucca Tap Room', 'neighborhood': 'Tempe', 'address': '29 W Southern Ave, Tempe, AZ 85282', 'url': 'https://yuccatap.com/'}),
         ({"adapter": "live_nation", "url": "https://www.tempeimprov.com/", "venue": "tempe-improv", "category": "comedy"}, {"name": "Tempe Improv", "neighborhood": "Tempe", "address": "930 E University Dr, Tempe, AZ 85281", "url": "https://www.tempeimprov.com/"}),
         ({"adapter": "nightjar_cinema", "url": "https://phoenix.standuplive.com/calendar", "venue": "stand-up-live-phoenix", "category": "comedy"}, {"name": "Stand Up Live", "neighborhood": "Downtown", "address": "50 W Jefferson St, Phoenix, AZ 85003", "url": "https://phoenix.standuplive.com/"}),
@@ -940,7 +993,6 @@ FOUND_VENUES = {
         ({'adapter': 'event_pages', 'label': 'brattle theatre coming soon', 'url': 'https://brattlefilm.org/coming-soon/', 'link': 'https://brattlefilm.org/movies/[^\\"/]+/', 'local_time': True, 'venue': 'brattle-theatre', 'category': 'film', 'trim': '\\s+-\\s+\\d{1,2}/\\d{1,2}/\\d{2}\\s+@.*$', 'limit': 80}, {'name': 'Brattle Theatre', 'neighborhood': 'Harvard Square', 'address': '40 Brattle St, Cambridge, MA 02138', 'url': 'https://brattlefilm.org/'}),
         ({'adapter': 'plough_calendar', 'url': 'https://calendar.ploughandstars.com/events/calendar', 'venue': 'plough-and-stars', 'category': 'music', 'skip': 'trivia|philosophy night|^christmas eve$|^merry christmas|^happy new year|^closed'}, {'name': 'The Plough and Stars', 'neighborhood': 'Central Square', 'address': '912 Massachusetts Ave, Cambridge, MA 02139', 'url': 'https://www.ploughandstars.com'}),
         ({'adapter': 'webflow_shows', 'url': 'https://www.taffetamusic.com/shows', 'venue': 'taffeta-music-hall', 'card': 'ec-col-item', 'title': 'title', 'category': 'music', 'skip': '^candlelight'}, {'name': 'Taffeta Music Hall', 'neighborhood': 'Lowell', 'address': '122 Western Ave, Lowell, MA 01851', 'url': 'https://www.taffetamusic.com'}),
-        ({'adapter': 'odeum_events', 'url': 'https://www.greenwichodeum.com/', 'venue': 'greenwich-odeum', 'category': 'music', 'title_categories': [['classic films|wonderful life', 'film'], ['christopher titus|poundstone|hofstetter|italian bred', 'comedy']]}, {'name': 'Greenwich Odeum', 'neighborhood': 'East Greenwich', 'address': '59 Main St, East Greenwich, RI 02818', 'url': 'https://www.greenwichodeum.com'}),
         ({'adapter': 'tribe_events', 'url': 'https://www.therockwell.org', 'venue': 'the-rockwell', 'name': 'The Rockwell', 'skip': 'class|workshop|intensive', 'category_map': [['standup|comedy', 'comedy'], ['theater|staged reading|dance|circus', 'theater'], ['music|cabaret|drag', 'music']]}, {'name': 'The Rockwell', 'neighborhood': 'Davis Square, Somerville', 'address': '255 Elm St, Somerville, MA 02144', 'url': 'https://www.therockwell.org/'}),
         ({'adapter': 'seatengine_storefront', 'url': 'https://www.thecomedystudio.com', 'venue': 'the-comedy-studio', 'category': 'comedy', 'skip': 'open[- ]?mic'}, {'name': 'The Comedy Studio', 'neighborhood': 'Harvard Square, Cambridge', 'address': '5 John F. Kennedy St, Cambridge, MA 02138', 'url': 'https://www.thecomedystudio.com/'}),
         ({'adapter': 'passim', 'url': 'https://www.passim.org/live-music/', 'venue': 'club-passim', 'venue_code': 'a0T6A000000zOSEUA2', 'category': 'music'}, {'name': 'Club Passim', 'neighborhood': 'Harvard Square, Cambridge', 'address': '47 Palmer St, Cambridge, MA 02138', 'url': 'https://www.passim.org/'}),
@@ -950,10 +1002,8 @@ FOUND_VENUES = {
         ({"adapter": "museum_cards", "label": "mit list exhibitions", "url": "https://listart.mit.edu/exhibitions", "venue": "mit-list-visual-arts-center", "card": "href=\"/exhibitions/", "kind": "exhibition"}, {"name": "MIT List Visual Arts Center", "neighborhood": "Cambridge", "address": "20 Ames St, Cambridge, MA 02142", "url": "https://listart.mit.edu/"}),
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["underbones-92dq6"], "venue": "underbones"}, {"name": "Underbones", "neighborhood": "Somerville", "address": "55 Chester Street, Somerville, Massachusetts 02144", "url": "https://dice.fm/venue/underbones-92dq6"}),
         ({"adapter": "dice_venues", "label": "dice.fm venue", "url": "https://dice.fm/venue/", "venues": ["deep-cuts-nd6q"], "venue": "deep-cuts"}, {"name": "Deep Cuts", "neighborhood": "Medford", "address": "21 Main Street, Medford, Massachusetts 02155", "url": "https://dice.fm/venue/deep-cuts-nd6q"}),
-        ({"adapter": "squarespace_events", "url": "https://as220.org/calendar", "venue": "as220"}, {"name": "AS220", "neighborhood": "Providence", "address": "95 Mathewson St, Providence, RI 02903", "url": "https://as220.org/"}),
         ({"adapter": "squarespace_events", "url": "https://www.thewordbarn.com/events", "venue": "the-word-barn"}, {"name": "The Word Barn", "neighborhood": "Exeter, NH", "address": "66 Newfields Rd, Exeter, NH 03833", "url": "https://www.thewordbarn.com/"}),
         ({"adapter": "rockhouse", "url": "https://spirecenter.org/events/", "venue": "spire-center"}, {"name": "Spire Center for Performing Arts", "neighborhood": "Plymouth", "address": "25 1/2 Court St, Plymouth, MA 02360", "url": "https://spirecenter.org/"}),
-        ({"adapter": "rockhouse", "url": "https://themetri.com/events/", "venue": "the-met-pawtucket"}, {"name": "The Met", "neighborhood": "Pawtucket", "address": "1005 Main St, Pawtucket, RI 02860", "url": "https://themetri.com/"}),
         ({"adapter": "ical_feed", "url": "https://awsapi.citywinery.com/feeds/Boston/events.ics", "venue": "city-winery-boston", "label": "city winery", "skip": "winery tour|wine tasting|wine class|blending|brunch|private"}, {"name": "City Winery Boston", "neighborhood": "West End", "address": "80 Beverly St, Boston, MA 02114", "url": "https://citywinery.com/boston"}),
     ],
     "charlotte": [
@@ -1317,6 +1367,15 @@ FOUND_VENUES = {
         ({"adapter": "museum_cards", "label": "phillips collection", "url": "https://www.phillipscollection.org/events", "venue": "the-phillips-collection", "card": "class=\"card flex-layout__item"}, {"name": "The Phillips Collection", "neighborhood": "Dupont Circle", "address": "1600 21st St NW, Washington, DC 20009", "url": "https://www.phillipscollection.org/"}),
         ({"adapter": "webflow_shows", "url": "https://www.pieshopdc.com/shows", "venue": "pie-shop", "card": "uui-layout88_item w-dyn-item", "title": "uui-heading-xxsmall-2"}, {"name": "Pie Shop", "neighborhood": "H Street", "address": "1339 H St NE, Washington, DC 20002", "url": "https://www.pieshopdc.com/"}),
         ({"adapter": "live_nation", "url": "https://www.tigresdelanoche.com/calendar", "venue": "tigres-de-la-noche"}, {"name": "Tigres de la Noche", "neighborhood": "Union Market", "address": "405 Morse St NE, Washington, DC 20002", "url": "https://www.tigresdelanoche.com/"}),
+    ],
+    "tucson": [
+        ({'adapter': 'hotel_congress', 'url': 'https://hotelcongress.com/calendar/', 'venue': 'club-congress', 'category': 'music', 'rooms': {'club-congress': 'club-congress', 'the-century-room': ['century-room', {'name': 'The Century Room', 'neighborhood': 'Downtown Tucson', 'address': '311 E Congress St, Tucson, AZ 85701', 'url': 'https://hotelcongress.com/venues/centuryroom'}], 'plaza-stage': ['hotel-congress-plaza', {'name': 'Hotel Congress Plaza Stage', 'neighborhood': 'Downtown Tucson', 'address': '311 E Congress St, Tucson, AZ 85701', 'url': 'https://hotelcongress.com'}]}, 'title_categories': [['storytelling', 'theater']]}, {'name': 'Club Congress', 'neighborhood': 'Downtown Tucson', 'address': '311 E Congress St, Tucson, AZ 85701', 'url': 'https://hotelcongress.com'}),
+        ({'adapter': 'tickettailor_box_office', 'url': 'https://www.tickettailor.com/events/groundworkstucson', 'venue': 'groundworks-tucson', 'category': 'music'}, {'name': 'Groundworks', 'neighborhood': 'Tucson', 'address': '2919 E Grant Rd, Tucson, AZ 85716', 'url': 'https://www.groundworkstucson.com'}),
+    ],
+    "providence": [
+        ({'adapter': 'odeum_events', 'url': 'https://www.greenwichodeum.com/', 'venue': 'greenwich-odeum', 'category': 'music', 'title_categories': [['classic films|wonderful life', 'film'], ['christopher titus|poundstone|hofstetter|italian bred', 'comedy']]}, {'name': 'Greenwich Odeum', 'neighborhood': 'East Greenwich', 'address': '59 Main St, East Greenwich, RI 02818', 'url': 'https://www.greenwichodeum.com'}),
+        ({"adapter": "squarespace_events", "url": "https://as220.org/calendar", "venue": "as220"}, {"name": "AS220", "neighborhood": "Providence", "address": "95 Mathewson St, Providence, RI 02903", "url": "https://as220.org/"}),
+        ({"adapter": "rockhouse", "url": "https://themetri.com/events/", "venue": "the-met-pawtucket"}, {"name": "The Met", "neighborhood": "Pawtucket", "address": "1005 Main St, Pawtucket, RI 02860", "url": "https://themetri.com/"}),
     ],
 }
 for city in CITIES:

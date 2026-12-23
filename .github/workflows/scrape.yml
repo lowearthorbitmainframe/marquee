@@ -12,6 +12,7 @@ permissions:
 concurrency:
   group: listings
   cancel-in-progress: false
+  queue: max  # wait in line; by default a newer refresh would cancel one already waiting
 
 jobs:
   scrape:
