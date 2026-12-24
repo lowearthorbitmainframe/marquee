@@ -6,8 +6,8 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: macos-15
-    timeout-minutes: 15
+    runs-on: macos-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - run: |
