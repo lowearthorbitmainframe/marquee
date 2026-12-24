@@ -212,7 +212,7 @@ class Helpers(unittest.TestCase):
 
     def test_fever_front_page_stands_in_for_a_missing_category(self):
         """A city without a stand-up page gets Fever's front page, whose concerts were filed as comedy."""
-        front = '<title>Events &amp; Things to do in Mobile | Fever</title>' + "".join('data-plan-id="%d"' % n for n in (1, 2, 3))
+        front = '<title>Events in Mobile &amp; Things to do - Fever | Fever</title>' + "".join('data-plan-id="%d"' % n for n in (1, 2, 3))
         pages = {"candlelight": '<title>Candlelight</title>data-plan-id="1"', "stand-up": front, "theater-play": front}
 
         def fetch(url):
@@ -227,6 +227,18 @@ class Helpers(unittest.TestCase):
             events = adapters.fever_city({"city": "mobile"}, fetch, date(2027, 1, 1))
         self.assertEqual([(e["title"], e["category"]) for e in events],
                          [("Candlelight: ABBA", "music"), ("The Jury Experience", "theater")])
+
+    def test_weekly_showtimes(self):
+        """A run's weekday pattern becomes one show per matching day."""
+        shows = adapters.weekly_showtimes(date(2027, 1, 14), date(2027, 1, 17), "Thur. -Sat. 7:30 pm, Sun 3pm")
+        self.assertEqual([s.strftime("%m-%d %H:%M") for s in shows], ["01-14 19:30", "01-15 19:30", "01-16 19:30", "01-17 15:00"])
+
+    def test_koger_calendar(self):
+        page = ('<div class="calendar__day calendar__day--noevent"><div class="calendar__day__num">15</div></div>'
+                '<div class="calendar__day"  aria-description="Saturday, January 16"><div class="calendar__day__num">16</div>'
+                '<a name="x" href="https://example.com/a/">A<span>2:00 pm</span></a><a href="https://example.com/a/">A<span>7:30 pm</span></a></div>')
+        events = adapters.koger_calendar({"url": "https://example.com/", "venue": "k", "months": 1}, lambda url: page, date(2027, 1, 1))
+        self.assertEqual([str(e["start"]) for e in events], ["2027-01-16 14:00:00", "2027-01-16 19:30:00"])
 
     def test_capri_captions(self):
         """A run plays only on its listed weekdays; single dates are evening shows."""

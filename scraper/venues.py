@@ -1383,7 +1383,27 @@ FOUND_VENUES = {
         ({"adapter": "squarespace_events", "url": "https://as220.org/calendar", "venue": "as220"}, {"name": "AS220", "neighborhood": "Providence", "address": "95 Mathewson St, Providence, RI 02903", "url": "https://as220.org/"}),
         ({"adapter": "rockhouse", "url": "https://themetri.com/events/", "venue": "the-met-pawtucket"}, {"name": "The Met", "neighborhood": "Pawtucket", "address": "1005 Main St, Pawtucket, RI 02860", "url": "https://themetri.com/"}),
     ],
+    "columbia": [
+        ({"adapter": "performance_lines", "url": "https://trustus.org/shows/", "link": r"https://trustus\.org/event/[a-z0-9-]+/", "venue": "trustus-theatre", "category": "theater", "fill_only": True}, {"name": "Trustus Theatre", "neighborhood": "The Vista", "address": "520 Lady St, Columbia, SC 29201", "url": "https://trustus.org/"}),
+        ({"adapter": "koger_calendar", "url": "https://www.kogercenterforthearts.com/calendar/", "venue": "koger-center-for-the-arts", "fill_only": True, "skip": r"\bseason$|exhibition|exhibit\b|market$|^beyond seeing", "category": "music", "title_categories": [["ballet|dance|the musical|musical$|opera|don giovanni|mamma mia|the wiz|jersey boys|hadestown|shucked|bluey|legally blonde|off the wall", "theater"], ["heather mcmahan|gary owen|comedy", "comedy"]]}, {"name": "Koger Center for the Arts", "neighborhood": "Downtown Columbia", "address": "1051 Greene St, Columbia, SC 29201", "url": "https://www.kogercenterforthearts.com/"}),
+    ],
+    "tulsa": [
+        ({"adapter": "loony_bin", "url": "https://tulsa.loonybincomedy.com/", "venue": "loony-bin-tulsa", "category": "comedy", "skip": "open mic|closed"}, {"name": "The Loony Bin", "neighborhood": "South Tulsa", "address": "6808 S Memorial Dr, Ste 234, Tulsa, OK 74133", "url": "https://tulsa.loonybincomedy.com/"}),
+        ({"adapter": "greek", "url": "https://bricktowntulsa.com/events", "venue": "bricktown-comedy-club-tulsa", "category": "comedy", "fill_only": True, "skip": "open mic|closed|trivia"}, {"name": "Bricktown Comedy Club Tulsa", "neighborhood": "Midtown Tulsa", "address": "5982 S Yale Ave, Tulsa, OK 74135", "url": "https://bricktowntulsa.com/"}),
+    ],
+    "greenville": [
+        ({"adapter": "rockhouse", "url": "https://radioroomgreenville.com/events/", "venue": "radio-room", "category": "music", "fill_only": True, "skip": "^karaoke$|^trivia|watch party|midnight release", "title_categories": [["dance party|blade rave|i love r&b|girls on aux", "party"]]}, {"name": "Radio Room", "neighborhood": "Poinsett Highway", "address": "110 Poinsett Hwy, Greenville, SC 29609", "url": "https://radioroomgreenville.com/"}),
+        ({"adapter": "centre_stage", "url": "https://centrestage.org/events/", "venue": "centre-stage-greenville", "category": "theater"}, {"name": "Centre Stage", "neighborhood": "Downtown Greenville", "address": "501 River St, Greenville, SC 29601", "url": "https://centrestage.org/"}),
+    ],
+    "lexington": [
+        ({"adapter": "greek", "url": "https://www.comedyoffbroadway.com/events", "venue": "comedy-off-broadway", "category": "comedy", "skip": "open mic|closed"}, {"name": "Comedy Off Broadway", "neighborhood": "Lexington Green", "address": "161 Lexington Green Cir, Ste C4, Lexington, KY 40503", "url": "https://www.comedyoffbroadway.com/"}),
+    ],
+    "colorado-springs": [
+        ({"adapter": "greek", "url": "https://www.looneescc.com/events", "venue": "loonees-comedy-corner", "category": "comedy", "skip": "open mic|closed"}, {"name": "Loonees Comedy Corner", "neighborhood": "East Colorado Springs", "address": "1305 N Academy Blvd, Colorado Springs, CO 80909", "url": "https://www.looneescc.com/"}),
+        ({"adapter": "opendate_site", "url": "https://www.lulusmusic.co/shows", "venue": "lulus-downtown", "category": "music", "skip": "art club"}, {"name": "Lulu's Downtown", "neighborhood": "Downtown Colorado Springs", "address": "32 S Tejon St, Colorado Springs, CO 80903", "url": "https://www.lulusmusic.co/"}),
+    ],
     "montgomery": [
+        ({"adapter": "tnew", "url": "https://tickets.asf.net", "venue": "alabama-shakespeare-festival", "category": "theater", "skip": r"\btour$|\bclass$|\bacting$|day of play|young performers"}, {"name": "Alabama Shakespeare Festival", "neighborhood": "East Montgomery", "address": "1 Festival Dr, Montgomery, AL 36117", "url": "https://asf.net/"}),
         ({"adapter": "capri_captions", "url": "https://www.capritheatre.org/", "venue": "capri-theatre", "category": "film", "uncaps": True, "skip": "diabetes", "trim": "^residence group, inc. presents ", "title_categories": [["adam ezra|electric blue yonder", "music"]]}, {"name": "Capri Theatre", "neighborhood": "Cloverdale", "address": "1045 E Fairview Ave, Montgomery, AL 36106", "url": "https://www.capritheatre.org/"}),
     ],
     "wichita": [
