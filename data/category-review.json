@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-24T06:33:50+00:00",
- "corrected": 5680,
+ "generatedAt": "2026-12-24T09:16:05+00:00",
+ "corrected": 5621,
  "questions": [
   {
    "key": "lizardloungepoetryjamblakenewmangroup",
@@ -101,7 +101,7 @@
    "suggested": "comedy",
    "listedAs": {
     "comedy": 1,
-    "music": 38
+    "music": 39
    },
    "shows": [
     {
@@ -129,7 +129,7 @@
      "url": "https://feverup.com/m/719362"
     }
    ],
-   "count": 148
+   "count": 156
   },
   {
    "key": "dakhabrakha",
@@ -211,6 +211,23 @@
    "count": 1
   },
   {
+   "key": "storyslamdayton",
+   "name": "Story Slam Dayton",
+   "suggested": null,
+   "listedAs": {},
+   "shows": [
+    {
+     "city": "Cincinnati",
+     "venue": "The Brightside",
+     "title": "Story Slam Dayton",
+     "start": "2027-01-27T19:00:00-05:00",
+     "category": "other",
+     "url": "https://www.thebrightsidedayton.com/events/story-slam-dayton-21"
+    }
+   ],
+   "count": 1
+  },
+  {
    "key": "shaynesmith",
    "name": "Shayne Smith",
    "suggested": null,
@@ -276,7 +293,7 @@
    "listedAs": {},
    "shows": [
     {
-     "city": "Boston",
+     "city": "Providence",
      "venue": "Fete Music Hall",
      "title": "Stripped to the 90s",
      "start": "2027-01-30T20:00:00-05:00",
@@ -287,20 +304,12 @@
      "city": "Providence",
      "venue": "Fete Music Hall",
      "title": "Stripped to the 90s",
-     "start": "2027-01-30T20:00:00-05:00",
-     "category": "other",
-     "url": "https://www.ticketweb.com/event/stripped-to-the-90s-fete-music-hall-tickets/14430804"
-    },
-    {
-     "city": "Boston",
-     "venue": "Fete Music Hall",
-     "title": "Stripped to the 90s",
      "start": "2027-03-20T20:00:00-04:00",
      "category": "other",
      "url": "https://www.ticketweb.com/event/stripped-to-the-90s-fete-music-hall-tickets/15078413"
     }
    ],
-   "count": 4
+   "count": 2
   },
   {
    "key": "williamshakespearesromeojulietfilminconcert",
