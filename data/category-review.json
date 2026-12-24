@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-24T16:44:13+00:00",
- "corrected": 5644,
+ "generatedAt": "2026-12-24T21:02:01+00:00",
+ "corrected": 5633,
  "questions": [
   {
    "key": "christmashangover",
@@ -241,6 +241,26 @@
      "start": "2027-01-23T14:00:00-06:00",
      "category": "other",
      "url": "https://www.ardenland.net/shows/tabithabrownaheartfullofwishes"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "anastasia",
+   "name": "Anastasia",
+   "suggested": "theater",
+   "listedAs": {
+    "music": 1,
+    "theater": 2
+   },
+   "shows": [
+    {
+     "city": "Baltimore",
+     "venue": "Le Mondo",
+     "title": "Anastasia (RVA) + Deathreefer (HVA) + Born of Plagues + Lowlifer (AVA)",
+     "start": "2027-01-24T19:00:00-05:00",
+     "category": "music",
+     "url": "https://lemondo.org/events/music-anastasia-rva-deathreefer-hva-born-of-plagues-lowlifer-ava"
     }
    ],
    "count": 1
