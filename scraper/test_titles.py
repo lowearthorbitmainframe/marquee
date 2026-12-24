@@ -242,6 +242,15 @@ class Helpers(unittest.TestCase):
                                             pages.__getitem__, date(2027, 1, 1))
         self.assertEqual([(e["title"], str(e["start"])) for e in events], [("A - B", "2027-01-13 19:30:00")])
 
+    def test_regex_cards(self):
+        """Cards are read by the source's regexes; one in no wanted room is left out."""
+        page = ('<article class="a"><h1>One</h1><time>Fri, Jan 15 AT 8 PM</time></article>'
+                '<article class="b"><h1>Two</h1><time>Sat, Jan 16 AT 7:30 PM</time></article>')
+        events = adapters.regex_cards({"url": "https://example.com/", "card": "<article", "title": "<h1>(.*?)</h1>",
+                                       "date": "<time>([^<]+?) AT", "time": r"AT (\d[^<]*M)", "rooms": [['class="b"', "b"]]},
+                                      lambda url: page, date(2027, 1, 1))
+        self.assertEqual([(e["venue"], e["title"], str(e["start"])) for e in events], [("b", "Two", "2027-01-16 19:30:00")])
+
     def test_koger_calendar(self):
         page = ('<div class="calendar__day calendar__day--noevent"><div class="calendar__day__num">15</div></div>'
                 '<div class="calendar__day"  aria-description="Saturday, January 16"><div class="calendar__day__num">16</div>'
