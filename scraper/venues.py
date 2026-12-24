@@ -1383,6 +1383,40 @@ FOUND_VENUES = {
         ({"adapter": "squarespace_events", "url": "https://as220.org/calendar", "venue": "as220"}, {"name": "AS220", "neighborhood": "Providence", "address": "95 Mathewson St, Providence, RI 02903", "url": "https://as220.org/"}),
         ({"adapter": "rockhouse", "url": "https://themetri.com/events/", "venue": "the-met-pawtucket"}, {"name": "The Met", "neighborhood": "Pawtucket", "address": "1005 Main St, Pawtucket, RI 02860", "url": "https://themetri.com/"}),
     ],
+    "montgomery": [
+        ({"adapter": "capri_captions", "url": "https://www.capritheatre.org/", "venue": "capri-theatre", "category": "film", "uncaps": True, "skip": "diabetes", "trim": "^residence group, inc. presents ", "title_categories": [["adam ezra|electric blue yonder", "music"]]}, {"name": "Capri Theatre", "neighborhood": "Cloverdale", "address": "1045 E Fairview Ave, Montgomery, AL 36106", "url": "https://www.capritheatre.org/"}),
+    ],
+    "wichita": [
+        ({"adapter": "loony_bin", "url": "https://wichita.loonybincomedy.com/", "venue": "loony-bin-wichita", "category": "comedy", "skip": "open mic|closed"}, {"name": "The Loony Bin", "neighborhood": "West Wichita", "address": "8406 W Central Ave, Wichita, KS 67212", "url": "https://wichita.loonybincomedy.com/"}),
+        ({"adapter": "heading_cards", "url": "https://wichitaorpheum.com/events/film", "card": '<article class="event_card', "heading": "h2", "drop": '<span class="tag">.*?</span>', "venue": "wichita-orpheum-theatre", "label": "orpheum-films", "category": "film"}, {"name": "Wichita Orpheum Theatre", "neighborhood": "Downtown Wichita", "address": "200 N Broadway, Wichita, KS 67202", "url": "https://wichitaorpheum.com/"}),
+    ],
+    "savannah": [
+        ({"adapter": "victory_north", "url": "https://www.victorynorthsavannah.com/lineup-upcoming-shows", "venue": "victory-north", "fill_only": True, "skip": "candlelight|bingo", "title_categories": [["hofstetter|shuler king", "comedy"], ["steel magnolias", "theater"]]}, {"name": "Victory North", "neighborhood": "Starland District", "address": "2603 Whitaker St, Savannah, GA 31401", "url": "https://www.victorynorthsavannah.com/"}),
+        ({"adapter": "onstage_savannah", "url": "https://www.onstagesavannah.com/calendar", "label": "onstage-savannah", "fill_only": True, "skip": r"improv jam|\bjr\b|open mic|audition|\bclass(es)?\b|workshop|trivia|karaoke|candlelight",
+          "venue_map": {"johnny-mercer-theater": "savannah-civic-center-johnny-mercer-theatre", "johnny-mercer-theatre": "savannah-civic-center-johnny-mercer-theatre"}}, None),
+    ],
+    "little-rock": [
+        ({"adapter": "loony_bin", "url": "https://lr.loonybincomedy.com/", "venue": "loony-bin-little-rock", "category": "comedy", "skip": "open mic|closed"}, {"name": "The Loony Bin", "neighborhood": "West Little Rock", "address": "10301 N Rodney Parham Rd, Little Rock, AR 72227", "url": "https://lr.loonybincomedy.com/"}),
+        ({"adapter": "tickera_posts", "url": "https://www.revroom.com", "venue": "rev-room", "category": "music", "uncaps": True, "skip": "karaoke|open mic|trivia", "title_categories": [["dubstep|k-?pop night|new queers eve|yellow brick road", "party"]]}, {"name": "Rev Room", "neighborhood": "River Market", "address": "300 President Clinton Ave, Little Rock, AR 72201", "url": "https://www.revroom.com/"}),
+    ],
+    "jackson": [
+        ({"adapter": "squarespace_events", "url": "https://www.ardenland.net/", "label": "ardenland", "fill_only": True, "skip": "food festival", "trim": r"^sold out \| |\s*\| jackson$",
+          "title_categories": [["sleeping beauty|swan lake|shen yun|nutcracker", "theater"], ["brookzz|comedy", "comedy"], ["tabitha brown", "other"]],
+          "places": {
+              "duling": ["duling-hall", {"name": "Duling Hall", "address": "622 Duling Ave, Jackson, MS 39216"}],
+              "thalia": ["thalia-mara-hall", {"name": "Thalia Mara Hall", "address": "255 E Pascagoula St, Jackson, MS 39201"}],
+              "belhaven": ["belhaven-university-center-for-the-arts", {"name": "Belhaven University Center for the Arts", "address": "835 Riverside Dr, Jackson, MS 39202"}],
+              "st\\.? james": ["st-james-episcopal-church", {"name": "St. James Episcopal Church", "address": "3921 Oak Ridge Dr, Jackson, MS 39216"}],
+              "cathead": ["cathead-distillery", {"name": "Cathead Distillery", "address": "422 S Farish St, Jackson, MS 39201"}],
+          }}, None),
+    ],
+    "baton-rouge": [
+        ({"adapter": "squarespace_events", "url": "https://manshiptheatre.org/comingsoon", "venue": "manship-theatre", "skip": "summer (camp|intensive)",
+          "category_map": [["film", "film"], ["theatre|dance", "theater"], ["comedy", "comedy"], ["music", "music"]],
+          "trim": r"\s*\u2022 shows at the studio|\s*\$5 movie( featuring.*)?$",
+          "places": {"manship|hartley": ["manship-theatre", None]}},
+         {"name": "Manship Theatre", "neighborhood": "Downtown Baton Rouge", "address": "100 Lafayette St, Baton Rouge, LA 70801", "url": "https://manshiptheatre.org/"}),
+    ],
     "anchorage": [
         ({"adapter": "centertix", "url": "https://centertix.com/events", "label": "centertix", "fill_only": True,
           "storytelling": "the moth|arctic entries", "title_categories": [["little engine|arctic entries", "theater"]],
@@ -1398,6 +1432,7 @@ FOUND_VENUES = {
          {"name": "Bear Tooth Theatre", "neighborhood": "Spenard", "address": "1230 W 27th Ave, Anchorage, AK 99503", "url": "https://beartooththeatre.filmbot.com/"}),
     ],
     "flagstaff": [
+        ({"adapter": "tribe_events", "url": "https://coconinoarts.org", "venue": "coconino-center-for-the-arts", "label": "coconino-arts", "category": "music", "places": {"coconino center": ["coconino-center-for-the-arts", None]}, "skip": "introduction to|workshop|documentation|class|camp|member", "trim": "^greenhouse productions presents: "}, {"name": "Coconino Center for the Arts", "neighborhood": "Flagstaff", "address": "2300 N Fort Valley Rd, Flagstaff, AZ 86001", "url": "https://coconinoarts.org/"}),
         ({"adapter": "performance_calendar", "url": "https://theatrikos.com/events/", "zone": "America/Phoenix", "venue": "theatrikos", "category": "theater"}, {"name": "Theatrikos Theatre Company", "neighborhood": "Downtown Flagstaff", "address": "11 W Cherry Ave, Flagstaff, AZ 86001", "url": "https://theatrikos.com/"}),
         ({"adapter": "tribe_events", "url": "https://www.flagstaffsymphony.org", "venue": "nau-ardrey-memorial-auditorium", "category": "music"}, {"name": "Ardrey Memorial Auditorium", "neighborhood": "Northern Arizona University", "address": "1115 S Knoles Dr, Flagstaff, AZ 86011", "url": "https://www.flagstaffsymphony.org/"}),
     ],
@@ -1420,6 +1455,12 @@ FOUND_VENUES = {
         ({"adapter": "tribe_events", "url": "https://villageidiotmaumee.com", "venue": "village-idiot-maumee", "category": "music", "pages": 6, "skip": r"open mic|^tb[ad]$|^house band$|\?\s*$|private|closed|day ?drinkers|customer appreciation|trivia"}, {"name": "The Village Idiot", "neighborhood": "Maumee", "address": "309 Conant St, Maumee, OH 43537", "url": "https://villageidiotmaumee.com/"}),
     ],
     "tallahassee": [
+        ({"adapter": "opening_nights", "url": "https://www.openingnights.fsu.edu/events", "label": "opening-nights", "fill_only": True, "skip": r"film & presentation", "title_categories": [["4th witch|pirates of penzance|sedaris", "theater"], ["arcuri|arucuri", "comedy"]],
+          "places": {
+              "the moon": ["the-moon-fl", {"name": "The Moon - FL", "address": "1105 E Lafayette St, Tallahassee, FL 32301"}],
+              "ruby diamond": ["ruby-diamond-auditorium", {"name": "Ruby Diamond Auditorium", "address": "222 S Copeland St, Tallahassee, FL 32304"}],
+              "opperman": ["opperman-music-hall", {"name": "Opperman Music Hall", "neighborhood": "Florida State University", "address": "114 N Copeland St, Tallahassee, FL 32304"}],
+          }}, None),
         ({"adapter": "artsopolis", "url": "https://tallahasseearts.org/categories/music/", "label": "tallahassee-arts", "fill_only": True, "category": "music", "pages": 3,
           "more_urls": [["https://tallahasseearts.org/categories/theatre/", "theater"], ["https://tallahasseearts.org/categories/dance/", "theater"], ["https://tallahasseearts.org/categories/film/", "film"]],
           "skip": r"save the date|beginner|\bclass(es)?\b|workshop|audition|open mic|trivia", "title_categories": [["4th witch", "theater"], ["jeff arcuri", "comedy"]],
@@ -1482,6 +1523,8 @@ MERGED_VENUES = {
                  "the-theater-at-bill-graham-civic-auditorium": "bill-graham-civic-auditorium"},
     "denver": {"bluebird-theatre": "bluebird-theater"},
     "toledo": {"stranahan-theatre": "stranahan-theater"},
+    "savannah": {"victory-north-savannah": "victory-north"},
+    "baton-rouge": {"chelsea-s-live": "chelseas-live"},
     "detroit": {"the-detroit-masonic-temple": "masonic-temple-detroit"},
     "kansas-city": {"the-comedy-club-of-kansas-city": "comedy-club-of-kansas-city"},
     "las-vegas": {"mgm-grand": "mgm-grand-theater"},

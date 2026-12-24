@@ -228,6 +228,15 @@ class Helpers(unittest.TestCase):
         self.assertEqual([(e["title"], e["category"]) for e in events],
                          [("Candlelight: ABBA", "music"), ("The Jury Experience", "theater")])
 
+    def test_capri_captions(self):
+        """A run plays only on its listed weekdays; single dates are evening shows."""
+        page = ('<div class="image-caption"><p>NAZA<br>January 8-11</p><p>FRI-SAT-SUN: 4:00 &amp; 7:00</p></div>'
+                '<div class="image-caption"><p>VERTIGO<br>Wednesday, February 24 @ 6:30</p></div>')
+        events = adapters.capri_captions({"url": "https://example.com/", "venue": "capri"}, lambda url: page, date(2026, 12, 24))
+        self.assertEqual([e["start"].isoformat()[:16] for e in events],
+                         ["2027-01-08T16:00", "2027-01-08T19:00", "2027-01-09T16:00", "2027-01-09T19:00",
+                          "2027-01-10T16:00", "2027-01-10T19:00", "2027-02-24T18:30"])
+
 
 class Cities(unittest.TestCase):
     def test_city_lists_agree(self):
