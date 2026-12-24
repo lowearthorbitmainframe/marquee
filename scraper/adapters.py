@@ -3159,7 +3159,7 @@ def fever_city(source, fetch, today):
     data/fever-cache.json and read again after three days, so a daily run reads only new or
     stale shows. robots.txt allows these pages."""
     city = source["city"]
-    claimed = {}
+    claimed, concerts = {}, set()
     for slug, category in FEVER_CATEGORIES.items():
         try:
             page = fetch(f"https://feverup.com/en/{city}/{slug}")
@@ -3167,6 +3167,8 @@ def fever_city(source, fetch, today):
             continue
         for plan_id in re.findall(r'data-plan-id="(\d+)"', page):
             claimed.setdefault(plan_id, category)
+            if slug in ("candlelight", "the-jazz-room"):
+                concerts.add(plan_id)
         time.sleep(0.5)
     if not claimed:
         raise ValueError("no Fever category pages")
@@ -3177,7 +3179,9 @@ def fever_city(source, fetch, today):
     now = time.time()
     reads = 0
     events = []
-    for plan_id, category in list(claimed.items())[: source.get("max_plans", 80)]:
+    # Concerts first: a small city's other pages are mostly gift cards, which used up the reads.
+    ordered = sorted(claimed.items(), key=lambda plan: plan[0] not in concerts)
+    for plan_id, category in ordered[: source.get("max_plans", 80)]:
         entry = cache.get(plan_id)
         if (not entry or now - entry.get("read", 0) > 3 * 86400) and reads < source.get("max_reads", 30):
             time.sleep(1.2)
