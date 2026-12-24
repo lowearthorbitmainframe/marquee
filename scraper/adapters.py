@@ -3193,7 +3193,7 @@ def fever_city(source, fetch, today):
             continue
         plans = re.findall(r'data-plan-id="(\d+)"', page)
         # A city without a stand-up or theater page answers with its front page, which lists everything.
-        if re.search(r"<title>[^<]*Things to do in", page):
+        if re.search(r"<title>(?:[^<]*Things to do in|Events in [^<]*Things to do\b)", page):
             front_page.extend(plans)
             time.sleep(0.5)
             continue
@@ -3236,7 +3236,7 @@ def fever_city(source, fetch, today):
             continue
         if category is None and not (FEVER_SHOWS.search(entry.get("name") or "") or FEVER_COMEDY.search(entry.get("name") or "")):
             continue
-        kind = category or "theater"
+        kind = "music" if (entry.get("name") or "").startswith("Candlelight") else category or "theater"
         if kind == "theater" and FEVER_COMEDY.search(entry.get("name") or ""):
             kind = "comedy"
         horizon = today + timedelta(days=source.get("days", 90))
@@ -5420,4 +5420,117 @@ def gcal_link_calendar(source, fetch, today):
                 continue
             seen.add((title, start))
             events.append({"venue": source["venue"], "title": title, "start": start, "url": url})
+    return events
+
+
+def performance_lines(source, fetch, today):
+    """Trustus: each show's page spells out its performances ("Friday, January 15th – 7:30pm").
+    `link` is the regex for show pages on the listing at `url`."""
+    links = dict.fromkeys(re.findall(r'href="(%s)"' % source["link"], fetch(source["url"])))
+    events = []
+    for number, url in enumerate(list(links)[:source.get("limit", 20)]):
+        if number:
+            time.sleep(1)
+        try:
+            page = fetch(url)
+        except Exception:
+            continue
+        title = next((clean_text(html.unescape(item.get("name") or "")) for item in json_ld_events(page)), None)
+        text = clean_text(html.unescape(re.sub(r"<[^>]+>", " ", page)))
+        for day_text, clock in re.findall(
+                r"day,? ([A-Z][a-z]+ \d{1,2}(?:st|nd|rd|th)?(?:, \d{4})?)\s*[-–—@]\s*(\d{1,2}(?::\d{2})?\s*[ap]m)", text, re.I):
+            day = parse_month_day(day_text, today)
+            if title and day and day >= today:
+                events.append({"venue": source["venue"], "title": title,
+                               "start": combine(day, parse_clock(clock)), "url": url})
+    return events
+
+
+def koger_calendar(source, fetch, today):
+    """Koger Center: a month grid per page (?cal_month=1&cal_year=2027), each show named with its time."""
+    events = []
+    for ahead in range(source.get("months", 6)):
+        month = (today.replace(day=1) + timedelta(days=31 * ahead + 1)).replace(day=1)
+        if ahead:
+            time.sleep(1)
+        page = fetch("%s?cal_month=%d&cal_year=%d" % (source["url"], month.month, month.year))
+        for label, cell in re.findall(r'<div class="calendar__day"\s+aria-description="[A-Za-z]+, ([A-Za-z]+ \d+)">(.*?)(?=<div class="calendar__day[ "]|$)', page, re.S):
+            day = datetime.strptime("%s %d" % (label, month.year), "%B %d %Y").date()
+            for link, title, clock in re.findall(r'href="([^"]+)">([^<]+)<span>([^<]*)</span>', cell):
+                if day >= today:
+                    events.append({"venue": source["venue"], "title": clean_text(html.unescape(title)),
+                                   "start": combine(day, parse_clock(clock)), "url": link})
+    return events
+
+
+WEEKDAYS = {"mon": 0, "tue": 1, "wed": 2, "thu": 3, "fri": 4, "sat": 5, "sun": 6}
+
+
+def weekly_showtimes(first, last, text):
+    """Every performance from `first` to `last` for a pattern like "Thur.-Sat. 7:30 pm, Sun 3pm"."""
+    shows = []
+    name = r"(mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?"
+    for start, end, clock in re.findall(name + r"(?:\s*[-–]\s*" + name + r")?\s*(?:at\s*)?(\d{1,2}(?::\d{2})?\s*[ap]m)", text, re.I):
+        low, high = WEEKDAYS[start.lower()], WEEKDAYS[(end or start).lower()]
+        day = first
+        while day <= last:
+            if low <= day.weekday() <= high:
+                shows.append(combine(day, parse_clock(clock)))
+            day += timedelta(days=1)
+    return sorted(set(shows))
+
+
+def centre_stage(source, fetch, today):
+    """Centre Stage (Greenville): each show's page gives its run ("January 14-17, 2027") and its
+    weekly showtimes ("Thur. -Sat. 7:30 pm, Sun 3pm"). A show without both is left out."""
+    links = dict.fromkeys(re.findall(r'<h2[^>]*><a href="(https://centrestage\.org/events/[a-z0-9-]+/)"', fetch(source["url"])))
+    events = []
+    for number, url in enumerate(list(links)[:source.get("limit", 15)]):
+        if number:
+            time.sleep(1)
+        try:
+            page = fetch(url)
+        except Exception:
+            continue
+        title = re.search(r'<meta property="og:title" content="([^"]+)"', page)
+        image = re.search(r'<meta property="og:image" content="([^"]+)"', page)
+        text = clean_text(html.unescape(re.sub(r"<[^>]+>", " ", page)))
+        run = re.search(r"Dates ([A-Z][a-z]+) (\d{1,2})(?:\s*[-–]\s*([A-Z][a-z]+ )?(\d{1,2}))?, (\d{4}) Showtimes (.{0,80}?) Running", text)
+        if not (title and run):
+            continue
+        first = parse_month_day("%s %s, %s" % (run.group(1), run.group(2), run.group(5)), today)
+        last = parse_month_day("%s %s, %s" % (run.group(3) or run.group(1), run.group(4) or run.group(2), run.group(5)), today)
+        if not (first and last):
+            continue
+        times = weekly_showtimes(first, last, run.group(6))
+        if not times and first == last and parse_clock(run.group(6)):
+            times = [combine(first, parse_clock(run.group(6)))]
+        for start in times:
+            if start.date() >= today:
+                events.append({"venue": source["venue"], "title": re.split(r" [-–|] ", clean_text(html.unescape(title.group(1))))[0],
+                               "start": start, "url": url, "image": image.group(1) if image else None})
+    return events
+
+
+def opendate_site(source, fetch, today):
+    """Lulu's Downtown, a Webflow site fed by Opendate: the list names each show's page, which
+    gives "January 16, 2027 • 8:00 pm"."""
+    base = re.match(r"https?://[^/]+", source["url"]).group(0)
+    events = []
+    for number, path in enumerate(list(dict.fromkeys(re.findall(r'href="(/shows/[^"]+)"', fetch(source["url"]))))[:source.get("limit", 40)]):
+        if number:
+            time.sleep(1)
+        try:
+            page = fetch(base + path)
+        except Exception:
+            continue
+        title = re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S) or re.search(r'<meta (?:property="og:title" content|content)="([^"]+)"', page)
+        image = re.search(r'<meta (?:content="([^"]+)" property="og:image"|property="og:image" content="([^"]+)")', page)
+        text = clean_text(html.unescape(re.sub(r"<[^>]+>", " ", page)))
+        when = re.search(r"([A-Z][a-z]+ \d{1,2}, \d{4}) • (\d{1,2}:\d{2} [ap]m)", text)
+        day = parse_month_day(when.group(1), today) if when else None
+        if title and day and day >= today:
+            events.append({"venue": source["venue"], "title": clean_text(html.unescape(re.sub(r"<[^>]+>", "", title.group(1)))),
+                           "start": combine(day, parse_clock(when.group(2))), "url": base + path,
+                           "image": (image.group(1) or image.group(2)) if image else None})
     return events
