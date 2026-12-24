@@ -292,5 +292,320 @@
   "area": "South",
   "lat": 35.1495,
   "lon": -90.049
+ },
+ {
+  "id": "honolulu",
+  "name": "Honolulu",
+  "area": "Alaska & Hawaii",
+  "lat": 21.3069,
+  "lon": -157.8583
+ },
+ {
+  "id": "anchorage",
+  "name": "Anchorage",
+  "area": "Alaska & Hawaii",
+  "lat": 61.2181,
+  "lon": -149.9003
+ },
+ {
+  "id": "el-paso",
+  "name": "El Paso",
+  "area": "Texas & Oklahoma",
+  "lat": 31.7619,
+  "lon": -106.485
+ },
+ {
+  "id": "tulsa",
+  "name": "Tulsa",
+  "area": "Texas & Oklahoma",
+  "lat": 36.154,
+  "lon": -95.9928
+ },
+ {
+  "id": "albuquerque",
+  "name": "Albuquerque",
+  "area": "Mountain & Desert",
+  "lat": 35.0844,
+  "lon": -106.6504
+ },
+ {
+  "id": "tucson",
+  "name": "Tucson",
+  "area": "Mountain & Desert",
+  "lat": 32.2226,
+  "lon": -110.9747
+ },
+ {
+  "id": "flagstaff",
+  "name": "Flagstaff",
+  "area": "Mountain & Desert",
+  "lat": 35.1983,
+  "lon": -111.6513
+ },
+ {
+  "id": "colorado-springs",
+  "name": "Colorado Springs",
+  "area": "Mountain & Desert",
+  "lat": 38.8339,
+  "lon": -104.8214
+ },
+ {
+  "id": "reno",
+  "name": "Reno",
+  "area": "Mountain & Desert",
+  "lat": 39.5296,
+  "lon": -119.8138
+ },
+ {
+  "id": "spokane",
+  "name": "Spokane",
+  "area": "West Coast",
+  "lat": 47.6588,
+  "lon": -117.426
+ },
+ {
+  "id": "madison",
+  "name": "Madison",
+  "area": "Midwest",
+  "lat": 43.0731,
+  "lon": -89.4012
+ },
+ {
+  "id": "des-moines",
+  "name": "Des Moines",
+  "area": "Midwest",
+  "lat": 41.5868,
+  "lon": -93.625
+ },
+ {
+  "id": "omaha",
+  "name": "Omaha",
+  "area": "Midwest",
+  "lat": 41.2565,
+  "lon": -95.9345
+ },
+ {
+  "id": "toledo",
+  "name": "Toledo",
+  "area": "Midwest",
+  "lat": 41.6528,
+  "lon": -83.5379
+ },
+ {
+  "id": "fort-wayne",
+  "name": "Fort Wayne",
+  "area": "Midwest",
+  "lat": 41.0793,
+  "lon": -85.1394
+ },
+ {
+  "id": "grand-rapids",
+  "name": "Grand Rapids",
+  "area": "Midwest",
+  "lat": 42.9634,
+  "lon": -85.6681
+ },
+ {
+  "id": "wichita",
+  "name": "Wichita",
+  "area": "Midwest",
+  "lat": 37.6872,
+  "lon": -97.3301
+ },
+ {
+  "id": "little-rock",
+  "name": "Little Rock",
+  "area": "South",
+  "lat": 34.7465,
+  "lon": -92.2896
+ },
+ {
+  "id": "shreveport",
+  "name": "Shreveport",
+  "area": "South",
+  "lat": 32.5252,
+  "lon": -93.7502
+ },
+ {
+  "id": "baton-rouge",
+  "name": "Baton Rouge",
+  "area": "South",
+  "lat": 30.4515,
+  "lon": -91.1871
+ },
+ {
+  "id": "jackson",
+  "name": "Jackson, MS",
+  "area": "South",
+  "lat": 32.2988,
+  "lon": -90.1848
+ },
+ {
+  "id": "birmingham",
+  "name": "Birmingham",
+  "area": "South",
+  "lat": 33.5186,
+  "lon": -86.8104
+ },
+ {
+  "id": "montgomery",
+  "name": "Montgomery",
+  "area": "South",
+  "lat": 32.3792,
+  "lon": -86.3077
+ },
+ {
+  "id": "mobile",
+  "name": "Mobile",
+  "area": "South",
+  "lat": 30.6954,
+  "lon": -88.0399
+ },
+ {
+  "id": "savannah",
+  "name": "Savannah",
+  "area": "South",
+  "lat": 32.0809,
+  "lon": -81.0912
+ },
+ {
+  "id": "charleston",
+  "name": "Charleston, SC",
+  "area": "South",
+  "lat": 32.7765,
+  "lon": -79.9311
+ },
+ {
+  "id": "columbia",
+  "name": "Columbia, SC",
+  "area": "South",
+  "lat": 34.0007,
+  "lon": -81.0348
+ },
+ {
+  "id": "greenville",
+  "name": "Greenville, SC",
+  "area": "South",
+  "lat": 34.8526,
+  "lon": -82.394
+ },
+ {
+  "id": "asheville",
+  "name": "Asheville",
+  "area": "South",
+  "lat": 35.5951,
+  "lon": -82.5515
+ },
+ {
+  "id": "greensboro",
+  "name": "Greensboro\u2013Winston-Salem",
+  "area": "South",
+  "lat": 36.0726,
+  "lon": -79.792
+ },
+ {
+  "id": "knoxville",
+  "name": "Knoxville",
+  "area": "South",
+  "lat": 35.9606,
+  "lon": -83.9207
+ },
+ {
+  "id": "chattanooga",
+  "name": "Chattanooga",
+  "area": "South",
+  "lat": 35.0456,
+  "lon": -85.3097
+ },
+ {
+  "id": "lexington",
+  "name": "Lexington",
+  "area": "South",
+  "lat": 38.0406,
+  "lon": -84.5037
+ },
+ {
+  "id": "richmond",
+  "name": "Richmond",
+  "area": "South",
+  "lat": 37.5407,
+  "lon": -77.436
+ },
+ {
+  "id": "norfolk",
+  "name": "Norfolk\u2013Virginia Beach",
+  "area": "South",
+  "lat": 36.8508,
+  "lon": -76.2859
+ },
+ {
+  "id": "tallahassee",
+  "name": "Tallahassee",
+  "area": "South",
+  "lat": 30.4383,
+  "lon": -84.2807
+ },
+ {
+  "id": "jacksonville",
+  "name": "Jacksonville",
+  "area": "South",
+  "lat": 30.3322,
+  "lon": -81.6557
+ },
+ {
+  "id": "buffalo",
+  "name": "Buffalo",
+  "area": "Northeast",
+  "lat": 42.8864,
+  "lon": -78.8784
+ },
+ {
+  "id": "rochester",
+  "name": "Rochester",
+  "area": "Northeast",
+  "lat": 43.1566,
+  "lon": -77.6088
+ },
+ {
+  "id": "syracuse",
+  "name": "Syracuse",
+  "area": "Northeast",
+  "lat": 43.0481,
+  "lon": -76.1474
+ },
+ {
+  "id": "albany",
+  "name": "Albany",
+  "area": "Northeast",
+  "lat": 42.6526,
+  "lon": -73.7562
+ },
+ {
+  "id": "hartford",
+  "name": "Hartford",
+  "area": "Northeast",
+  "lat": 41.7658,
+  "lon": -72.6734
+ },
+ {
+  "id": "providence",
+  "name": "Providence",
+  "area": "Northeast",
+  "lat": 41.824,
+  "lon": -71.4128
+ },
+ {
+  "id": "portland-me",
+  "name": "Portland, ME",
+  "area": "Northeast",
+  "lat": 43.6591,
+  "lon": -70.2568
+ },
+ {
+  "id": "burlington",
+  "name": "Burlington",
+  "area": "Northeast",
+  "lat": 44.4759,
+  "lon": -73.2121
  }
 ]
