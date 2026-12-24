@@ -1,8 +1,13 @@
+import json
+import tempfile
+import time
 import unittest
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
+from unittest import mock
 from zoneinfo import ZoneInfo
 
+import adapters
 from adapters import image_url, parse_iso, parse_ticketmaster, slugify, ticketmaster_category
 from links import apple_id, collect_links
 from scrape import normalize, remove_duplicates
@@ -204,6 +209,24 @@ class Helpers(unittest.TestCase):
         self.assertIsNotNone(parse_ticketmaster(show("Pacific/Honolulu")))
         self.assertIsNotNone(parse_ticketmaster(show("America/Anchorage")))
         self.assertIsNone(parse_ticketmaster(show("Australia/Adelaide")))
+
+    def test_fever_front_page_stands_in_for_a_missing_category(self):
+        """A city without a stand-up page gets Fever's front page, whose concerts were filed as comedy."""
+        front = '<title>Events &amp; Things to do in Mobile | Fever</title>' + "".join('data-plan-id="%d"' % n for n in (1, 2, 3))
+        pages = {"candlelight": '<title>Candlelight</title>data-plan-id="1"', "stand-up": front, "theater-play": front}
+
+        def fetch(url):
+            return pages[url.rsplit("/", 1)[1]]
+
+        def show(name):
+            return {"name": name, "venue": "Hall", "sessions": ["2027-01-09T19:00:00"], "read": time.time()}
+        with tempfile.NamedTemporaryFile("w", suffix=".json") as cache, \
+                mock.patch.object(adapters, "FEVER_CACHE", cache.name), mock.patch.object(adapters.time, "sleep"):
+            json.dump({"1": show("Candlelight: ABBA"), "2": show("Ghost Walking Tour"), "3": show("The Jury Experience")}, cache)
+            cache.flush()
+            events = adapters.fever_city({"city": "mobile"}, fetch, date(2027, 1, 1))
+        self.assertEqual([(e["title"], e["category"]) for e in events],
+                         [("Candlelight: ABBA", "music"), ("The Jury Experience", "theater")])
 
 
 class Cities(unittest.TestCase):

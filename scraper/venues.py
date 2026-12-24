@@ -1383,6 +1383,57 @@ FOUND_VENUES = {
         ({"adapter": "squarespace_events", "url": "https://as220.org/calendar", "venue": "as220"}, {"name": "AS220", "neighborhood": "Providence", "address": "95 Mathewson St, Providence, RI 02903", "url": "https://as220.org/"}),
         ({"adapter": "rockhouse", "url": "https://themetri.com/events/", "venue": "the-met-pawtucket"}, {"name": "The Met", "neighborhood": "Pawtucket", "address": "1005 Main St, Pawtucket, RI 02860", "url": "https://themetri.com/"}),
     ],
+    "anchorage": [
+        ({"adapter": "centertix", "url": "https://centertix.com/events", "label": "centertix", "fill_only": True,
+          "storytelling": "the moth|arctic entries", "title_categories": [["little engine|arctic entries", "theater"]],
+          "places": {
+              "atwood": ["atwood-concert-hall", {"name": "Atwood Concert Hall", "address": "621 W 6th Ave, Anchorage, AK 99501"}],
+              "discovery": ["alaska-center-for-the-performing-arts-discovery-theatre", {"name": "Alaska Center for the Performing Arts - Discovery Theatre", "address": "621 W 6th Ave, Anchorage, AK 99501"}],
+              "laurence": ["sydney-laurence-theatre", {"name": "Sydney Laurence Theatre", "neighborhood": "Downtown Anchorage", "address": "621 W 6th Ave, Anchorage, AK 99501"}],
+              "uaa recital": ["uaa-recital-hall", {"name": "UAA Recital Hall", "neighborhood": "University-Medical District", "address": "3700 Alumni Dr, Anchorage, AK 99508"}],
+              "uaa mainstage": ["uaa-mainstage-theatre", {"name": "UAA Mainstage Theatre", "neighborhood": "University-Medical District", "address": "3700 Alumni Dr, Anchorage, AK 99508"}],
+              "cyrano": ["cyranos-theatre", {"name": "Cyrano's Theatre", "address": "3800 Debarr Rd, Anchorage, AK 99508"}],
+          }}, None),
+        ({"adapter": "event_pages", "url": "https://beartooththeatre.filmbot.com/upcoming-films-3/", "link": r"https://beartooththeatre\.filmbot\.com/movies/[a-z0-9-]+/", "venue": "bear-tooth-theatre", "label": "bear-tooth-films", "category": "film", "trim": r"\s+-\s+\d{1,2}/\d{1,2}/\d{2}\s+@.*$"},
+         {"name": "Bear Tooth Theatre", "neighborhood": "Spenard", "address": "1230 W 27th Ave, Anchorage, AK 99503", "url": "https://beartooththeatre.filmbot.com/"}),
+    ],
+    "flagstaff": [
+        ({"adapter": "performance_calendar", "url": "https://theatrikos.com/events/", "zone": "America/Phoenix", "venue": "theatrikos", "category": "theater"}, {"name": "Theatrikos Theatre Company", "neighborhood": "Downtown Flagstaff", "address": "11 W Cherry Ave, Flagstaff, AZ 86001", "url": "https://theatrikos.com/"}),
+        ({"adapter": "tribe_events", "url": "https://www.flagstaffsymphony.org", "venue": "nau-ardrey-memorial-auditorium", "category": "music"}, {"name": "Ardrey Memorial Auditorium", "neighborhood": "Northern Arizona University", "address": "1115 S Knoles Dr, Flagstaff, AZ 86011", "url": "https://www.flagstaffsymphony.org/"}),
+    ],
+    "shreveport": [
+        ({"adapter": "nightjar_cinema", "url": "https://ticketing.useast.veezi.com/sessions/?siteToken=7kwb2jgywr57359ppj431h2mhc", "venue": "robinson-film-center", "category": "film"}, {"name": "Robinson Film Center", "neighborhood": "Downtown Shreveport", "address": "617 Texas St, Shreveport, LA 71101", "url": "https://robinsonfilmcenter.org/"}),
+        ({"adapter": "squarespace_events", "url": "https://www.shreveportcommon.com/events", "label": "shreveport-common", "fill_only": True, "skip": "karaoke|trivia|audition|trading cards|employee pricing",
+          "title_categories": [["musical|swan lake|nutcracker|christmas carol", "theater"]],
+          "places": {
+              "municipal?.? auditorium": ["shreveport-municipal-memorial-auditorium", {"name": "Shreveport Municipal Memorial Auditorium", "address": "705 Grand Ave, Shreveport, LA 71101"}],
+              "strand": ["the-strand-theatre-shreveport", {"name": "The Strand Theatre", "neighborhood": "Downtown Shreveport", "address": "619 Louisiana Ave, Shreveport, LA 71101"}],
+          }}, None),
+    ],
+    "burlington": [
+        ({"adapter": "seatengine", "url": "https://www-vermontcomedyclub-com.seatengine.com/events", "venue": "vermont-comedy-club", "category": "comedy", "skip": r"class performance|\bclosed\b|open mic|trivia"}, {"name": "Vermont Comedy Club", "neighborhood": "Downtown Burlington", "address": "101 Main St, Burlington, VT 05401", "url": "https://www.vermontcomedyclub.com/"}),
+    ],
+    "toledo": [
+        ({"adapter": "valentine_theatre", "url": "https://valentinetheatre.com/events", "venue": "valentine-theatre", "category": "theater", "title_categories": [["space jam|ferris bueller|wonderful life", "film"], ["orchestra|seger|symphony|artrageous", "music"]], "trim": r"\s*\((?:Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day[^)]*\)"}, {"name": "Valentine Theatre", "neighborhood": "Downtown Toledo", "address": "410 Adams St, Toledo, OH 43604", "url": "https://valentinetheatre.com/"}),
+        ({"adapter": "tribe_events", "url": "https://frankiestoledo.com", "venue": "frankies-toledo", "category": "music", "skip": "karaoke|open mic|trivia"}, {"name": "Frankie's", "neighborhood": "East Toledo", "address": "308 Main St, Toledo, OH 43605", "url": "https://frankiestoledo.com/"}),
+        ({"adapter": "tribe_events", "url": "https://theottawatavern.com", "venue": "ottawa-tavern", "category": "music", "title_categories": [["drag show|dance festival", "theater"], [r"\brave\b|emo night", "party"]], "skip": "karaoke|open mic|trivia"}, {"name": "Ottawa Tavern", "neighborhood": "Uptown", "address": "1815 Adams St, Toledo, OH 43604", "url": "https://theottawatavern.com/"}),
+        ({"adapter": "tribe_events", "url": "https://villageidiotmaumee.com", "venue": "village-idiot-maumee", "category": "music", "pages": 6, "skip": r"open mic|^tb[ad]$|^house band$|\?\s*$|private|closed|day ?drinkers|customer appreciation|trivia"}, {"name": "The Village Idiot", "neighborhood": "Maumee", "address": "309 Conant St, Maumee, OH 43537", "url": "https://villageidiotmaumee.com/"}),
+    ],
+    "tallahassee": [
+        ({"adapter": "artsopolis", "url": "https://tallahasseearts.org/categories/music/", "label": "tallahassee-arts", "fill_only": True, "category": "music", "pages": 3,
+          "more_urls": [["https://tallahasseearts.org/categories/theatre/", "theater"], ["https://tallahasseearts.org/categories/dance/", "theater"], ["https://tallahasseearts.org/categories/film/", "film"]],
+          "skip": r"save the date|beginner|\bclass(es)?\b|workshop|audition|open mic|trivia", "title_categories": [["4th witch", "theater"], ["jeff arcuri", "comedy"]],
+          "places": {
+              "^the moon$": ["the-moon-fl", {"name": "The Moon - FL", "address": "1105 E Lafayette St, Tallahassee, FL 32301"}],
+              "ruby diamond": ["ruby-diamond-auditorium", {"name": "Ruby Diamond Auditorium", "address": "222 S Copeland St, Tallahassee, FL 32304"}],
+              "opperman": ["opperman-music-hall", {"name": "Opperman Music Hall", "neighborhood": "Florida State University", "address": "114 N Copeland St, Tallahassee, FL 32304"}],
+              "lab theatre": ["the-lab-theatre-at-fsu", {"name": "The Lab Theatre at FSU", "neighborhood": "Florida State University", "address": "502 S Copeland St, Tallahassee, FL 32304"}],
+              "fallon": ["the-fallon-theatre", {"name": "The Fallon Theatre", "neighborhood": "Florida State University", "address": "530 W Call St, Tallahassee, FL 32301"}],
+              "^theatre tallahassee": ["theatre-tallahassee", {"name": "Theatre Tallahassee", "neighborhood": "Midtown", "address": "1861 Thomasville Rd, Tallahassee, FL 32303"}],
+              "quincy music": ["quincy-music-theatre", {"name": "Quincy Music Theatre", "neighborhood": "Quincy", "address": "118 E Washington St, Quincy, FL 32351"}],
+              "challenger": ["challenger-learning-center", {"name": "Challenger Learning Center", "neighborhood": "Downtown Tallahassee", "address": "200 S Duval St, Tallahassee, FL 32301"}],
+          }}, None),
+    ],
 }
 for city in CITIES:
     # A venue's own listing goes ahead of Ticketmaster and Fever, like the hand-picked venues above.
@@ -1430,6 +1481,7 @@ MERGED_VENUES = {
     "bay-area": {"the-castro-theatre": "the-castro", "the-uc-theatre": "uc-theatre", "warfield": "the-warfield",
                  "the-theater-at-bill-graham-civic-auditorium": "bill-graham-civic-auditorium"},
     "denver": {"bluebird-theatre": "bluebird-theater"},
+    "toledo": {"stranahan-theatre": "stranahan-theater"},
     "detroit": {"the-detroit-masonic-temple": "masonic-temple-detroit"},
     "kansas-city": {"the-comedy-club-of-kansas-city": "comedy-club-of-kansas-city"},
     "las-vegas": {"mgm-grand": "mgm-grand-theater"},

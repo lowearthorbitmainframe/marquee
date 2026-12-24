@@ -802,18 +802,20 @@ def squarespace_events(source, fetch, today):
     ?format=json view. Each event is an <article class="eventlist-event">; the current template's
     "add to Google Calendar" link carries the exact UTC start, older ones (Mad Planet) write the date
     out. The oldest (Red Light Cafe) list "Sunday, December 13, 2026, 8:00 PM" under each title.
-    The Smell titles events with the date, so the lineup is taken from the excerpt."""
+    The Smell titles events with the date, so the lineup is taken from the excerpt. `places`
+    {pattern: [id, info]} files each event of a citywide page (Shreveport Common) under the place it
+    names, and leaves out the rest."""
     page = fetch(source["url"])
     base = "{0.scheme}://{0.netloc}".format(urllib.parse.urlsplit(source["url"]))
     events, seen = [], set()
     dated = re.compile(r"^\w+day,?\s+\w+\s+\d{1,2}(,\s*\d{4})?$")
 
-    def add(href, title, start, image, names=()):
+    def add(href, title, start, image, names=(), place=None):
         url = urllib.parse.urljoin(base, href)
         if (url, start) in seen or not title:
             return
         seen.add((url, start))
-        events.append({"venue": source["venue"], "title": " / ".join(names) or title, "artists": list(names),
+        events.append({"venue": place[0] if place else source["venue"], "venue_info": place[1] if place else None, "title": " / ".join(names) or title, "artists": list(names),
                        "start": start, "url": url, "ticket_url": url, "image": image})
 
     for article in re.split(r'<article class="eventlist-event', page)[1:]:
@@ -822,6 +824,12 @@ def squarespace_events(source, fetch, today):
         link = re.search(r'<h1[^>]*>\s*<a href="([^"]+)"[^>]*>(.*?)</a>', article, re.S)
         if not link:
             continue
+        place = None
+        if source.get("places"):
+            name = re.search(r'eventlist-meta-address[^>]*>\s*([^<]+?)\s*<', article)
+            place = next((v for pattern, v in source["places"].items() if name and re.search(pattern, name.group(1), re.I)), None)
+            if not place:
+                continue
         title = clean_text(html.unescape(re.sub(r"<[^>]+>", "", link.group(2))))
         image = re.search(r'data-image="([^"]+)"', article)
         utc = re.search(r"calendar/event\?action=TEMPLATE[^\"]*?dates=(\d{8}T\d{6}Z)", article)
@@ -845,7 +853,7 @@ def squarespace_events(source, fetch, today):
                 if re.search(r"\d\s*[ap]\.?m\b|\$\d|tickets?|doors|free\b|all ages|\b21\+", line, re.I):
                     break
                 names.extend(parse_artists(re.sub(r"\(.*?\)", "", line)))
-        add(link.group(1), title, start, image.group(1) if image else None, names)
+        add(link.group(1), title, start, image.group(1) if image else None, names, place)
 
     if not events:
         for href, title, rest in re.findall(r'<h1>\s*<a href="(/[^"]+)">(.*?)</a>\s*</h1>(.{0,1500})', page, re.S):
@@ -1566,7 +1574,7 @@ def yoshis(source, fetch, today):
     events = []
     for card in fetch(source["url"]).split('class="event-indv"')[1:]:
         title = re.search(r'class="headliner">\s*<a\s+href="([^"]+)"[^>]*>(.*?)</a>', card, re.S)
-        ticket = re.search(r'href="(https://www\.etix\.com/[^"]+)"', card)
+        tickets = re.findall(r'href="(https://www\.etix\.com/[^"]+)"', before)
         if not (title and ticket):
             continue
         stamp = re.search(r"-(mon|tue|wed|thu|fri|sat|sun)(\d{3,4})(\d{2})-", ticket.group(1))
@@ -2416,8 +2424,13 @@ def month_grid(source, fetch, today):
 def artsopolis(source, fetch, today):
     """Arts calendars built on Artsopolis (Sacramento365). A category page lists each event's
     title, venue and dates ("Nov 13 - Dec 15", or one date); a run of days is an exhibition.
-    The site asks for five seconds between requests."""
+    The site asks for five seconds between requests. `places` {pattern: [id, info]} keeps only the
+    venues that match, under those ids; `more_urls` adds other category pages, as [url, category]."""
     events = []
+    for more_url, category in source.get("more_urls", []):
+        events += [dict(e, category=category) for e in
+                   artsopolis(dict(source, url=more_url, more_urls=[]), fetch, today)]
+        time.sleep(5)
     url = source["url"]
     for page in range(source.get("pages", 3)):
         text = fetch(url)
@@ -2431,9 +2444,14 @@ def artsopolis(source, fetch, today):
                 continue
             place = clean_text(html.unescape(venue.group(1)))
             name = place.rsplit(",", 1)[0].strip() if "," in place else place
+            known = None
+            if source.get("places"):
+                known = next((v for pattern, v in source["places"].items() if re.search(pattern, name, re.I)), None)
+                if not known:
+                    continue
             base = {
-                "venue": (source.get("venue_map") or {}).get(slugify(name), slugify(name)),
-                "venue_info": {"name": name, "address": place},
+                "venue": known[0] if known else (source.get("venue_map") or {}).get(slugify(name), slugify(name)),
+                "venue_info": known[1] if known else {"name": name, "address": place},
                 "title": clean_text(html.unescape(re.sub(r"<[^>]+>", "", title.group(1)))),
                 "url": link.group(1),
                 "ticket_url": link.group(1),
@@ -3108,6 +3126,9 @@ FEVER_CATEGORIES = {  # Fever's category pages, in the order a show is claimed b
     "theater-play": "theater", "dance-performance": "theater", "theater-comedy-shows": "theater",
 }
 FEVER_COMEDY = re.compile(r"\b(comedy|comedian|stand[- ]?up|improv|roast|crowd work|open mic|laugh)", re.I)
+# Shows on a Fever front page, among its walking tours, museums and gift cards.
+FEVER_SHOWS = re.compile(r"\b(ballet|dance show|musical|theat(?:er|re) of|cabaret|burlesque|cirque|drag|jury experience|neon moves"
+                         r"|magic\w*( \w+)? show|rock-a-hula|night of poe|speakeasy|afterdark)\b", re.I)
 
 
 def fever_plan(page):
@@ -3159,17 +3180,25 @@ def fever_city(source, fetch, today):
     data/fever-cache.json and read again after three days, so a daily run reads only new or
     stale shows. robots.txt allows these pages."""
     city = source["city"]
-    claimed, concerts = {}, set()
+    claimed, concerts, front_page = {}, set(), []
     for slug, category in FEVER_CATEGORIES.items():
         try:
             page = fetch(f"https://feverup.com/en/{city}/{slug}")
         except Exception:
             continue
-        for plan_id in re.findall(r'data-plan-id="(\d+)"', page):
+        plans = re.findall(r'data-plan-id="(\d+)"', page)
+        # A city without a stand-up or theater page answers with its front page, which lists everything.
+        if re.search(r"<title>[^<]*Things to do in", page):
+            front_page.extend(plans)
+            time.sleep(0.5)
+            continue
+        for plan_id in plans:
             claimed.setdefault(plan_id, category)
             if slug in ("candlelight", "the-jazz-room"):
                 concerts.add(plan_id)
         time.sleep(0.5)
+    for plan_id in front_page:
+        claimed.setdefault(plan_id, None)
     if not claimed:
         raise ValueError("no Fever category pages")
     try:
@@ -3200,8 +3229,10 @@ def fever_city(source, fetch, today):
         # City names Fever shares between places (Birmingham, Charleston, Columbia): keep only this one's venues.
         if source.get("center") and not within(entry, source["center"], source.get("radius", 50)):
             continue
-        kind = category
-        if category == "theater" and FEVER_COMEDY.search(entry.get("name") or ""):
+        if category is None and not (FEVER_SHOWS.search(entry.get("name") or "") or FEVER_COMEDY.search(entry.get("name") or "")):
+            continue
+        kind = category or "theater"
+        if kind == "theater" and FEVER_COMEDY.search(entry.get("name") or ""):
             kind = "comedy"
         horizon = today + timedelta(days=source.get("days", 90))
         starts = [s for s in entry["sessions"] if today.isoformat() <= s[:10] <= horizon.isoformat()]
@@ -4205,6 +4236,108 @@ def event_previews(source, fetch, today):
         if when.date() >= today:
             events.append({"venue": source["venue"], "title": clean_text(html.unescape(title)), "start": when,
                            "url": source["url"]})
+    return events
+
+
+# In the order a show in several genres is filed: a musical comedy is theater, a silent film with the symphony is music.
+CENTERTIX_GENRES = [("symphony", "music"), ("opera", "music"), ("film", "film"), ("theater", "theater"),
+                    ("dance", "theater"), ("music", "music"), ("comedy", "comedy"), ("spoken-word", "talk")]
+
+
+def centertix(source, fetch, today):
+    """CenterTix, the box office for Anchorage's downtown halls. The genre pages give the category,
+    and each event page's JSON-LD holds one entry per performance. That JSON is malformed, so its
+    fields are read one at a time. Its start times are local, whatever offset they carry.
+    `places` {pattern: [id, info]} names the halls; events anywhere else are left out, and so are
+    talks, except those whose title matches `storytelling`."""
+    kinds = {}
+    for genre, category in CENTERTIX_GENRES:
+        try:
+            page = fetch("%s/genres/%s" % (source["url"], genre))
+        except urllib.error.HTTPError:
+            continue
+        for link in re.findall(r'\bevent_url: "([^"]+)"', page):
+            kinds.setdefault(link, category)
+        time.sleep(1)
+    events = []
+    for link in list(dict.fromkeys(re.findall(r'"event_url": "([^"]+)"', fetch(source["url"]))))[:source.get("limit", 80)]:
+        if link not in kinds:  # community meetings, classes and school programs
+            continue
+        time.sleep(1)
+        try:
+            page = fetch(link)
+        except Exception:
+            continue
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
+            title = re.search(r'"@type": "Event",\s*"name": "([^"]+)"', block)
+            hall = re.search(r'"location": \{\s*"@type": "Place",\s*"name": "([^"]+)"', block)
+            image = re.search(r'"image": "([^"]+)"', block)
+            hall = html.unescape(hall.group(1)) if hall else ""
+            place = next((v for pattern, v in source["places"].items() if re.search(pattern, hall, re.I)), None)
+            if not (title and place):
+                continue
+            category = kinds[link]
+            if category == "talk":
+                if not re.search(source.get("storytelling", "$^"), title.group(1), re.I):
+                    continue
+                category = "theater"
+            for start in re.findall(r'"startDate": "(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})', block):
+                start = datetime.fromisoformat(start)
+                if start.date() >= today:
+                    events.append({"venue": place[0], "venue_info": place[1], "title": clean_text(html.unescape(title.group(1))),
+                                   "start": start, "category": category, "url": link, "ticket_url": link,
+                                   "image": image.group(1) if image else None, "cancelled": "EventCancelled" in block})
+    return events
+
+
+def performance_calendar(source, fetch, today):
+    """Theatrikos: each show's page has a month calendar whose days are marked with their midnight
+    as a Unix time, with the performances' times inside."""
+    zone = ZoneInfo(source["zone"])
+    base = re.match(r"https?://[^/]+", source["url"]).group(0)
+    slugs = dict.fromkeys(re.findall(r'href="(?:%s)?(/events/[a-z0-9-]+)/?"' % re.escape(base), fetch(source["url"])))
+    events = []
+    for slug in list(slugs)[:source.get("limit", 20)]:
+        if slug == "/events/feed":
+            continue
+        time.sleep(1)
+        try:
+            page = fetch(base + slug + "/")
+        except Exception:
+            continue
+        title = re.search(r'<meta property="og:title" content="([^"]+)"', page) or re.search(r"<title>([^<]+)</title>", page)
+        image = re.search(r'<meta property="og:image" content="([^"]+)"', page)
+        for stamp, day in re.findall(r"<section id='day-(\d+)'(.*?)(?=<section id='day-|$)", page, re.S):
+            when = datetime.fromtimestamp(int(stamp), zone).date()
+            for link, clock in re.findall(r'class="buy-link" href="([^"]+)"[^>]*>\s*([^<]+?)\s*</a>', day):
+                if when >= today and parse_clock(clock):
+                    events.append({"venue": source["venue"], "title": clean_text(html.unescape(title.group(1)).split(" | ")[0]),
+                                   "start": combine(when, parse_clock(clock)), "url": base + slug + "/",
+                                   "ticket_url": html.unescape(link), "image": image.group(1) if image else None})
+    return events
+
+
+def valentine_theatre(source, fetch, today):
+    """Toledo's Valentine Theatre, built in Framer: each card has the date, the time, the title and
+    a subtitle, inside a link to its tickets. Cards repeat for each series and screen size."""
+    events, seen = [], set()
+    cards = re.split(r'data-framer-name="date-time"', fetch(source["url"]))
+    for before, card in zip(cards, cards[1:]):
+        words = [clean_text(html.unescape(re.sub(r"<[^>]+>", "", w)))
+                 for w in re.findall(r"<(?:h\d|p)\b[^>]*>(.*?)</(?:h\d|p)>", card, re.S)]
+        words = [w for w in words if w and w != "\u2022"]
+        day = re.match(r"\w+day, (\w+ \d{1,2}, \d{4})$", words[0]) if len(words) > 2 else None
+        clock = parse_clock(words[1]) if day else None
+        if not clock:
+            continue
+        start = combine(datetime.strptime(day.group(1), "%B %d, %Y").date(), clock)
+        if start.date() < today or (start, words[2]) in seen:
+            continue
+        seen.add((start, words[2]))
+        tickets = re.findall(r'href="(https://www\.etix\.com/[^"]+)"', before)
+        events.append({"venue": source["venue"], "title": words[2], "start": start, "url": source["url"],
+                       "ticket_url": tickets[-1] if tickets else source["url"],
+                       "category": "film" if "Silver Screen Classics" in words[3:6] else None})
     return events
 
 
