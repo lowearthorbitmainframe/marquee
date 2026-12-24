@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-24T21:39:13+00:00",
- "corrected": 5623,
+ "generatedAt": "2026-12-24T23:17:40+00:00",
+ "corrected": 5610,
  "questions": [
   {
    "key": "gazillionbubbleshow",
@@ -34,26 +34,6 @@
     }
    ],
    "count": 17
-  },
-  {
-   "key": "christmashangover",
-   "name": "Christmas Hangover",
-   "suggested": "comedy",
-   "listedAs": {
-    "comedy": 1,
-    "party": 1
-   },
-   "shows": [
-    {
-     "city": "Los Angeles",
-     "venue": "Los Globos",
-     "title": "Christmas Hangover",
-     "start": "2026-12-26T22:00:00-08:00",
-     "category": "party",
-     "url": "https://dice.fm/event/6b21f2166f490000017cff4c"
-    }
-   ],
-   "count": 1
   },
   {
    "key": "lizardloungepoetryjamblakenewmangroup",
