@@ -18,17 +18,17 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 115
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      # After 40 minutes the remaining cities skip artist lookups. The step stops at 75
+      # After 40 minutes the remaining cities skip artist lookups. The step stops at 100
       # minutes either way, and Publish still runs, since each city's file is complete
       # once written.
       - run: python scrape.py --group 4 --budget 100 --minutes 4 --link-minutes 3 --lookup-limit 40
-        timeout-minutes: 75
+        timeout-minutes: 100
         working-directory: scraper
         env:
           TM_API_KEY: ${{ secrets.TM_API_KEY }}
