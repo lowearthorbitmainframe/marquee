@@ -233,6 +233,15 @@ class Helpers(unittest.TestCase):
         shows = adapters.weekly_showtimes(date(2027, 1, 14), date(2027, 1, 17), "Thur. -Sat. 7:30 pm, Sun 3pm")
         self.assertEqual([s.strftime("%m-%d %H:%M") for s in shows], ["01-14 19:30", "01-15 19:30", "01-16 19:30", "01-17 15:00"])
 
+    def test_performance_lines(self):
+        """Each date and time a show's page prints becomes a performance; the site's name is dropped."""
+        pages = {"https://example.com/": '<a href="https://example.com/show/a/">A</a>',
+                 "https://example.com/show/a/": '<meta property="og:title" content="A - B - The Site"/>Jan 13, 2027 <b>Wednesday, 07:30 PM</b>'}
+        events = adapters.performance_lines({"url": "https://example.com/", "link": "https://example.com/show/[a-z]+/", "venue": "x",
+                                             "pattern": r"([A-Z][a-z]{2} \d{1,2}, \d{4}) [A-Z][a-z]+day, (\d{2}:\d{2} [AP]M)"},
+                                            pages.__getitem__, date(2027, 1, 1))
+        self.assertEqual([(e["title"], str(e["start"])) for e in events], [("A - B", "2027-01-13 19:30:00")])
+
     def test_koger_calendar(self):
         page = ('<div class="calendar__day calendar__day--noevent"><div class="calendar__day__num">15</div></div>'
                 '<div class="calendar__day"  aria-description="Saturday, January 16"><div class="calendar__day__num">16</div>'
