@@ -365,15 +365,23 @@ def json_ld_address(location):
 
 def greek(source, fetch, today):
     """A page's JSON-LD events. `place` keeps those whose location name matches it
-    (Underground Arts also lists Franklin Music Hall's shows)."""
+    (Underground Arts also lists Franklin Music Hall's shows). `places` {pattern: [id, info]} files each
+    event under the place whose name or address matches, and leaves out the rest (AMP Concerts)."""
     events = []
     for item in json_ld_events(fetch(source["url"])):
         location = item.get("location")
         place = location.get("name", "") if isinstance(location, dict) else ""
         if source.get("place") and not re.search(source["place"], place, re.I):
             continue
+        venue, info = source.get("venue"), None
+        if source.get("places"):
+            where = "%s %s" % (place, json_ld_address(location) if isinstance(location, dict) else "")
+            venue, info = next((v for pattern, v in source["places"].items() if re.search(pattern, where, re.I)), (None, None))
+            if not venue:
+                continue
         events.append({
-            "venue": source["venue"],
+            "venue": venue,
+            "venue_info": info,
             # Some sites leave a backslash before apostrophes ("WHILE WE\\'RE YOUNG").
             "title": html.unescape(item["name"]).replace("\\'", "'"),
             "start": parse_iso(item["startDate"]),
@@ -528,6 +536,8 @@ def rockhouse(source, fetch, today):
         seen.add((title.group(1), start))
         room = next((v for pattern, v in (source.get("rooms") or {}).items() if re.search(pattern, title.group(1))), None)
         # A room is a venue id, or [venue id, its name and address] for a room no other source names.
+        if not room and not source.get("venue"):
+            continue  # a promoter's list, whose other venues aren't wanted (The Broadberry)
         venue, info = (room if isinstance(room, list) else [room or source["venue"], None])
         events.append({
             "venue": venue,
@@ -5541,4 +5551,72 @@ def opendate_site(source, fetch, today):
             events.append({"venue": source["venue"], "title": clean_text(html.unescape(re.sub(r"<[^>]+>", "", title.group(1)))),
                            "start": combine(day, parse_clock(when.group(2))), "url": base + path,
                            "image": (image.group(1) or image.group(2)) if image else None})
+    return events
+
+
+def regex_cards(source, fetch, today):
+    """Show lists with one block of HTML per show, described by regexes in the source: `card` splits the
+    page; `title`, `date`, `time`, `link` and `support` pick a card's parts (several groups are joined with
+    a space); `only` keeps cards that match it. `rooms` [[pattern, id or [id, info]], ...] places a card,
+    and once given, a card matching none is left out. `more_urls` are further pages, read `delay` seconds
+    apart; pages that fail are skipped."""
+    def part(name, card):
+        match = re.search(source[name], card, re.S) if source.get(name) else None
+        return clean_text(html.unescape(re.sub(r"<[^>]+>", " ", " ".join(g for g in (match.groups() or [match.group(0)]) if g)))) if match else ""
+
+    events, seen = [], set()
+    for number, url in enumerate([source["url"]] + source.get("more_urls", [])):
+        if number:
+            time.sleep(source.get("delay", 1))
+        try:
+            page = fetch(url)
+        except Exception:
+            if not number:
+                raise
+            continue
+        for card in re.split(source["card"], page)[1:]:
+            if source.get("only") and not re.search(source["only"], card, re.S):
+                continue
+            title, when = part("title", card), part("date", card)
+            iso = re.search(r"(\d{4})-(\d\d)-(\d\d)", when)
+            day = date(*map(int, iso.groups())) if iso else parse_month_day(re.sub(r"^(\d{1,2}) ([A-Za-z]{3,})", r"\2 \1", when), today)
+            if not (title and day) or day < today:
+                continue
+            venue, info = source.get("venue"), None
+            if source.get("rooms"):
+                room = next((v for pattern, v in source["rooms"] if re.search(pattern, card, re.S)), None)
+                if not room:
+                    continue
+                venue, info = room if isinstance(room, list) else (room, None)
+            support, clock = part("support", card), parse_clock(part("time", card))
+            start = combine(day, clock)
+            if (title, start) in seen:
+                continue
+            seen.add((title, start))
+            link = part("link", card)
+            events.append({"venue": venue, "venue_info": info, "title": "%s with %s" % (title, support.strip(" ,")) if support else title,
+                           "start": start, "url": urllib.parse.urljoin(source["url"], link) if link else source["url"]})
+    return events
+
+
+def va_rep_calendar(source, fetch, today):
+    """Virginia Rep: a month grid per page ("?month=January+2027"), each day (its midnight as a Unix
+    time) holding the shows on at each theater. `rooms` maps theater names to [id, info]."""
+    events = []
+    for ahead in range(source.get("months", 6)):
+        month = (today.replace(day=1) + timedelta(days=31 * ahead + 1)).replace(day=1)
+        if ahead:
+            time.sleep(1)
+        page = fetch(source["url"] + month.strftime("?month=%B+%Y"))
+        for stamp, cell in re.findall(r"id='day-(\d+)'(.*?)(?=id='day-|$)", page, re.S):
+            day = datetime.fromtimestamp(int(stamp), ZoneInfo(source["zone"])).date()
+            if day < today or day.month != month.month:
+                continue  # the grid repeats days of the months beside it
+            for link, title, shows in re.findall(r'<li class="event [^>]*>\s*<a href="([^"]+)".*?class="event__title">(.*?)</p>(.*?)(?=<li class="event |$)', cell, re.S):
+                for show in re.split(r'<li class="performance"', shows)[1:]:
+                    clock = re.search(r"(\d{1,2}:\d{2}\s*[ap]m)", re.sub(r"<[^>]+>", "", show), re.I)
+                    room = next((v for name, v in source["rooms"].items() if name in show), None)
+                    if room and clock:
+                        events.append({"venue": room[0], "venue_info": room[1], "title": clean_text(html.unescape(re.sub(r"<[^>]+>", "", title))),
+                                       "start": combine(day, parse_clock(clock.group(1))), "url": link})
     return events
