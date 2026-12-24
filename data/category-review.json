@@ -1,7 +1,27 @@
 {
- "generatedAt": "2026-12-24T14:20:20+00:00",
- "corrected": 5618,
+ "generatedAt": "2026-12-24T16:44:13+00:00",
+ "corrected": 5644,
  "questions": [
+  {
+   "key": "christmashangover",
+   "name": "Christmas Hangover",
+   "suggested": "comedy",
+   "listedAs": {
+    "comedy": 1,
+    "party": 1
+   },
+   "shows": [
+    {
+     "city": "Los Angeles",
+     "venue": "Los Globos",
+     "title": "Christmas Hangover",
+     "start": "2026-12-26T22:00:00-08:00",
+     "category": "party",
+     "url": "https://dice.fm/event/6b21f2166f490000017cff4c"
+    }
+   ],
+   "count": 1
+  },
   {
    "key": "lizardloungepoetryjamblakenewmangroup",
    "name": "Lizard Lounge Poetry Jam-Blake Newman Group",
@@ -48,6 +68,23 @@
    "count": 2
   },
   {
+   "key": "adragqueenchristmas",
+   "name": "A Drag Queen Christmas",
+   "suggested": null,
+   "listedAs": {},
+   "shows": [
+    {
+     "city": "Jacksonville",
+     "venue": "Florida Theatre Jacksonville",
+     "title": "A Drag Queen Christmas",
+     "start": "2026-12-29T19:30:00-05:00",
+     "category": "other",
+     "url": "https://www.ticketmaster.com/event/Z7r9jZ1A7P7oA"
+    }
+   ],
+   "count": 1
+  },
+  {
    "key": "beethovensninth",
    "name": "Beethoven's Ninth",
    "suggested": "theater",
@@ -74,62 +111,6 @@
     }
    ],
    "count": 2
-  },
-  {
-   "key": "goodmorning",
-   "name": "Good Morning",
-   "suggested": "comedy",
-   "listedAs": {
-    "comedy": 1,
-    "music": 1
-   },
-   "shows": [
-    {
-     "city": "Nashville",
-     "venue": "DRKMTTR",
-     "title": "Good Morning, Shepherd and Keefer w/ Ouija 13 + Ol Blue + Runt",
-     "start": "2027-01-05T20:00:00-06:00",
-     "category": "music",
-     "url": "https://app.opendate.io/e/good-morning-shepherd-and-keefer-w-ouija-13-ol-blue-runt-january-05-2027-818900?utm_source=drkmttr"
-    }
-   ],
-   "count": 1
-  },
-  {
-   "key": "jazzroom",
-   "name": "The Jazz Room",
-   "suggested": "comedy",
-   "listedAs": {
-    "comedy": 1,
-    "music": 39
-   },
-   "shows": [
-    {
-     "city": "Salt Lake City",
-     "venue": "Clubhouse on South Temple",
-     "title": "The Jazz Room: Marvin Gaye in a Night of Soul",
-     "start": "2027-01-07T18:30:00-07:00",
-     "category": "music",
-     "url": "https://feverup.com/m/683601"
-    },
-    {
-     "city": "Salt Lake City",
-     "venue": "Clubhouse on South Temple",
-     "title": "The Jazz Room: Marvin Gaye in a Night of Soul",
-     "start": "2027-01-07T20:30:00-07:00",
-     "category": "music",
-     "url": "https://feverup.com/m/683601"
-    },
-    {
-     "city": "Spokane",
-     "venue": "The District",
-     "title": "The Jazz Room: A Journey to the Heart of New Orleans",
-     "start": "2027-01-08T18:00:00-08:00",
-     "category": "music",
-     "url": "https://feverup.com/m/719362"
-    }
-   ],
-   "count": 156
   },
   {
    "key": "dakhabrakha",
@@ -169,6 +150,23 @@
    "count": 1
   },
   {
+   "key": "poetrynightwiththejustpoets",
+   "name": "Poetry Night with the Just Poets",
+   "suggested": null,
+   "listedAs": {},
+   "shows": [
+    {
+     "city": "Rochester",
+     "venue": "The Little Café",
+     "title": "Poetry Night with the Just Poets",
+     "start": "2027-01-17T00:00:00-05:00",
+     "category": "other",
+     "url": "https://thelittle.org/just-poets/"
+    }
+   ],
+   "count": 1
+  },
+  {
    "key": "muttsgonenuts",
    "name": "Mutts Gone Nuts",
    "suggested": null,
@@ -194,6 +192,26 @@
    "count": 2
   },
   {
+   "key": "broadwayunscripted",
+   "name": "Broadway Unscripted",
+   "suggested": "theater",
+   "listedAs": {
+    "music": 1,
+    "theater": 1
+   },
+   "shows": [
+    {
+     "city": "New York City",
+     "venue": "54 Below",
+     "title": "Broadway Unscripted (formerly Broadway’s Next Hit Musical)",
+     "start": "2027-01-17T21:30:00-05:00",
+     "category": "music",
+     "url": "https://54below.org/events/broadway-unscripted-formerly-broadways-next-hit-musical/"
+    }
+   ],
+   "count": 1
+  },
+  {
    "key": "mrjeff",
    "name": "Mr Jeff",
    "suggested": null,
@@ -211,6 +229,23 @@
    "count": 1
   },
   {
+   "key": "tabithabrownaheartfullofwishes",
+   "name": "Tabitha Brown - A Heart Full of Wishes",
+   "suggested": null,
+   "listedAs": {},
+   "shows": [
+    {
+     "city": "Jackson, MS",
+     "venue": "Thalia Mara Hall",
+     "title": "Tabitha Brown - A Heart Full of Wishes",
+     "start": "2027-01-23T14:00:00-06:00",
+     "category": "other",
+     "url": "https://www.ardenland.net/shows/tabithabrownaheartfullofwishes"
+    }
+   ],
+   "count": 1
+  },
+  {
    "key": "storyslamdayton",
    "name": "Story Slam Dayton",
    "suggested": null,
@@ -223,23 +258,6 @@
      "start": "2027-01-27T19:00:00-05:00",
      "category": "other",
      "url": "https://www.thebrightsidedayton.com/events/story-slam-dayton-21"
-    }
-   ],
-   "count": 1
-  },
-  {
-   "key": "shaynesmith",
-   "name": "Shayne Smith",
-   "suggested": null,
-   "listedAs": {},
-   "shows": [
-    {
-     "city": "Grand Rapids",
-     "venue": "Intersection",
-     "title": "Shayne Smith ??? Forgive Me Father Tour - Ages 18+",
-     "start": "2027-01-28T20:00:00-05:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1A7JpA0"
     }
    ],
    "count": 1
@@ -732,6 +750,26 @@
    "count": 1
   },
   {
+   "key": "viennagirlschoir",
+   "name": "Vienna Girl's Choir",
+   "suggested": "theater",
+   "listedAs": {
+    "music": 1,
+    "theater": 1
+   },
+   "shows": [
+    {
+     "city": "Tallahassee",
+     "venue": "Ruby Diamond Auditorium",
+     "title": "Vienna Girl's Choir",
+     "start": "2027-04-06T19:30:00-04:00",
+     "category": "music",
+     "url": "https://www.openingnights.fsu.edu/show-details/vienna-girls-choir"
+    }
+   ],
+   "count": 1
+  },
+  {
    "key": "joselitothepuppet",
    "name": "Joselito the Puppet",
    "suggested": null,
@@ -861,26 +899,6 @@
     }
    ],
    "count": 2
-  },
-  {
-   "key": "mothmainstage",
-   "name": "The Moth Mainstage",
-   "suggested": "theater",
-   "listedAs": {
-    "music": 1,
-    "theater": 1
-   },
-   "shows": [
-    {
-     "city": "Denver",
-     "venue": "Chautauqua Community House",
-     "title": "The Moth Mainstage: Stories of the Games We Play",
-     "start": "2027-06-12T19:30:00-06:00",
-     "category": "music",
-     "url": "https://www.chautauqua.com/event/the-moth-mainstage-3/"
-    }
-   ],
-   "count": 1
   }
  ]
 }
