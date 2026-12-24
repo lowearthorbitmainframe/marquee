@@ -1412,12 +1412,12 @@ for city in CITIES:
         city["sources"].append({"adapter": "fever_city", "label": "fever", "city": FEVER_CITIES[city["id"]],
                                 "max_reads": 20})
 # The smaller metros use their own id as Fever's city name. Fever's Birmingham is England's and its Toledo is
-# Spain's; Alabama's Birmingham shows are on the Montgomery page. Venues outside the circle are dropped.
+# Spain's, its Rochester is Minnesota's; Alabama's Birmingham shows are on the Montgomery page. Venues outside the circle are dropped.
 SMALL_FEVER = {"greensboro": ["greensboro", "winston-salem"], "norfolk": ["norfolk", "virginia-beach"],
-               "birmingham": ["montgomery"], "toledo": [], "flagstaff": [], "burlington": []}
+               "birmingham": ["montgomery"], "toledo": [], "rochester": [], "flagstaff": [], "burlington": []}
 for city in SMALL_CITIES:
     for name in SMALL_FEVER.get(city["id"], [city["id"]]):
         city["sources"].append({"adapter": "fever_city", "label": "fever" if name == city["id"] else "fever " + name, "city": name,
-                                "max_reads": 10, "center": city["center"], "radius": city["sources"][-1].get("radius", 50),
+                                "max_reads": 14, "center": city["center"], "radius": city["sources"][-1].get("radius", 50),
                                 # Fever files outings and classes with its shows in these cities.
                                 "skip": r"audio app|(adventure|walking|bus|boat|guided) tour|rental|walk of|\bclass(es)?\b|workshop|at (dave & buster|main event)"})
