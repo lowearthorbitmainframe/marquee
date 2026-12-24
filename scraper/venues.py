@@ -1394,7 +1394,7 @@ FOUND_VENUES = {
               "uaa mainstage": ["uaa-mainstage-theatre", {"name": "UAA Mainstage Theatre", "neighborhood": "University-Medical District", "address": "3700 Alumni Dr, Anchorage, AK 99508"}],
               "cyrano": ["cyranos-theatre", {"name": "Cyrano's Theatre", "address": "3800 Debarr Rd, Anchorage, AK 99508"}],
           }}, None),
-        ({"adapter": "event_pages", "url": "https://beartooththeatre.filmbot.com/upcoming-films-3/", "link": r"https://beartooththeatre\.filmbot\.com/movies/[a-z0-9-]+/", "venue": "bear-tooth-theatre", "label": "bear-tooth-films", "category": "film", "trim": r"\s+-\s+\d{1,2}/\d{1,2}/\d{2}\s+@.*$"},
+        ({"adapter": "event_pages", "url": "https://beartooththeatre.filmbot.com/upcoming-films-3/", "link": r"https://beartooththeatre\.filmbot\.com/movies/[a-z0-9-]+/", "venue": "bear-tooth-theatre", "label": "bear-tooth-films", "category": "film", "trim": r"(?:\s+~ Presented by .*|\s+-\s+\d{1,2}/\d{1,2}/\d{2}\s+@.*)$"},
          {"name": "Bear Tooth Theatre", "neighborhood": "Spenard", "address": "1230 W 27th Ave, Anchorage, AK 99503", "url": "https://beartooththeatre.filmbot.com/"}),
     ],
     "flagstaff": [
