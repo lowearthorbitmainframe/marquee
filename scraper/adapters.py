@@ -804,18 +804,20 @@ def squarespace_events(source, fetch, today):
     out. The oldest (Red Light Cafe) list "Sunday, December 13, 2026, 8:00 PM" under each title.
     The Smell titles events with the date, so the lineup is taken from the excerpt. `places`
     {pattern: [id, info]} files each event of a citywide page (Shreveport Common) under the place it
-    names, and leaves out the rest."""
+    names, and leaves out the rest. `category_map` [[pattern, category], ...] reads the page's own
+    event categories (Manship Theatre's "Film Showings")."""
     page = fetch(source["url"])
     base = "{0.scheme}://{0.netloc}".format(urllib.parse.urlsplit(source["url"]))
     events, seen = [], set()
     dated = re.compile(r"^\w+day,?\s+\w+\s+\d{1,2}(,\s*\d{4})?$")
 
-    def add(href, title, start, image, names=(), place=None):
+    def add(href, title, start, image, names=(), place=None, guess=None):
         url = urllib.parse.urljoin(base, href)
         if (url, start) in seen or not title:
             return
         seen.add((url, start))
-        events.append({"venue": place[0] if place else source["venue"], "venue_info": place[1] if place else None, "title": " / ".join(names) or title, "artists": list(names),
+        events.append({"venue": place[0] if place else source["venue"], "venue_info": place[1] if place else None, "category_guess": guess,
+                       "title": " / ".join(names) or title, "artists": list(names),
                        "start": start, "url": url, "ticket_url": url, "image": image})
 
     for article in re.split(r'<article class="eventlist-event', page)[1:]:
@@ -853,7 +855,10 @@ def squarespace_events(source, fetch, today):
                 if re.search(r"\d\s*[ap]\.?m\b|\$\d|tickets?|doors|free\b|all ages|\b21\+", line, re.I):
                     break
                 names.extend(parse_artists(re.sub(r"\(.*?\)", "", line)))
-        add(link.group(1), title, start, image.group(1) if image else None, names, place)
+        kinds = re.search(r'class="eventlist-cats">(.*?)</div>', article, re.S)
+        guess = next((c for pattern, c in source.get("category_map", [])
+                      if kinds and re.search(pattern, re.sub(r"<[^>]+>", " ", kinds.group(1)), re.I)), None)
+        add(link.group(1), title, start, image.group(1) if image else None, names, place, guess)
 
     if not events:
         for href, title, rest in re.findall(r'<h1>\s*<a href="(/[^"]+)">(.*?)</a>\s*</h1>(.{0,1500})', page, re.S):
@@ -4240,7 +4245,7 @@ def event_previews(source, fetch, today):
 
 
 # In the order a show in several genres is filed: a musical comedy is theater, a silent film with the symphony is music.
-CENTERTIX_GENRES = [("symphony", "music"), ("opera", "music"), ("film", "film"), ("theater", "theater"),
+CENTERTIX_GENRES = [("symphony", "music"), ("opera", "theater"), ("film", "film"), ("theater", "theater"),
                     ("dance", "theater"), ("music", "music"), ("comedy", "comedy"), ("spoken-word", "talk")]
 
 
@@ -4338,6 +4343,178 @@ def valentine_theatre(source, fetch, today):
         events.append({"venue": source["venue"], "title": words[2], "start": start, "url": source["url"],
                        "ticket_url": tickets[-1] if tickets else source["url"],
                        "category": "film" if "Silver Screen Classics" in words[3:6] else None})
+    return events
+
+
+def loony_bin(source, fetch, today):
+    """The Loony Bin comedy clubs (Little Rock, Wichita), on StandupMedia: each comic's block lists
+    every show as "Wednesday, February 3" and "Doors: 7:00 PM / Show: 8:00 PM"."""
+    events = []
+    for block in fetch(source["url"]).split('<div class="schedule">')[1:]:
+        name = re.search(r"<h3>(.*?)</h3>", block, re.S)
+        if not name:
+            continue
+        image = re.search(r'<img[^>]+src="([^"]+)"', block)
+        for day, clock, rest in re.findall(r"performanceDate'>([^<]+)</div>.*?Show: ([^<]+)<(.*?)(?=performanceDate'|$)", block, re.S):
+            when = parse_month_day(day, today)
+            if not when or when < today:
+                continue
+            ticket = re.search(r"href='(https?://[^']+)'", rest)
+            events.append({"venue": source["venue"], "title": clean_text(html.unescape(name.group(1))),
+                           "start": combine(when, parse_clock(clock)), "url": source["url"],
+                           "ticket_url": html.unescape(ticket.group(1)) if ticket else source["url"],
+                           "image": urllib.parse.urljoin(source["url"], image.group(1)) if image else None})
+    return events
+
+
+def tickera_posts(source, fetch, today):
+    """Rev Room, on WordPress with Tickera: each event is a post whose text gives the date and times
+    ("SATURDAY JANUARY 16, 2027 Doors 7pm Showtime 8pm"). Newest posts come first."""
+    events = []
+    for post in json.loads(fetch(source["url"] + "/wp-json/wp/v2/tc_events?per_page=60")):
+        text = clean_text(html.unescape(re.sub(r"<[^>]+>", " ", post["content"]["rendered"])))
+        day = re.search(r"\b[A-Z][a-z]+ \d{1,2}, \d{4}", text.title())
+        try:
+            day = datetime.strptime(day.group(0), "%B %d, %Y").date() if day else None
+        except ValueError:
+            continue
+        if not day or day < today:
+            continue
+        clock = (re.search(r"show(?:time)?\W{0,4}(\d{1,2}):?(\d{2})?\s*([ap])m", text, re.I)
+                 or re.search(r"doors\W{0,4}(\d{1,2}):?(\d{2})?\s*([ap])m", text, re.I))
+        images = (post.get("yoast_head_json") or {}).get("og_image") or [{}]
+        events.append({"venue": source["venue"], "title": clean_text(html.unescape(post["title"]["rendered"])),
+                       "start": combine(day, parse_clock("%s:%s %sm" % (clock.group(1), clock.group(2) or "00", clock.group(3))) if clock else None),
+                       "url": post["link"], "ticket_url": post["link"], "image": images[0].get("url")})
+    return events
+
+
+ONSTAGE_CATEGORIES = [("comedy", "comedy"), ("theat|musical|drama|dance|holiday|youth|family", "theater"), ("concert|music", "music"), ("film", "film")]
+
+
+def onstage_savannah(source, fetch, today):
+    """OnStage Savannah, the local theaters' shared calendar. The page embeds every event, with its
+    venue's address and each performance."""
+    text = "".join(json.loads('"%s"' % part) for part in
+                   re.findall(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)', fetch(source["url"])))
+    decoder, items = json.JSONDecoder(), {}
+    for match in re.finditer(r'\{"_id":"[^"]+","[a-z]', text):
+        item = decoder.raw_decode(text, match.start())[0]
+        if "startDate" in item:  # null when the performances are listed one by one
+            items[item["_id"]] = item
+    zone = ZoneInfo("America/New_York")
+    base = re.match(r"https?://[^/]+", source["url"]).group(0)
+    events = []
+    for item in items.values():
+        place = item.get("venue") or {}
+        name = clean_text(place.get("name"))
+        if not name:
+            continue
+        kinds = " ".join(c["title"] for c in item.get("categories") or [])
+        venue = (source.get("venue_map") or {}).get(slugify(name), slugify(name))
+        address = ", ".join(x for x in (place.get("address"), place.get("city"), place.get("state")) if x)
+        for when in [d.get("dateTime") for d in item.get("showDates") or []] or [item["startDate"]]:
+            start = parse_iso(when) if when else None
+            if not start:
+                continue
+            start = start.astimezone(zone) if start.tzinfo else start
+            if start.date() < today:
+                continue
+            link = "%s/events/%s" % (base, item["slug"]["current"])
+            image = ((item.get("featuredImage") or {}).get("asset") or {}).get("url")
+            events.append({"venue": venue, "venue_info": {"name": name, "address": address}, "title": clean_text(item["title"]),
+                           "start": start, "url": link, "ticket_url": item.get("ticketUrl") or link, "image": image,
+                           "category_guess": next((c for pattern, c in ONSTAGE_CATEGORIES if re.search(pattern, kinds, re.I)), None)})
+    return events
+
+
+def victory_north(source, fetch, today):
+    """Victory North's lineup: one <article> per show, with "Jan 14 / 8:00 PM ET / Rock" above the title."""
+    events = []
+    for card in re.findall(r"<article\b[^>]*data-performance.*?</article>", fetch(source["url"]), re.S):
+        when = re.search(r"<p[^>]*>\s*([A-Z][a-z]{2} \d{1,2}) / ([^/<]+) / ([^<]+)</p>", card)
+        title = re.search(r"<h3[^>]*>(.*?)</h3>", card, re.S)
+        day = parse_month_day(when.group(1), today) if when else None
+        if not (title and day) or day < today:
+            continue
+        links = re.findall(r'href="([^"]+)"', card)
+        image = re.search(r'<img[^>]+src="([^"]+)"', card)
+        events.append({"venue": source["venue"], "title": clean_text(html.unescape(re.sub(r"<[^>]+>", "", title.group(1)))),
+                       "category_guess": {"Comedy": "comedy", "Variety/DJ": "party"}.get(when.group(3).strip(), "music"),
+                       "start": combine(day, parse_clock(when.group(2))), "url": urllib.parse.urljoin(source["url"], links[0]),
+                       "ticket_url": html.unescape(links[-1]) if links[-1].startswith("http") else None,
+                       "image": image.group(1) if image else None})
+    return events
+
+
+def capri_captions(source, fetch, today):
+    """Montgomery's Capri Theatre: a caption under each poster gives the title, then a run
+    ("January 8-11" and "FRI-SAT-SUN-MON: 4:00 & 7:00") or single dates ("Thursday, January 14 @ 7:00")."""
+    events, seen = [], set()
+
+    def add(title, day, clock, image):
+        hour, minute = (int(n) for n in clock.split(":"))
+        start = combine(day, (hour + 12 if hour < 11 else hour, minute))
+        if day >= today and start not in seen:
+            seen.add(start)
+            events.append({"venue": source["venue"], "title": title, "start": start, "url": source["url"],
+                           "ticket_url": source["url"], "image": image})
+
+    page, at = fetch(source["url"]), 0
+    for caption in re.finditer(r'<div class="image-caption">(.*?)</div>', page, re.S):
+        images = re.findall(r'data-image="([^"]+)"|\ssrc="(https://images\.squarespace-cdn[^"]+)"', page[at:caption.start()])
+        image = next(filter(None, images[-1])) if images else None
+        at = caption.end()
+        lines = [clean_text(html.unescape(re.sub(r"<[^>]+>", " ", line)))
+                 for line in re.split(r"<br\s*/?>|</p>", caption.group(1))]
+        lines = [line for line in lines if line]
+        if len(lines) < 2:
+            continue
+        run = re.match(r"([A-Z][a-z]+ \d{1,2})\s*[-\u2013]\s*([A-Z][a-z]+ )?(\d{1,2})$", lines[1])
+        times = next((re.findall(r"\d{1,2}:\d\d", line) for line in lines if re.match(r"(MON|TUE|WED|THU|FRI|SAT|SUN)\b.*:", line)), [])
+        days = next((re.findall(r"MON|TUE|WED|THU|FRI|SAT|SUN", line.split(":")[0]) for line in lines
+                     if re.match(r"(MON|TUE|WED|THU|FRI|SAT|SUN)\b.*:", line)), [])
+        first = parse_month_day(run.group(1), today) if run else None
+        if first:
+            last = parse_month_day("%s %s" % ((run.group(2) or run.group(1).split()[0]).strip(), run.group(3)), today)
+            for offset in range((last - first).days + 1 if last and last >= first else 0):
+                day = first + timedelta(days=offset)
+                if day.strftime("%a").upper() in days:
+                    for clock in times:
+                        add(lines[0], day, clock, image)
+        else:
+            for line in lines[1:]:
+                single = re.match(r"\w+day, ([A-Z][a-z]+ \d{1,2}) @ (\d{1,2}:\d\d)", line)
+                day = parse_month_day(single.group(1), today) if single else None
+                if day:
+                    add(lines[0], day, single.group(2), image)
+    return events
+
+
+def opening_nights(source, fetch, today):
+    """FSU's Opening Nights series: each show's page lists its performances, and its JSON-LD names the
+    hall. robots.txt asks for ten seconds between requests. `places` {pattern: [id, info]} names the halls."""
+    links = dict.fromkeys(re.findall(r'href="(https?://[^"]+/show-details/[a-z0-9-]+)"', fetch(source["url"])))
+    events = []
+    for link in list(links)[:source.get("limit", 20)]:
+        time.sleep(10)
+        try:
+            page = fetch(link)
+        except Exception:
+            continue
+        show = next(iter(json_ld_events(page)), None)
+        hall = str(((show or {}).get("location") or {}).get("name") or "")
+        place = next((v for pattern, v in source["places"].items() if re.search(pattern, hall, re.I)), None)
+        if not place:
+            continue
+        for row in page.split('class="dr-event-date"')[1:]:
+            day = re.search(r"<p>\s*([A-Z][a-z]{2} \d{1,2}, \d{4})\s*</p>", row)
+            clock = re.search(r'class="dr-event-time">\s*<p>(.*?)</p>', row, re.S)
+            day = datetime.strptime(day.group(1), "%b %d, %Y").date() if day else None
+            if day and day >= today:
+                events.append({"venue": place[0], "venue_info": place[1], "title": clean_text(html.unescape(show["name"])),
+                               "start": combine(day, parse_clock(clock.group(1)) if clock else None), "url": link,
+                               "ticket_url": link, "image": image_url(show.get("image"))})
     return events
 
 
