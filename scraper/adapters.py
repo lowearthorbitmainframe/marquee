@@ -5424,9 +5424,13 @@ def gcal_link_calendar(source, fetch, today):
 
 
 def performance_lines(source, fetch, today):
-    """Trustus: each show's page spells out its performances ("Friday, January 15th – 7:30pm").
-    `link` is the regex for show pages on the listing at `url`."""
-    links = dict.fromkeys(re.findall(r'href="(%s)"' % source["link"], fetch(source["url"])))
+    """Theaters whose show pages spell out every performance. `link` is the regex for show pages on
+    the listing at `url` (and `more_urls`); `pattern` finds a performance's date and time in the page's
+    text, by default Trustus's "Friday, January 15th – 7:30pm" (Geva, Carolina Theatre and Wortham differ)."""
+    pattern = source.get("pattern", r"day,? ([A-Z][a-z]+ \d{1,2}(?:st|nd|rd|th)?(?:, \d{4})?)\s*[-–—@]\s*(\d{1,2}(?::\d{2})?\s*[ap]m)")
+    links = {}
+    for listing in [source["url"]] + source.get("more_urls", []):
+        links.update(dict.fromkeys(re.findall(r'href="(%s)"' % source["link"], fetch(listing))))
     events = []
     for number, url in enumerate(list(links)[:source.get("limit", 20)]):
         if number:
@@ -5436,13 +5440,17 @@ def performance_lines(source, fetch, today):
         except Exception:
             continue
         title = next((clean_text(html.unescape(item.get("name") or "")) for item in json_ld_events(page)), None)
-        text = clean_text(html.unescape(re.sub(r"<[^>]+>", " ", page)))
-        for day_text, clock in re.findall(
-                r"day,? ([A-Z][a-z]+ \d{1,2}(?:st|nd|rd|th)?(?:, \d{4})?)\s*[-–—@]\s*(\d{1,2}(?::\d{2})?\s*[ap]m)", text, re.I):
+        named = re.search(r'<meta property="og:title" content="([^"]+)"', page)
+        if not title and named:
+            title = re.split(r" [-–|] (?=[^-–|]*$)", clean_text(html.unescape(named.group(1))))[0]  # drops the site's name
+        image = re.search(r'<meta property="og:image" content="([^"]+)"', page)
+        body = re.sub(r"<(script|style)\b.*?</\1>", " ", page, flags=re.S)
+        text = clean_text(html.unescape(re.sub(r"<[^>]+>", " ", body)))
+        for day_text, clock in dict.fromkeys(re.findall(pattern, text, re.I)):
             day = parse_month_day(day_text, today)
             if title and day and day >= today:
-                events.append({"venue": source["venue"], "title": title,
-                               "start": combine(day, parse_clock(clock)), "url": url})
+                events.append({"venue": source["venue"], "title": title, "start": combine(day, parse_clock(clock)),
+                               "url": url, "image": image.group(1) if image else None})
     return events
 
 
