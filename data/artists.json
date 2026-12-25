@@ -27242,6 +27242,13 @@
 "The Royal Philharmonic Orchestra"
 ]
 },
+"aspecialguest": {
+"checked": "1970-01-01T00:00:00+00:00",
+"linksChecked": "2026-12-25T06:08:50+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
+"name": "A Special Guest!"
+},
 "aspecialtheatricalperformance": {
 "checked": "2026-11-12T07:36:32+00:00",
 "linksChecked": "2026-11-12T07:37:25+00:00",
@@ -88361,15 +88368,11 @@
 },
 "cullendayne": {
 "appleUrl": "https://music.apple.com/us/artist/cullen-dayne/6792374685?uo=4",
-"checked": "2026-11-25T01:46:20+00:00",
+"checked": "2026-12-25T06:19:57+00:00",
 "fans": 0,
 "genre": null,
 "image": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
-"links": {
-"instagram": "https://www.instagram.com/cullendayne/",
-"spotify": "https://open.spotify.com/artist/58jVHXBXLjGyF9OQL7fpRR"
-},
-"linksChecked": "2026-11-25T01:46:24+00:00",
+"linksChecked": "2026-12-25T06:20:02+00:00",
 "linksMatch": "no match",
 "linksVersion": 2,
 "name": "Cullen Dayne",
@@ -117655,6 +117658,9 @@
 "fans": 1,
 "genre": null,
 "image": "https://cdn-images.dzcdn.net/images/artist/66f75223144f25e33f690ec273d2c200/250x250-000000-80-0-0.jpg",
+"linksChecked": "2026-12-25T06:14:23+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "Dusk Dept.",
 "related": []
 },
@@ -118252,6 +118258,9 @@
 },
 "dwightyoakamandfriends": {
 "checked": "2026-12-24T23:03:24+00:00",
+"linksChecked": "2026-12-25T06:08:50+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "Dwight Yoakam and Friends"
 },
 "dxllface": {
@@ -124543,6 +124552,9 @@
 },
 "ellalangleyexperienceatributetoamoderncountrysensation": {
 "checked": "2026-12-24T23:16:21+00:00",
+"links": {
+"instagram": "https://www.instagram.com/ellalangleyexp/"
+},
 "linksChecked": "2026-12-24T23:16:33+00:00",
 "linksMatch": "no match",
 "linksVersion": 2,
@@ -148833,6 +148845,9 @@
 },
 "garynovakandcompany": {
 "checked": "2026-12-24T14:02:03+00:00",
+"linksChecked": "2026-12-25T06:08:50+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "GARY NOVAK & Company"
 },
 "garynuman": {
@@ -158673,6 +158688,28 @@
 "linksMatch": "no match",
 "linksVersion": 2,
 "name": "Gregory Stewart\u2019s Unforgettable"
+},
+"gregoryuhlmann": {
+"appleUrl": "https://music.apple.com/us/artist/gregory-uhlmann/1075451567?uo=4",
+"checked": "2026-12-25T06:08:34+00:00",
+"fans": 129,
+"genre": "Jazz",
+"image": "https://cdn-images.dzcdn.net/images/artist/da079422d2a6394a395734d7852a4a53/250x250-000000-80-0-0.jpg",
+"name": "Gregory Uhlmann",
+"related": [
+"Oren Ambarchi",
+"Kara-lis Coverdale",
+"Cole Pulice",
+"SML",
+"Eliana Glass",
+"Tara Clerkin Trio",
+"Ben Lamar Gay",
+"Hayden Pedigo",
+"Alabaster Deplume",
+"More Eaze",
+"Akusmi",
+"Corto.Alto"
+]
 },
 "gregproops": {
 "appleUrl": "https://books.apple.com/us/author/greg-proops/id2824963?uo=4",
@@ -179560,6 +179597,12 @@
 "fans": 3,
 "genre": "Rock",
 "image": "https://cdn-images.dzcdn.net/images/artist/8b13e7605177194bd3786e3987ab3f3e/250x250-000000-80-0-0.jpg",
+"links": {
+"bandcamp": "https://inretrograde.bandcamp.com/"
+},
+"linksChecked": "2026-12-25T06:14:23+00:00",
+"linksMatch": "only",
+"linksVersion": 2,
 "name": "In Retrograde",
 "related": []
 },
@@ -182169,10 +182212,7 @@
 "related": []
 },
 "itcamefromsandiego": {
-"checked": "2026-11-25T01:37:02+00:00",
-"linksChecked": "2026-11-25T01:38:16+00:00",
-"linksMatch": "no match",
-"linksVersion": 2,
+"checked": "2026-12-25T06:08:34+00:00",
 "name": "It Came From San Diego"
 },
 "itchyo": {
@@ -191916,6 +191956,28 @@
 "linksMatch": "no match",
 "linksVersion": 2,
 "name": "Jerry \u201cHot Rod\u201d De Mink"
+},
+"jerryjoseph": {
+"appleUrl": "https://music.apple.com/us/artist/jerry-joseph/6941590?uo=4",
+"checked": "2026-12-25T06:08:34+00:00",
+"fans": 125,
+"genre": "Rock",
+"image": "https://cdn-images.dzcdn.net/images/artist/9c46852a91e3b6e33553ae15ac500f2c/250x250-000000-80-0-0.jpg",
+"name": "Jerry Joseph",
+"related": [
+"Laetitia Sheriff",
+"Kat Onoma",
+"The Married Monk",
+"Cash Savage and the Last Drinks",
+"Ultra Orange",
+"CANNIBALE",
+"Le Villejuif Underground",
+"Puts Marie",
+"French Cowboy",
+"The Good, The Bad & The Queen",
+"The Legendary Tigerman",
+"L'Epee"
+]
 },
 "jerrykosakwbluescontraption": {
 "checked": "2026-12-12T07:35:44+00:00",
@@ -209038,6 +209100,9 @@
 },
 "kearnage": {
 "checked": "2026-12-24T23:03:24+00:00",
+"linksChecked": "2026-12-25T06:08:50+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "Kearnage"
 },
 "keatonthandi": {
@@ -225658,6 +225723,16 @@
 "fans": 650,
 "genre": "Techno",
 "image": "https://cdn-images.dzcdn.net/images/artist/cd097c90f091b01bd2006d3f29beb493/250x250-000000-80-0-0.jpg",
+"links": {
+"applemusic": "https://music.apple.com/gb/artist/467963803",
+"instagram": "https://www.instagram.com/leeann_roberts/",
+"soundcloud": "https://soundcloud.com/leeannroberts",
+"spotify": "https://open.spotify.com/artist/0vemAVjLY9Dbz229ZqRlT1",
+"website": "https://www.leeannroberts.com/"
+},
+"linksChecked": "2026-12-25T06:14:23+00:00",
+"linksMatch": "apple",
+"linksVersion": 2,
 "name": "LEE ANN ROBERTS",
 "related": [
 "Airod",
@@ -226810,6 +226885,9 @@
 },
 "lennybole": {
 "checked": "2026-12-23T23:18:37+00:00",
+"linksChecked": "2026-12-25T06:20:02+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "Lenny Bole"
 },
 "lennykaye": {
@@ -257488,8 +257566,12 @@
 "genre": "Rock",
 "image": "https://cdn-images.dzcdn.net/images/artist/27c74416a3bb22af9c9dcb8d4882fe2e/250x250-000000-80-0-0.jpg",
 "links": {
+"bandcamp": "https://michaelmichaelmotorcycleband.bandcamp.com/",
 "spotify": "https://open.spotify.com/artist/7gBxXgf1UhFKHiAk0kWesC"
 },
+"linksChecked": "2026-12-25T06:14:23+00:00",
+"linksMatch": "only",
+"linksVersion": 2,
 "name": "Michael Michael Motorcycle",
 "related": []
 },
@@ -332102,6 +332184,12 @@
 "fans": 814,
 "genre": "Rock",
 "image": "https://cdn-images.dzcdn.net/images/artist/6b4ad74229d167ca898002d0c664e30d/250x250-000000-80-0-0.jpg",
+"links": {
+"website": "http://www.scarletsremains.com/"
+},
+"linksChecked": "2026-12-25T06:14:23+00:00",
+"linksMatch": "only",
+"linksVersion": 2,
 "name": "Scarlet's Remains",
 "related": [
 "Horror Vacui",
@@ -377362,6 +377450,9 @@
 "links": {
 "instagram": "https://www.instagram.com/tmotv2026"
 },
+"linksChecked": "2026-12-25T06:14:23+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "TMOTV: The Music of Tom Verlaine"
 },
 "tmple": {
@@ -389675,6 +389766,13 @@
 "linksVersion": 2,
 "name": "uring Earthquake"
 },
+"uringerikrivera": {
+"checked": "1970-01-01T00:00:00+00:00",
+"linksChecked": "2026-12-25T06:08:50+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
+"name": "uring: Erik Rivera"
+},
 "uringpottymouthchix": {
 "checked": "1970-01-01T00:00:00+00:00",
 "linksChecked": "2026-11-05T23:07:53+00:00",
@@ -390106,6 +390204,9 @@
 },
 "valentinesdayspecial": {
 "checked": "2026-12-25T01:54:10+00:00",
+"linksChecked": "2026-12-25T06:20:02+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "Valentine\u2019s Day Special"
 },
 "valentinesspectacular": {
@@ -399230,6 +399331,10 @@
 "linksVersion": 2,
 "name": "Westerleys"
 },
+"westerliesplaybillfrisell": {
+"checked": "2026-12-25T06:08:34+00:00",
+"name": "The Westerlies Play Bill Frisell"
+},
 "westernconference": {
 "appleUrl": "https://music.apple.com/us/artist/the-western-conference/251797624?uo=4",
 "checked": "2026-11-14T01:19:27+00:00",
@@ -406695,6 +406800,9 @@
 "fans": 0,
 "genre": "Hip-Hop/Rap",
 "image": "https://cdn-images.dzcdn.net/images/artist/1a70d8c2a21cbe77da9f69e85646a919/250x250-000000-80-0-0.jpg",
+"linksChecked": "2026-12-25T06:20:02+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "Y3RT",
 "related": []
 },
