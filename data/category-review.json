@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-24T23:17:40+00:00",
- "corrected": 5610,
+ "generatedAt": "2026-12-25T01:03:32+00:00",
+ "corrected": 5609,
  "questions": [
   {
    "key": "gazillionbubbleshow",
@@ -783,6 +783,26 @@
    "count": 1
   },
   {
+   "key": "youngandstrangemagicandothernonsense",
+   "name": "Young & Strange: Magic And Other Nonsense",
+   "suggested": "comedy",
+   "listedAs": {
+    "comedy": 2,
+    "theater": 1
+   },
+   "shows": [
+    {
+     "city": "Honolulu",
+     "venue": "Hawaii Theatre",
+     "title": "Young & Strange: Magic And Other Nonsense",
+     "start": "2027-04-02T00:00:00-10:00",
+     "category": "theater",
+     "url": "https://hawaiitheatre.my.salesforce-sites.com/ticket/#/instances/a0FUl00000DCR9pMAH"
+    }
+   ],
+   "count": 1
+  },
+  {
    "key": "viennagirlschoir",
    "name": "Vienna Girl's Choir",
    "suggested": "theater",
@@ -901,6 +921,26 @@
      "start": "2027-04-30T19:30:00-04:00",
      "category": "music",
      "url": "https://columbussymphony.com/event/beethovens-ode-to-joy/2027-04-30/"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "kevinsullivan",
+   "name": "Kevin Sullivan",
+   "suggested": "comedy",
+   "listedAs": {
+    "comedy": 1,
+    "music": 1
+   },
+   "shows": [
+    {
+     "city": "Grand Rapids",
+     "venue": "The Intersection",
+     "title": "Kevin Sullivan",
+     "start": "2027-05-08T19:30:00-04:00",
+     "category": "music",
+     "url": "https://sectionlive.com/event/kevin-sullivan/the-intersection/grand-rapids-michigan/"
     }
    ],
    "count": 1
