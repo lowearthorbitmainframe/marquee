@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-25T09:38:44+00:00",
- "corrected": 5589,
+ "generatedAt": "2026-12-25T11:43:59+00:00",
+ "corrected": 5612,
  "questions": [
   {
    "key": "gazillionbubbleshow",
@@ -34,6 +34,26 @@
     }
    ],
    "count": 17
+  },
+  {
+   "key": "lasvegas",
+   "name": "Las Vegas",
+   "suggested": "comedy",
+   "listedAs": {
+    "comedy": 1,
+    "music": 1
+   },
+   "shows": [
+    {
+     "city": "Las Vegas",
+     "venue": "Las Vegas Outdoor Adventures",
+     "title": "Las Vegas: The Australian Bee Gees Show",
+     "start": "2026-12-26T18:00:00-08:00",
+     "category": "music",
+     "url": "https://feverup.com/m/693386"
+    }
+   ],
+   "count": 1
   },
   {
    "key": "lizardloungepoetryjamblakenewmangroup",
@@ -871,6 +891,42 @@
     }
    ],
    "count": 7
+  },
+  {
+   "key": "johnadams",
+   "name": "John Adams",
+   "suggested": "theater",
+   "listedAs": {
+    "music": 1,
+    "theater": 1
+   },
+   "shows": [
+    {
+     "city": "Los Angeles",
+     "venue": "Walt Disney Concert Hall",
+     "title": "John Adams",
+     "start": "2027-04-16T20:00:00-07:00",
+     "category": "music",
+     "url": "https://www.laphil.com/events/instances/r5c63hjh/2027-04-16/john-adams"
+    },
+    {
+     "city": "Los Angeles",
+     "venue": "Walt Disney Concert Hall",
+     "title": "John Adams",
+     "start": "2027-04-17T20:00:00-07:00",
+     "category": "music",
+     "url": "https://www.laphil.com/events/instances/fcvq8gka/2027-04-17/john-adams"
+    },
+    {
+     "city": "Los Angeles",
+     "venue": "Walt Disney Concert Hall",
+     "title": "John Adams",
+     "start": "2027-04-18T14:00:00-07:00",
+     "category": "music",
+     "url": "https://www.laphil.com/events/instances/ncxxg65w/2027-04-18/john-adams"
+    }
+   ],
+   "count": 3
   },
   {
    "key": "dearsoldierboy",
