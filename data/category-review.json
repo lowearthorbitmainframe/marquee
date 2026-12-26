@@ -1,26 +1,39 @@
 {
- "generatedAt": "2026-12-26T09:05:12+00:00",
- "corrected": 5625,
+ "generatedAt": "2026-12-26T11:12:46+00:00",
+ "corrected": 5614,
  "questions": [
   {
-   "key": "lasvegas",
-   "name": "Las Vegas",
-   "suggested": "comedy",
-   "listedAs": {
-    "comedy": 1,
-    "music": 1
-   },
+   "key": "gazillionbubbleshow",
+   "name": "Gazillion Bubble Show (NY)",
+   "suggested": null,
+   "listedAs": {},
    "shows": [
     {
-     "city": "Las Vegas",
-     "venue": "Las Vegas Outdoor Adventures",
-     "title": "Las Vegas: The Australian Bee Gees Show",
-     "start": "2026-12-26T18:00:00-08:00",
-     "category": "music",
-     "url": "https://feverup.com/m/693386"
+     "city": "New York City",
+     "venue": "New World Stages - Stage 2",
+     "title": "Gazillion Bubble Show",
+     "start": "2026-12-26T11:00:00-05:00",
+     "category": "other",
+     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAA9ub"
+    },
+    {
+     "city": "New York City",
+     "venue": "New World Stages - Stage 2",
+     "title": "Gazillion Bubble Show",
+     "start": "2026-12-26T14:00:00-05:00",
+     "category": "other",
+     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAA9u_"
+    },
+    {
+     "city": "New York City",
+     "venue": "New World Stages - Stage 2",
+     "title": "Gazillion Bubble Show",
+     "start": "2026-12-26T16:30:00-05:00",
+     "category": "other",
+     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAA9uO"
     }
    ],
-   "count": 1
+   "count": 16
   },
   {
    "key": "lizardloungepoetryjamblakenewmangroup",
@@ -805,6 +818,27 @@
      "start": "2027-04-06T19:30:00-04:00",
      "category": "music",
      "url": "https://www.openingnights.fsu.edu/show-details/vienna-girls-choir"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "daraobriainrecreation",
+   "name": "Dara Ó Briain: Re:Creation",
+   "suggested": "comedy",
+   "listedAs": {
+    "comedy": 1,
+    "music": 1,
+    "theater": 1
+   },
+   "shows": [
+    {
+     "city": "New York City",
+     "venue": "Town Hall",
+     "title": "Dara Ó Briain: Re:Creation",
+     "start": "2027-04-09T19:30:00-04:00",
+     "category": "theater",
+     "url": "https://www.ticketmaster.com/dara-o-briain-recreation-new-york-new-york-04-09-2027/event/03006588B4971F36"
     }
    ],
    "count": 1
