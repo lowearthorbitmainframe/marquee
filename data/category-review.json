@@ -1,40 +1,7 @@
 {
- "generatedAt": "2026-12-26T19:41:40+00:00",
- "corrected": 5605,
+ "generatedAt": "2026-12-26T20:17:19+00:00",
+ "corrected": 5615,
  "questions": [
-  {
-   "key": "gazillionbubbleshow",
-   "name": "Gazillion Bubble Show (NY)",
-   "suggested": null,
-   "listedAs": {},
-   "shows": [
-    {
-     "city": "New York City",
-     "venue": "New World Stages - Stage 2",
-     "title": "Gazillion Bubble Show",
-     "start": "2026-12-26T11:00:00-05:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAA9ub"
-    },
-    {
-     "city": "New York City",
-     "venue": "New World Stages - Stage 2",
-     "title": "Gazillion Bubble Show",
-     "start": "2026-12-26T14:00:00-05:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAA9u_"
-    },
-    {
-     "city": "New York City",
-     "venue": "New World Stages - Stage 2",
-     "title": "Gazillion Bubble Show",
-     "start": "2026-12-26T16:30:00-05:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAA9uO"
-    }
-   ],
-   "count": 16
-  },
   {
    "key": "lizardloungepoetryjamblakenewmangroup",
    "name": "Lizard Lounge Poetry Jam-Blake Newman Group",
@@ -79,6 +46,23 @@
     }
    ],
    "count": 2
+  },
+  {
+   "key": "marriagecanbemurder",
+   "name": "Marriage Can Be Murder",
+   "suggested": null,
+   "listedAs": {},
+   "shows": [
+    {
+     "city": "Las Vegas",
+     "venue": "Cabrisse Kitchen & Bar at Palms Place - NV",
+     "title": "Marriage Can Be Murder - Guests Under 18 Require Accompanying Adult",
+     "start": "2026-12-29T19:00:00-08:00",
+     "category": "other",
+     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAk4P-"
+    }
+   ],
+   "count": 1
   },
   {
    "key": "adragqueenchristmas",
