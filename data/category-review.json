@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-27T20:33:53+00:00",
- "corrected": 5536,
+ "generatedAt": "2026-12-27T22:34:02+00:00",
+ "corrected": 5532,
  "questions": [
   {
    "key": "lizardloungepoetryjamblakenewmangroup",
@@ -187,6 +187,26 @@
     }
    ],
    "count": 2
+  },
+  {
+   "key": "friendsandfamily",
+   "name": "Friends & Family",
+   "suggested": "comedy",
+   "listedAs": {
+    "comedy": 1,
+    "music": 1
+   },
+   "shows": [
+    {
+     "city": "Indianapolis",
+     "venue": "HI-FI",
+     "title": "Friends & Family: An R&B Day Party",
+     "start": "2027-01-17T16:00:00-05:00",
+     "category": "music",
+     "url": "https://hifiindy.com/event/friends-family-an-rb-day-party-jan-2027/"
+    }
+   ],
+   "count": 1
   },
   {
    "key": "broadwayunscripted",
