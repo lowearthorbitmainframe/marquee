@@ -17435,6 +17435,13 @@
 "linksVersion": 2,
 "name": "American Youth Philharmonic Orchestra"
 },
+"americasgottalent": {
+"checked": "1970-01-01T00:00:00+00:00",
+"linksChecked": "2026-12-27T13:26:31+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
+"name": "America\u2019s Got Talent)"
+},
 "americasvanhalenexperience": {
 "checked": "2026-12-26T15:32:20+00:00",
 "name": "America\u2019s Van Halen Experience"
@@ -35978,6 +35985,15 @@
 "Cujo",
 "Q Funktion"
 ]
+},
+"basiccable": {
+"appleUrl": "https://music.apple.com/us/artist/basic-cable/1437544582?uo=4",
+"checked": "2026-12-27T13:26:07+00:00",
+"fans": 3,
+"genre": "Hip-Hop/Rap",
+"image": "https://cdn-images.dzcdn.net/images/artist/3c5408bb9c46075db42dbcd1d06ade5b/250x250-000000-80-0-0.jpg",
+"name": "BASIC CABLE",
+"related": []
 },
 "basicwithchrisforsyth": {
 "checked": "2026-11-15T07:32:24+00:00",
@@ -118629,6 +118645,13 @@
 "genre": "R&B/Soul",
 "name": "Dr. Lunch"
 },
+"drmrluck": {
+"checked": "2026-12-27T13:26:07+00:00",
+"linksChecked": "2026-12-27T13:26:31+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
+"name": "Dr. Mr. Luck"
+},
 "droidsattack": {
 "appleUrl": "https://music.apple.com/us/artist/droids-attack/183315855?uo=4",
 "checked": "2026-12-22T14:21:22+00:00",
@@ -126736,6 +126759,15 @@
 "Eddie And The Getaway",
 "Kasey Tyndall"
 ]
+},
+"elijahspencer": {
+"appleUrl": "https://music.apple.com/us/artist/elijah-spencer/1005675318?uo=4",
+"checked": "2026-12-27T13:26:07+00:00",
+"fans": 0,
+"genre": "Rock",
+"image": "https://cdn-images.dzcdn.net/images/artist//250x250-000000-80-0-0.jpg",
+"name": "Elijah Spencer",
+"related": []
 },
 "elijahwellsgroceries": {
 "checked": "2026-11-13T13:27:00+00:00",
@@ -160307,6 +160339,15 @@
 "name": "GR3G",
 "related": []
 },
+"grabbers": {
+"appleUrl": "https://music.apple.com/us/artist/the-grabbers/282800295?uo=4",
+"checked": "2026-12-27T13:26:07+00:00",
+"fans": 24,
+"genre": "Punk",
+"image": "https://cdn-images.dzcdn.net/images/artist/9e904c26610df388f4e3fbcdd5555aef/250x250-000000-80-0-0.jpg",
+"name": "The Grabbers",
+"related": []
+},
 "grabbitz": {
 "appleUrl": "https://music.apple.com/us/artist/grabbitz/580230876?uo=4",
 "checked": "2026-11-12T10:49:49+00:00",
@@ -173133,6 +173174,15 @@
 "linksVersion": 2,
 "name": "High on Fire plus"
 },
+"highpriest": {
+"appleUrl": "https://music.apple.com/us/artist/high-priest/1716099463?uo=4",
+"checked": "2026-12-27T13:26:07+00:00",
+"fans": 92,
+"genre": "Metal",
+"image": "https://cdn-images.dzcdn.net/images/artist/803ab9500ae4aa65673d218a742c4800/250x250-000000-80-0-0.jpg",
+"name": "High Priest",
+"related": []
+},
 "highpriestess": {
 "appleUrl": "https://music.apple.com/us/artist/the-high-priestess/1785786116?uo=4",
 "checked": "2026-10-31T03:16:23+00:00",
@@ -177034,6 +177084,16 @@
 "linksMatch": "no match",
 "linksVersion": 2,
 "name": "host Daryl Nitz"
+},
+"hosted": {
+"checked": "1970-01-01T00:00:00+00:00",
+"links": {
+"podcast": "https://podcasts.apple.com/us/podcast/lets-rap-about-it-hosted-by-fabolous-maino-dave-east/id1845657564"
+},
+"linksChecked": "2026-12-27T13:26:31+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
+"name": "Hosted"
 },
 "hostessbettywetter": {
 "checked": "2026-12-15T07:08:05+00:00",
@@ -220335,6 +220395,10 @@
 "Vs Self"
 ]
 },
+"kisstroyer": {
+"checked": "2026-12-27T13:33:58+00:00",
+"name": "Kisstroyer"
+},
 "kissyfit": {
 "appleUrl": "https://music.apple.com/us/artist/kissy-fit/6803228860?uo=4",
 "checked": "2026-12-11T07:08:53+00:00",
@@ -230870,6 +230934,35 @@
 "image": "https://cdn-images.dzcdn.net/images/artist/dd8dfc4b1aaf62711fccce4db00916e8/250x250-000000-80-0-0.jpg",
 "name": "The Leather Uppers",
 "related": []
+},
+"leatherwolf": {
+"appleUrl": "https://music.apple.com/us/artist/leatherwolf/159747359?uo=4",
+"checked": "2026-12-27T13:26:07+00:00",
+"fans": 1285,
+"genre": "Metal",
+"image": "https://cdn-images.dzcdn.net/images/artist/bcaba8d3deb41593f95beed5eb3aac41/250x250-000000-80-0-0.jpg",
+"links": {
+"spotify": "https://open.spotify.com/artist/1e4sTndn6XYL3IOvmuWpsJ",
+"website": "http://www.leatherwolfmusic.com/"
+},
+"linksChecked": "2026-12-27T13:26:31+00:00",
+"linksMatch": "only",
+"linksVersion": 2,
+"name": "Leatherwolf",
+"related": [
+"Icon",
+"Dokken",
+"Fifth Angel",
+"Y&T",
+"Lillian Axe",
+"Rough Cutt",
+"Quiet Riot",
+"220 Volt",
+"McAuley Schenker Group",
+"Lee Aaron",
+"Krokus",
+"Malice"
+]
 },
 "leaveittocleaver": {
 "appleUrl": "https://music.apple.com/us/artist/leave-it-to-cleaver/1617936800?uo=4",
@@ -269813,6 +269906,13 @@
 "name": "Model Shop ",
 "related": []
 },
+"moderatedbyjaylightcomedycentral": {
+"checked": "1970-01-01T00:00:00+00:00",
+"linksChecked": "2026-12-27T13:26:31+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
+"name": "moderated by Jay Light (Comedy Central"
+},
 "modernalibi": {
 "appleUrl": "https://music.apple.com/us/artist/modern-alibi/1668602958?uo=4",
 "checked": "2026-12-05T01:33:52+00:00",
@@ -281615,6 +281715,13 @@
 "linksMatch": "no match",
 "linksVersion": 2,
 "name": "Netflix"
+},
+"netflixisajokefestival": {
+"checked": "1970-01-01T00:00:00+00:00",
+"linksChecked": "2026-12-27T13:26:31+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
+"name": "Netflix is a Joke Festival"
 },
 "netherfriends": {
 "appleUrl": "https://music.apple.com/us/artist/netherfriends/290189450?uo=4",
@@ -376169,6 +376276,11 @@
 },
 "swanlakebyinternationalballetstars": {
 "checked": "2026-12-27T11:15:32+00:00",
+"links": {
+"instagram": "https://www.instagram.com/internationalballetstars/",
+"tiktok": "https://www.tiktok.com/@internationalballetstars",
+"youtube": "https://www.youtube.com/@InternationalBalletStars"
+},
 "name": "SWAN LAKE BY INTERNATIONAL BALLET STARS"
 },
 "swanlakebytheunitedeuropeanballetcompany": {
@@ -413219,6 +413331,9 @@
 },
 "wigglewednesday": {
 "checked": "2026-12-25T14:05:14+00:00",
+"linksChecked": "2026-12-27T13:34:02+00:00",
+"linksMatch": "no match",
+"linksVersion": 2,
 "name": "Wiggle Wednesday"
 },
 "wilco": {
