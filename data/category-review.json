@@ -1,7 +1,40 @@
 {
- "generatedAt": "2026-12-27T09:07:13+00:00",
- "corrected": 5557,
+ "generatedAt": "2026-12-27T11:17:52+00:00",
+ "corrected": 5547,
  "questions": [
+  {
+   "key": "gazillionbubbleshow",
+   "name": "Gazillion Bubble Show (NY)",
+   "suggested": null,
+   "listedAs": {},
+   "shows": [
+    {
+     "city": "New York City",
+     "venue": "New World Stages - Stage 2",
+     "title": "Gazillion Bubble Show",
+     "start": "2026-12-27T12:00:00-05:00",
+     "category": "other",
+     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAA9u-"
+    },
+    {
+     "city": "New York City",
+     "venue": "New World Stages - Stage 2",
+     "title": "Gazillion Bubble Show",
+     "start": "2026-12-27T15:00:00-05:00",
+     "category": "other",
+     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAA9ux"
+    },
+    {
+     "city": "New York City",
+     "venue": "New World Stages - Stage 2",
+     "title": "Gazillion Bubble Show",
+     "start": "2026-12-28T11:00:00-05:00",
+     "category": "other",
+     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAA9uN"
+    }
+   ],
+   "count": 15
+  },
   {
    "key": "lizardloungepoetryjamblakenewmangroup",
    "name": "Lizard Lounge Poetry Jam-Blake Newman Group",
@@ -550,6 +583,23 @@
      "start": "2027-02-28T20:00:00-05:00",
      "category": "other",
      "url": "https://www.ticketmaster.com/super-carlin-brothers-charlotte-north-carolina-02-28-2027/event/2D00655E94347086"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "failboatandjaymojithestupidsimplegameshow",
+   "name": "Failboat",
+   "suggested": null,
+   "listedAs": {},
+   "shows": [
+    {
+     "city": "New York City",
+     "venue": "The Bell House",
+     "title": "Failboat & Jaymoji: The Stupid Simple Gameshow",
+     "start": "2027-03-09T19:30:00-05:00",
+     "category": "other",
+     "url": "https://www.ticketmaster.com/failboat-jaymoji-the-stupid-simple-gameshow-brooklyn-new-york-03-09-2027/event/300065720E840E21"
     }
    ],
    "count": 1
