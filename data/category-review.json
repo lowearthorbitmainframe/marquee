@@ -1,7 +1,60 @@
 {
- "generatedAt": "2026-12-28T10:16:26+00:00",
- "corrected": 5486,
+ "generatedAt": "2026-12-28T13:09:58+00:00",
+ "corrected": 5484,
  "questions": [
+  {
+   "key": "gazillionbubbleshow",
+   "name": "Gazillion Bubble Show (NY)",
+   "suggested": null,
+   "listedAs": {},
+   "shows": [
+    {
+     "city": "New York City",
+     "venue": "New World Stages - Stage 2",
+     "title": "Gazillion Bubble Show",
+     "start": "2026-12-28T11:00:00-05:00",
+     "category": "other",
+     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAA9uN"
+    },
+    {
+     "city": "New York City",
+     "venue": "New World Stages - Stage 2",
+     "title": "Gazillion Bubble Show",
+     "start": "2026-12-28T14:00:00-05:00",
+     "category": "other",
+     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAA9u0"
+    },
+    {
+     "city": "New York City",
+     "venue": "New World Stages - Stage 2",
+     "title": "Gazillion Bubble Show",
+     "start": "2026-12-29T11:00:00-05:00",
+     "category": "other",
+     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAA9uJ"
+    }
+   ],
+   "count": 13
+  },
+  {
+   "key": "lasvegas",
+   "name": "Las Vegas",
+   "suggested": "comedy",
+   "listedAs": {
+    "comedy": 1,
+    "music": 1
+   },
+   "shows": [
+    {
+     "city": "Las Vegas",
+     "venue": "Las Vegas Outdoor Adventures",
+     "title": "Las Vegas: The Australian Bee Gees Show",
+     "start": "2026-12-28T18:00:00-08:00",
+     "category": "music",
+     "url": "https://feverup.com/m/693386"
+    }
+   ],
+   "count": 1
+  },
   {
    "key": "sloppyboys",
    "name": "THE SLOPPY BOYS",
