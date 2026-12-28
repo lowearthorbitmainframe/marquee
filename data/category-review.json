@@ -1,24 +1,7 @@
 {
- "generatedAt": "2026-12-28T06:54:25+00:00",
- "corrected": 5516,
+ "generatedAt": "2026-12-28T10:16:26+00:00",
+ "corrected": 5486,
  "questions": [
-  {
-   "key": "lizardloungepoetryjamblakenewmangroup",
-   "name": "Lizard Lounge Poetry Jam-Blake Newman Group",
-   "suggested": null,
-   "listedAs": {},
-   "shows": [
-    {
-     "city": "Boston",
-     "venue": "Lizard Lounge",
-     "title": "Lizard Lounge Poetry Jam-Blake Newman Group",
-     "start": "2026-12-27T19:00:00-05:00",
-     "category": "other",
-     "url": "https://lizardloungeclub.com/event/lizard-lounge-poetry-jam-blake-newman-group-2/"
-    }
-   ],
-   "count": 1
-  },
   {
    "key": "sloppyboys",
    "name": "THE SLOPPY BOYS",
@@ -108,6 +91,23 @@
     }
    ],
    "count": 2
+  },
+  {
+   "key": "hellbound2yearanniversary",
+   "name": "HELLBOUND 2 YEAR ANNIVERSARY",
+   "suggested": null,
+   "listedAs": {},
+   "shows": [
+    {
+     "city": "Boston",
+     "venue": "Sonia",
+     "title": "HELLBOUND 2 YEAR ANNIVERSARY",
+     "start": "2027-01-10T20:00:00-05:00",
+     "category": "other",
+     "url": "https://www.ticketweb.com/event/hellbound-2-year-anniversary-sonia-tickets/15142713"
+    }
+   ],
+   "count": 1
   },
   {
    "key": "dakhabrakha",
@@ -258,26 +258,6 @@
      "start": "2027-01-23T14:00:00-06:00",
      "category": "other",
      "url": "https://www.ardenland.net/shows/tabithabrownaheartfullofwishes"
-    }
-   ],
-   "count": 1
-  },
-  {
-   "key": "anastasia",
-   "name": "Anastasia",
-   "suggested": "theater",
-   "listedAs": {
-    "music": 1,
-    "theater": 2
-   },
-   "shows": [
-    {
-     "city": "Baltimore",
-     "venue": "Le Mondo",
-     "title": "Anastasia (RVA) + Deathreefer (HVA) + Born of Plagues + Lowlifer (AVA)",
-     "start": "2027-01-24T19:00:00-05:00",
-     "category": "music",
-     "url": "https://lemondo.org/events/music-anastasia-rva-deathreefer-hva-born-of-plagues-lowlifer-ava"
     }
    ],
    "count": 1
