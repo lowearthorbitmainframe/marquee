@@ -1,60 +1,7 @@
 {
- "generatedAt": "2026-12-28T13:09:58+00:00",
- "corrected": 5484,
+ "generatedAt": "2026-12-28T19:51:13+00:00",
+ "corrected": 5594,
  "questions": [
-  {
-   "key": "gazillionbubbleshow",
-   "name": "Gazillion Bubble Show (NY)",
-   "suggested": null,
-   "listedAs": {},
-   "shows": [
-    {
-     "city": "New York City",
-     "venue": "New World Stages - Stage 2",
-     "title": "Gazillion Bubble Show",
-     "start": "2026-12-28T11:00:00-05:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAA9uN"
-    },
-    {
-     "city": "New York City",
-     "venue": "New World Stages - Stage 2",
-     "title": "Gazillion Bubble Show",
-     "start": "2026-12-28T14:00:00-05:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAA9u0"
-    },
-    {
-     "city": "New York City",
-     "venue": "New World Stages - Stage 2",
-     "title": "Gazillion Bubble Show",
-     "start": "2026-12-29T11:00:00-05:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAA9uJ"
-    }
-   ],
-   "count": 13
-  },
-  {
-   "key": "lasvegas",
-   "name": "Las Vegas",
-   "suggested": "comedy",
-   "listedAs": {
-    "comedy": 1,
-    "music": 1
-   },
-   "shows": [
-    {
-     "city": "Las Vegas",
-     "venue": "Las Vegas Outdoor Adventures",
-     "title": "Las Vegas: The Australian Bee Gees Show",
-     "start": "2026-12-28T18:00:00-08:00",
-     "category": "music",
-     "url": "https://feverup.com/m/693386"
-    }
-   ],
-   "count": 1
-  },
   {
    "key": "sloppyboys",
    "name": "THE SLOPPY BOYS",
@@ -84,68 +31,6 @@
    "count": 2
   },
   {
-   "key": "marriagecanbemurder",
-   "name": "Marriage Can Be Murder",
-   "suggested": null,
-   "listedAs": {},
-   "shows": [
-    {
-     "city": "Las Vegas",
-     "venue": "Cabrisse Kitchen & Bar at Palms Place - NV",
-     "title": "Marriage Can Be Murder - Guests Under 18 Require Accompanying Adult",
-     "start": "2026-12-29T19:00:00-08:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAk4P-"
-    }
-   ],
-   "count": 1
-  },
-  {
-   "key": "adragqueenchristmas",
-   "name": "A Drag Queen Christmas",
-   "suggested": null,
-   "listedAs": {},
-   "shows": [
-    {
-     "city": "Jacksonville",
-     "venue": "Florida Theatre Jacksonville",
-     "title": "A Drag Queen Christmas",
-     "start": "2026-12-29T19:30:00-05:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1A7P7oA"
-    }
-   ],
-   "count": 1
-  },
-  {
-   "key": "beethovensninth",
-   "name": "Beethoven's Ninth",
-   "suggested": "theater",
-   "listedAs": {
-    "music": 1,
-    "theater": 1
-   },
-   "shows": [
-    {
-     "city": "Baltimore",
-     "venue": "Joseph Meyerhoff Symphony Hall",
-     "title": "Beethoven's Ninth: New Year's Celebration",
-     "start": "2027-01-01T20:00:00-05:00",
-     "category": "music",
-     "url": "https://my.bsomusic.org/20346/20394"
-    },
-    {
-     "city": "Baltimore",
-     "venue": "Joseph Meyerhoff Symphony Hall",
-     "title": "Beethoven's Ninth: New Year's Celebration",
-     "start": "2027-01-03T15:00:00-05:00",
-     "category": "music",
-     "url": "https://my.bsomusic.org/20346/20396"
-    }
-   ],
-   "count": 2
-  },
-  {
    "key": "hellbound2yearanniversary",
    "name": "HELLBOUND 2 YEAR ANNIVERSARY",
    "suggested": null,
@@ -163,26 +48,6 @@
    "count": 1
   },
   {
-   "key": "dakhabrakha",
-   "name": "DakhaBrakha",
-   "suggested": "music",
-   "listedAs": {
-    "music": 4,
-    "theater": 1
-   },
-   "shows": [
-    {
-     "city": "Los Angeles",
-     "venue": "Irvine Barclay Theatre",
-     "title": "DakhaBrakha",
-     "start": "2027-01-15T20:00:00-08:00",
-     "category": "theater",
-     "url": "https://www.thebarclay.org/Online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=A7FAF26C-FC75-49E9-8733-7219F7CAB35B"
-    }
-   ],
-   "count": 1
-  },
-  {
    "key": "elevated",
    "name": "ELEVATED",
    "suggested": null,
@@ -195,23 +60,6 @@
      "start": "2027-01-15T21:00:00-05:00",
      "category": "other",
      "url": "https://www.ticketweb.com/event/elevated-grog-shop-tickets/15086533"
-    }
-   ],
-   "count": 1
-  },
-  {
-   "key": "poetrynightwiththejustpoets",
-   "name": "Poetry Night with the Just Poets",
-   "suggested": null,
-   "listedAs": {},
-   "shows": [
-    {
-     "city": "Rochester",
-     "venue": "The Little Café",
-     "title": "Poetry Night with the Just Poets",
-     "start": "2027-01-17T00:00:00-05:00",
-     "category": "other",
-     "url": "https://thelittle.org/just-poets/"
     }
    ],
    "count": 1
@@ -242,46 +90,6 @@
    "count": 2
   },
   {
-   "key": "friendsandfamily",
-   "name": "Friends & Family",
-   "suggested": "comedy",
-   "listedAs": {
-    "comedy": 1,
-    "music": 1
-   },
-   "shows": [
-    {
-     "city": "Indianapolis",
-     "venue": "HI-FI",
-     "title": "Friends & Family: An R&B Day Party",
-     "start": "2027-01-17T16:00:00-05:00",
-     "category": "music",
-     "url": "https://hifiindy.com/event/friends-family-an-rb-day-party-jan-2027/"
-    }
-   ],
-   "count": 1
-  },
-  {
-   "key": "broadwayunscripted",
-   "name": "Broadway Unscripted",
-   "suggested": "theater",
-   "listedAs": {
-    "music": 1,
-    "theater": 1
-   },
-   "shows": [
-    {
-     "city": "New York City",
-     "venue": "54 Below",
-     "title": "Broadway Unscripted (formerly Broadway’s Next Hit Musical)",
-     "start": "2027-01-17T21:30:00-05:00",
-     "category": "music",
-     "url": "https://54below.org/events/broadway-unscripted-formerly-broadways-next-hit-musical/"
-    }
-   ],
-   "count": 1
-  },
-  {
    "key": "mrjeff",
    "name": "Mr Jeff",
    "suggested": null,
@@ -297,82 +105,6 @@
     }
    ],
    "count": 1
-  },
-  {
-   "key": "tabithabrownaheartfullofwishes",
-   "name": "Tabitha Brown - A Heart Full of Wishes",
-   "suggested": null,
-   "listedAs": {},
-   "shows": [
-    {
-     "city": "Jackson, MS",
-     "venue": "Thalia Mara Hall",
-     "title": "Tabitha Brown - A Heart Full of Wishes",
-     "start": "2027-01-23T14:00:00-06:00",
-     "category": "other",
-     "url": "https://www.ardenland.net/shows/tabithabrownaheartfullofwishes"
-    }
-   ],
-   "count": 1
-  },
-  {
-   "key": "storyslamdayton",
-   "name": "Story Slam Dayton",
-   "suggested": null,
-   "listedAs": {},
-   "shows": [
-    {
-     "city": "Cincinnati",
-     "venue": "The Brightside",
-     "title": "Story Slam Dayton",
-     "start": "2027-01-27T19:00:00-05:00",
-     "category": "other",
-     "url": "https://www.thebrightsidedayton.com/events/story-slam-dayton-21"
-    }
-   ],
-   "count": 1
-  },
-  {
-   "key": "princessbride",
-   "name": "The Princess Bride",
-   "suggested": null,
-   "listedAs": {},
-   "shows": [
-    {
-     "city": "Providence",
-     "venue": "Zeiterion Theatre-MA",
-     "title": "The Princess Bride",
-     "start": "2027-01-29T19:30:00-05:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAv-4Z"
-    }
-   ],
-   "count": 1
-  },
-  {
-   "key": "tompapa",
-   "name": "Tom Papa",
-   "suggested": null,
-   "listedAs": {},
-   "shows": [
-    {
-     "city": "Fort Wayne",
-     "venue": "Blue Gate Performing Arts Center",
-     "title": "Tom Papa",
-     "start": "2027-01-30T19:00:00-05:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAvSAP"
-    },
-    {
-     "city": "Spokane",
-     "venue": "Spokane Live at Spokane Tribe Casino",
-     "title": "Tom Papa",
-     "start": "2027-03-18T20:00:00-07:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AA7xoP"
-    }
-   ],
-   "count": 2
   },
   {
    "key": "strippedtothe90s",
@@ -453,43 +185,6 @@
    "count": 1
   },
   {
-   "key": "scballetpresentssleepingbeauty",
-   "name": "SC Ballet Presents Sleeping Beauty",
-   "suggested": "theater",
-   "listedAs": {
-    "music": 1,
-    "theater": 1
-   },
-   "shows": [
-    {
-     "city": "Charleston, SC",
-     "venue": "The Charleston Music Hall",
-     "title": "SC Ballet Presents Sleeping Beauty",
-     "start": "2027-02-11T19:30:00-05:00",
-     "category": "music",
-     "url": "https://www.ticketmaster.com/sc-ballet-presents-sleeping-beauty-charleston-south-carolina-02-11-2027/event/2D0064A7B493F909"
-    }
-   ],
-   "count": 1
-  },
-  {
-   "key": "madisoncarnaval2027",
-   "name": "Handphibians",
-   "suggested": null,
-   "listedAs": {},
-   "shows": [
-    {
-     "city": "Madison",
-     "venue": "Majestic Theatre",
-     "title": "Madison Carnaval 2027 (Ages 18+)",
-     "start": "2027-02-13T20:00:00-06:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/madison-carnaval-2027-ages-18-madison-wisconsin-02-13-2027/event/07006584B0505C6F"
-    }
-   ],
-   "count": 1
-  },
-  {
    "key": "mauithewriter",
    "name": "Maui The Writer",
    "suggested": "theater",
@@ -546,51 +241,6 @@
    "count": 4
   },
   {
-   "key": "williebarcena",
-   "name": "Willie Barcena",
-   "suggested": "comedy",
-   "listedAs": {
-    "comedy": 2,
-    "music": 1
-   },
-   "shows": [
-    {
-     "city": "Denver",
-     "venue": "Oriental Theater",
-     "title": "Willie Barcena",
-     "start": "2027-02-20T20:00:00-07:00",
-     "category": "music",
-     "url": null
-    }
-   ],
-   "count": 1
-  },
-  {
-   "key": "ytumamatambien",
-   "name": "Y Tu Mama Tambien",
-   "suggested": null,
-   "listedAs": {},
-   "shows": [
-    {
-     "city": "Des Moines",
-     "venue": "Des Moines Civic Center",
-     "title": "Harry Potter and the Deathly Hallows",
-     "start": "2027-02-26T19:30:00-06:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAk3bo"
-    },
-    {
-     "city": "Des Moines",
-     "venue": "Des Moines Civic Center",
-     "title": "Harry Potter and the Deathly Hallows",
-     "start": "2027-02-27T13:30:00-06:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAk3b8"
-    }
-   ],
-   "count": 2
-  },
-  {
    "key": "couplestherapy",
    "name": "Couples Therapy",
    "suggested": "comedy",
@@ -643,39 +293,6 @@
     }
    ],
    "count": 1
-  },
-  {
-   "key": "suffs",
-   "name": "Suffs (Touring)",
-   "suggested": null,
-   "listedAs": {},
-   "shows": [
-    {
-     "city": "Honolulu",
-     "venue": "Diamond Head Theatre",
-     "title": "Suffs (Touring) - Recommended for ages 13 and up",
-     "start": "2027-03-12T19:30:00-10:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAko_M"
-    },
-    {
-     "city": "Honolulu",
-     "venue": "Diamond Head Theatre",
-     "title": "Suffs (Touring) - Recommended for ages 13 and up",
-     "start": "2027-03-13T19:30:00-10:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAko_z"
-    },
-    {
-     "city": "Honolulu",
-     "venue": "Diamond Head Theatre",
-     "title": "Suffs (Touring) - Recommended for ages 13 and up",
-     "start": "2027-03-14T15:00:00-10:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAko_y"
-    }
-   ],
-   "count": 13
   },
   {
    "key": "disneyonicepresentsfindyourhero",
@@ -761,163 +378,6 @@
    "count": 3
   },
   {
-   "key": "jazzatlincolncenterpresentsworldonastring",
-   "name": "Jazz at Lincoln Center PRESENTS - World on a String",
-   "suggested": "music",
-   "listedAs": {
-    "music": 3,
-    "theater": 1
-   },
-   "shows": [
-    {
-     "city": "Charlotte",
-     "venue": "The Carolina",
-     "title": "Jazz at Lincoln Center PRESENTS - World on a String",
-     "start": "2027-03-20T20:00:00-04:00",
-     "category": "theater",
-     "url": "https://www.ticketmaster.com/jazz-at-lincoln-center-presents-world-charlotte-north-carolina-03-20-2027/event/2D006582E36041A9"
-    }
-   ],
-   "count": 1
-  },
-  {
-   "key": "kodooneearthtourluminance",
-   "name": "Kodo",
-   "suggested": null,
-   "listedAs": {},
-   "shows": [
-    {
-     "city": "Charleston, SC",
-     "venue": "Gaillard Center",
-     "title": "KODO One Earth Tour: Luminance",
-     "start": "2027-03-21T17:00:00-04:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1A707uv"
-    }
-   ],
-   "count": 1
-  },
-  {
-   "key": "catinthehat",
-   "name": "The Cat In the Hat (Chicago)",
-   "suggested": null,
-   "listedAs": {},
-   "shows": [
-    {
-     "city": "Norfolk–Virginia Beach",
-     "venue": "Ferguson Center for the Arts Concert Hall",
-     "title": "The Cat in the Hat",
-     "start": "2027-03-23T18:00:00-04:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1A7Je7N"
-    }
-   ],
-   "count": 1
-  },
-  {
-   "key": "clickclackmoo",
-   "name": "Click Clack Moo",
-   "suggested": null,
-   "listedAs": {},
-   "shows": [
-    {
-     "city": "Fort Wayne",
-     "venue": "Honeywell Center",
-     "title": "Click Clack Moo",
-     "start": "2027-03-25T10:00:00-04:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AA7Ne6"
-    },
-    {
-     "city": "Fort Wayne",
-     "venue": "Honeywell Center",
-     "title": "Click Clack Moo",
-     "start": "2027-03-25T12:00:00-04:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1A7Pvxe"
-    }
-   ],
-   "count": 2
-  },
-  {
-   "key": "mastersofillusionlive",
-   "name": "Masters of Illusion - Live!",
-   "suggested": null,
-   "listedAs": {},
-   "shows": [
-    {
-     "city": "Colorado Springs",
-     "venue": "Pikes Peak Center",
-     "title": "Masters of Illusion",
-     "start": "2027-03-27T19:30:00-06:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAvvbM"
-    }
-   ],
-   "count": 1
-  },
-  {
-   "key": "youngandstrangemagicandothernonsense",
-   "name": "Young & Strange: Magic And Other Nonsense",
-   "suggested": "comedy",
-   "listedAs": {
-    "comedy": 2,
-    "theater": 1
-   },
-   "shows": [
-    {
-     "city": "Honolulu",
-     "venue": "Hawaii Theatre",
-     "title": "Young & Strange: Magic And Other Nonsense",
-     "start": "2027-04-02T00:00:00-10:00",
-     "category": "theater",
-     "url": "https://hawaiitheatre.my.salesforce-sites.com/ticket/#/instances/a0FUl00000DCR9pMAH"
-    }
-   ],
-   "count": 1
-  },
-  {
-   "key": "viennagirlschoir",
-   "name": "Vienna Girl's Choir",
-   "suggested": "theater",
-   "listedAs": {
-    "music": 1,
-    "theater": 1
-   },
-   "shows": [
-    {
-     "city": "Tallahassee",
-     "venue": "Ruby Diamond Auditorium",
-     "title": "Vienna Girl's Choir",
-     "start": "2027-04-06T19:30:00-04:00",
-     "category": "music",
-     "url": "https://www.openingnights.fsu.edu/show-details/vienna-girls-choir"
-    }
-   ],
-   "count": 1
-  },
-  {
-   "key": "daraobriainrecreation",
-   "name": "Dara Ó Briain: Re:Creation",
-   "suggested": "comedy",
-   "listedAs": {
-    "comedy": 1,
-    "music": 1,
-    "theater": 1
-   },
-   "shows": [
-    {
-     "city": "New York City",
-     "venue": "Town Hall",
-     "title": "Dara Ó Briain: Re:Creation",
-     "start": "2027-04-09T19:30:00-04:00",
-     "category": "theater",
-     "url": "https://www.ticketmaster.com/dara-o-briain-recreation-new-york-new-york-04-09-2027/event/03006588B4971F36"
-    }
-   ],
-   "count": 1
-  },
-  {
    "key": "joselitothepuppet",
    "name": "Joselito the Puppet",
    "suggested": null,
@@ -930,128 +390,6 @@
      "start": "2027-04-10T19:00:00-04:00",
      "category": "other",
      "url": "https://www.ticketmaster.com/event/Z7r9jZ1AA7zCF"
-    }
-   ],
-   "count": 1
-  },
-  {
-   "key": "sweat",
-   "name": "Sweat",
-   "suggested": null,
-   "listedAs": {},
-   "shows": [
-    {
-     "city": "Colorado Springs",
-     "venue": "Ent Center for the Arts",
-     "title": "Sweat",
-     "start": "2027-04-15T19:00:00-06:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAZ04f"
-    },
-    {
-     "city": "Colorado Springs",
-     "venue": "Ent Center for the Arts",
-     "title": "Sweat",
-     "start": "2027-04-17T14:00:00-06:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAZ049"
-    },
-    {
-     "city": "Colorado Springs",
-     "venue": "Ent Center for the Arts",
-     "title": "Sweat",
-     "start": "2027-04-22T19:00:00-06:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAZ04b"
-    }
-   ],
-   "count": 7
-  },
-  {
-   "key": "johnadams",
-   "name": "John Adams",
-   "suggested": "theater",
-   "listedAs": {
-    "music": 1,
-    "theater": 1
-   },
-   "shows": [
-    {
-     "city": "Los Angeles",
-     "venue": "Walt Disney Concert Hall",
-     "title": "John Adams",
-     "start": "2027-04-16T20:00:00-07:00",
-     "category": "music",
-     "url": "https://www.laphil.com/events/instances/r5c63hjh/2027-04-16/john-adams"
-    },
-    {
-     "city": "Los Angeles",
-     "venue": "Walt Disney Concert Hall",
-     "title": "John Adams",
-     "start": "2027-04-17T20:00:00-07:00",
-     "category": "music",
-     "url": "https://www.laphil.com/events/instances/fcvq8gka/2027-04-17/john-adams"
-    },
-    {
-     "city": "Los Angeles",
-     "venue": "Walt Disney Concert Hall",
-     "title": "John Adams",
-     "start": "2027-04-18T14:00:00-07:00",
-     "category": "music",
-     "url": "https://www.laphil.com/events/instances/ncxxg65w/2027-04-18/john-adams"
-    }
-   ],
-   "count": 3
-  },
-  {
-   "key": "dearsoldierboy",
-   "name": "Dear Soldier Boy",
-   "suggested": null,
-   "listedAs": {},
-   "shows": [
-    {
-     "city": "Fort Wayne",
-     "venue": "Blue Gate Performing Arts Center",
-     "title": "Dear Soldier Boy",
-     "start": "2027-04-22T19:00:00-04:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAef4y"
-    },
-    {
-     "city": "Fort Wayne",
-     "venue": "Blue Gate Performing Arts Center",
-     "title": "Dear Soldier Boy",
-     "start": "2027-04-23T13:00:00-04:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAefOV"
-    },
-    {
-     "city": "Fort Wayne",
-     "venue": "Blue Gate Performing Arts Center",
-     "title": "Dear Soldier Boy",
-     "start": "2027-04-24T13:00:00-04:00",
-     "category": "other",
-     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAefpZ"
-    }
-   ],
-   "count": 53
-  },
-  {
-   "key": "beethovensodetojoy",
-   "name": "Beethoven’s Ode to Joy",
-   "suggested": "theater",
-   "listedAs": {
-    "music": 1,
-    "theater": 1
-   },
-   "shows": [
-    {
-     "city": "Columbus",
-     "venue": "Ohio Theatre",
-     "title": "Beethoven’s Ode to Joy",
-     "start": "2027-04-30T19:30:00-04:00",
-     "category": "music",
-     "url": "https://columbussymphony.com/event/beethovens-ode-to-joy/2027-04-30/"
     }
    ],
    "count": 1
