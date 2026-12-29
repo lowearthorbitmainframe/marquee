@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-29T20:22:48+00:00",
- "corrected": 5570,
+ "generatedAt": "2026-12-29T22:26:58+00:00",
+ "corrected": 5563,
  "questions": [
   {
    "key": "sloppyboys",
@@ -31,6 +31,41 @@
    "count": 2
   },
   {
+   "key": "mystic",
+   "name": "The Mystic",
+   "suggested": "music",
+   "listedAs": {
+    "music": 1
+   },
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "The Mystic",
+     "start": "2027-01-05T18:00:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549882/20270105180000"
+    },
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "The Mystic",
+     "start": "2027-02-02T18:00:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549890/20270202180000"
+    },
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "The Mystic",
+     "start": "2027-03-02T18:00:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549903/20270302180000"
+    }
+   ],
+   "count": 5
+  },
+  {
    "key": "hellbound2yearanniversary",
    "name": "HELLBOUND 2 YEAR ANNIVERSARY",
    "suggested": null,
@@ -43,6 +78,23 @@
      "start": "2027-01-10T20:00:00-05:00",
      "category": "other",
      "url": "https://www.ticketweb.com/event/hellbound-2-year-anniversary-sonia-tickets/15142713"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "artisttalkswithcarlemooreandcorinnejones",
+   "name": "Artist Talks with Carl E. Moore and Corinne Jones",
+   "suggested": null,
+   "listedAs": {},
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts Galleries",
+     "title": "Artist Talks with Carl E. Moore and Corinne Jones",
+     "start": "2027-01-14T18:00:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549884/20270114180000"
     }
    ],
    "count": 1
@@ -90,6 +142,25 @@
    "count": 2
   },
   {
+   "key": "mahoganychambermusicseriesdreaminginforwardmotionanmlkjrcelebration",
+   "name": "Mahogany Chamber Music Series: 'Dreaming in Forward Motion': An MLK Jr. Celebration",
+   "suggested": "music",
+   "listedAs": {
+    "music": 2
+   },
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "Mahogany Chamber Music Series: 'Dreaming in Forward Motion': An MLK Jr. Celebration",
+     "start": "2027-01-17T15:00:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549885/20270117150000"
+    }
+   ],
+   "count": 1
+  },
+  {
    "key": "mrjeff",
    "name": "Mr Jeff",
    "suggested": null,
@@ -102,6 +173,63 @@
      "start": "2027-01-23T11:00:00-05:00",
      "category": "other",
      "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAkAfJ"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "baileybiggerwinternightsandstories",
+   "name": "Bailey Bigger: Winter Nights and Stories",
+   "suggested": "music",
+   "listedAs": {
+    "music": 1
+   },
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "Bailey Bigger: Winter Nights and Stories",
+     "start": "2027-01-23T19:30:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549886/20270123193000"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "makingmoviesunavidaalbumreleaseshow",
+   "name": "Making Movies: 'Una Vida' Album Release Show",
+   "suggested": "music",
+   "listedAs": {
+    "music": 2
+   },
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "Making Movies: 'Una Vida' Album Release Show",
+     "start": "2027-01-24T18:00:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549887/20270124180000"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "donaldhayes",
+   "name": "Donald Hayes",
+   "suggested": "music",
+   "listedAs": {
+    "music": 2
+   },
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "Donald Hayes",
+     "start": "2027-01-29T19:30:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549888/20270129193000"
     }
    ],
    "count": 1
@@ -127,6 +255,33 @@
      "start": "2027-03-20T20:00:00-04:00",
      "category": "other",
      "url": "https://www.ticketweb.com/event/stripped-to-the-90s-fete-music-hall-tickets/15078413"
+    }
+   ],
+   "count": 2
+  },
+  {
+   "key": "soundjourneyswithseanmurphy",
+   "name": "Sound Journeys with Sean Murphy",
+   "suggested": "music",
+   "listedAs": {
+    "music": 2
+   },
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "Sound Journeys with Sean Murphy",
+     "start": "2027-01-31T18:00:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549889/20270131180000"
+    },
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "Sound Journeys with Sean Murphy",
+     "start": "2027-03-14T18:00:00-05:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549905/20270314180000"
     }
    ],
    "count": 2
@@ -180,6 +335,159 @@
      "start": "2027-02-05T19:00:00-05:00",
      "category": "other",
      "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAe3j-"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "loveletterssongwritersintheroundhostedbycyrenawagesfeathannahjuanitamosewilsonandjeremystanfill",
+   "name": "'Love Letters': Songwriters in the Round hosted by Cyrena Wages feat. Hannah Juanita, Mose Wilson, and Jeremy Stanfill",
+   "suggested": "music",
+   "listedAs": {
+    "music": 1
+   },
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "'Love Letters': Songwriters in the Round hosted by Cyrena Wages feat. Hannah Juanita, Mose Wilson, and Jeremy Stanfill",
+     "start": "2027-02-05T19:30:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549891/20270205193000"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "adajyo",
+   "name": "ADAJYO",
+   "suggested": "music",
+   "listedAs": {
+    "music": 2
+   },
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "ADAJYO",
+     "start": "2027-02-06T19:30:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549892/20270206193000"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "strictlyjazzthemusicofaljarreaufeaturingmichaeltownsend",
+   "name": "Strictly Jazz: The Music of Al Jarreau featuring Michael Townsend",
+   "suggested": "music",
+   "listedAs": {
+    "music": 2
+   },
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "Strictly Jazz: The Music of Al Jarreau featuring Michael Townsend",
+     "start": "2027-02-07T18:00:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549893/20270207180000"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "jazzjamsessionhostedbythealexuptonquartet",
+   "name": "Jazz Jam Session: Hosted by the Alex Upton Quartet",
+   "suggested": "music",
+   "listedAs": {
+    "music": 1
+   },
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts The Green Room",
+     "title": "Jazz Jam Session: Hosted by the Alex Upton Quartet",
+     "start": "2027-02-09T19:30:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549894/20270209193000"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "folkallyalldomflemons",
+   "name": "Folk All Y'all: Dom Flemons",
+   "suggested": "music",
+   "listedAs": {
+    "music": 1
+   },
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "Folk All Y'all: Dom Flemons",
+     "start": "2027-02-11T19:30:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549895/20270211193000"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "vaginamonologues",
+   "name": "Vagina Monologues",
+   "suggested": "theater",
+   "listedAs": {
+    "music": 1,
+    "theater": 1
+   },
+   "shows": [
+    {
+     "city": "Nashville",
+     "venue": "City Winery Nashville",
+     "title": "Vagina Monologues",
+     "start": "2027-02-11T19:30:00-06:00",
+     "category": "music",
+     "url": "https://tickets.citywinery.com/event/vagina-monologues-zd6cri"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "loversnightpt3",
+   "name": "Lovers Night pt. 3",
+   "suggested": "music",
+   "listedAs": {
+    "music": 1
+   },
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "Lovers Night pt. 3",
+     "start": "2027-02-12T20:00:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549896/20270212200000"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "contemporarychamberplayersoftheuniversityofmemphis",
+   "name": "Contemporary Chamber Players of the University of Memphis",
+   "suggested": "music",
+   "listedAs": {
+    "music": 1
+   },
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "Contemporary Chamber Players of the University of Memphis",
+     "start": "2027-02-17T08:00:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549897/20270217080000"
     }
    ],
    "count": 1
@@ -241,6 +549,61 @@
    "count": 4
   },
   {
+   "key": "royalstudiospresentsbecominglinabeach",
+   "name": "Royal Studios Presents: Becoming Lina Beach",
+   "suggested": null,
+   "listedAs": {},
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "Royal Studios Presents: Becoming Lina Beach",
+     "start": "2027-02-19T19:30:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549898/20270219193000"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "songsofdesiredebussyandpierrelouys",
+   "name": "Songs of Desire: Debussy and Pierre Louys",
+   "suggested": "music",
+   "listedAs": {
+    "music": 2
+   },
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "Songs of Desire: Debussy and Pierre Louys",
+     "start": "2027-02-21T18:00:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549899/20270221180000"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "bluetomrevue",
+   "name": "Blue Tom Revue",
+   "suggested": "music",
+   "listedAs": {
+    "music": 2
+   },
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "Blue Tom Revue",
+     "start": "2027-02-26T19:30:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549900/20270226193000"
+    }
+   ],
+   "count": 1
+  },
+  {
    "key": "couplestherapy",
    "name": "Couples Therapy",
    "suggested": "comedy",
@@ -261,6 +624,25 @@
    "count": 1
   },
   {
+   "key": "memphisjazzorchestrafeaturingjaleelshaw",
+   "name": "Memphis Jazz Orchestra featuring Jaleel Shaw",
+   "suggested": "music",
+   "listedAs": {
+    "music": 1
+   },
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "Memphis Jazz Orchestra featuring Jaleel Shaw",
+     "start": "2027-02-28T18:00:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549902/20270228180000"
+    }
+   ],
+   "count": 1
+  },
+  {
    "key": "supercarlinbrothers",
    "name": "Super Carlin Brothers",
    "suggested": null,
@@ -273,6 +655,23 @@
      "start": "2027-02-28T20:00:00-05:00",
      "category": "other",
      "url": "https://www.ticketmaster.com/super-carlin-brothers-charlotte-north-carolina-02-28-2027/event/2D00655E94347086"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "danandpeggyreederwithopenererinrae",
+   "name": "Dan and Peggy Reeder with opener Erin Rae",
+   "suggested": null,
+   "listedAs": {},
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Theater",
+     "title": "Dan and Peggy Reeder with opener Erin Rae",
+     "start": "2027-03-06T19:30:00-06:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549904/20270306193000"
     }
    ],
    "count": 1
@@ -378,6 +777,63 @@
    "count": 3
   },
   {
+   "key": "louismichotmarcellasimien",
+   "name": "Louis Michot + Marcella Simien",
+   "suggested": "music",
+   "listedAs": {
+    "music": 2
+   },
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "Louis Michot + Marcella Simien",
+     "start": "2027-03-21T18:00:00-05:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549906/20270321180000"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "paultaylorandthejamjivers",
+   "name": "Paul Taylor and the Jam Jivers",
+   "suggested": "music",
+   "listedAs": {
+    "music": 1
+   },
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "Paul Taylor and the Jam Jivers",
+     "start": "2027-03-25T19:30:00-05:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549907/20270325193000"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "dolphinhyperspace",
+   "name": "Dolphin Hyperspace",
+   "suggested": "music",
+   "listedAs": {
+    "music": 5
+   },
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "Dolphin Hyperspace",
+     "start": "2027-04-07T19:30:00-05:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549909/20270407193000"
+    }
+   ],
+   "count": 1
+  },
+  {
    "key": "joselitothepuppet",
    "name": "Joselito the Puppet",
    "suggested": null,
@@ -390,6 +846,25 @@
      "start": "2027-04-10T19:00:00-04:00",
      "category": "other",
      "url": "https://www.ticketmaster.com/event/Z7r9jZ1AA7zCF"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "michaelmayo",
+   "name": "Michael Mayo",
+   "suggested": "music",
+   "listedAs": {
+    "music": 4
+   },
+   "shows": [
+    {
+     "city": "Memphis",
+     "venue": "Crosstown Arts",
+     "title": "Michael Mayo",
+     "start": "2027-04-24T19:30:00-05:00",
+     "category": "other",
+     "url": "https://events.timely.fun/i81wh1wz/event/78549910/20270424193000"
     }
    ],
    "count": 1
