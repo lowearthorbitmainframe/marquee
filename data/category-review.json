@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-30T09:53:58+00:00",
- "corrected": 5619,
+ "generatedAt": "2026-12-30T11:55:48+00:00",
+ "corrected": 5606,
  "questions": [
   {
    "key": "sloppyboys",
@@ -56,6 +56,26 @@
     }
    ],
    "count": 5
+  },
+  {
+   "key": "katsurasunshinesrakugo",
+   "name": "Katsura Sunshine's Rakugo (NY)",
+   "suggested": "comedy",
+   "listedAs": {
+    "comedy": 1,
+    "theater": 1
+   },
+   "shows": [
+    {
+     "city": "New York City",
+     "venue": "New World Stages - Stage 2",
+     "title": "Katsura Sunshine's Rakugo",
+     "start": "2027-01-08T19:00:00-05:00",
+     "category": "theater",
+     "url": "https://www.ticketmaster.com/katsura-sunshines-rakugo-new-york-new-york-01-08-2027/event/Z1r9uZruZqGZ1AvZ3b-"
+    }
+   ],
+   "count": 1
   },
   {
    "key": "hellbound2yearanniversary",
