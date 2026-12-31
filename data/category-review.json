@@ -1,7 +1,27 @@
 {
- "generatedAt": "2026-12-31T20:17:50+00:00",
- "corrected": 5508,
+ "generatedAt": "2026-12-31T22:11:41+00:00",
+ "corrected": 5505,
  "questions": [
+  {
+   "key": "nicksmith",
+   "name": "Nick Smith",
+   "suggested": "comedy",
+   "listedAs": {
+    "comedy": 2,
+    "music": 1
+   },
+   "shows": [
+    {
+     "city": "Nashville",
+     "venue": "Bootleggers Inn",
+     "title": "Nick Smith",
+     "start": "2027-01-01T10:00:00-06:00",
+     "category": "music",
+     "url": "https://bootleggersnashville.com/events/nick-smith-2027-01-01-10-00"
+    }
+   ],
+   "count": 1
+  },
   {
    "key": "mystic",
    "name": "The Mystic",
@@ -53,6 +73,23 @@
      "start": "2027-01-08T19:00:00-05:00",
      "category": "theater",
      "url": "https://www.ticketmaster.com/katsura-sunshines-rakugo-new-york-new-york-01-08-2027/event/Z1r9uZruZqGZ1AvZ3b-"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "clockworkelvis",
+   "name": "Clockwork Elvis",
+   "suggested": null,
+   "listedAs": {},
+   "shows": [
+    {
+     "city": "New Orleans",
+     "venue": "Gasa Gasa",
+     "title": "Krewe of The Rolling Elvi presents: Welcome to Our World",
+     "start": "2027-01-08T19:00:00-06:00",
+     "category": "other",
+     "url": "https://www.ticketweb.com/event/krewe-of-the-rolling-elvi-gasa-gasa-tickets/15108833"
     }
    ],
    "count": 1
