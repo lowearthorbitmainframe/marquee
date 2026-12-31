@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-31T06:46:32+00:00",
- "corrected": 5519,
+ "generatedAt": "2026-12-31T09:57:26+00:00",
+ "corrected": 5498,
  "questions": [
   {
    "key": "mystic",
@@ -939,9 +939,25 @@
      "start": "2027-07-02T19:30:00-05:00",
      "category": "other",
      "url": "https://www.ticketmaster.com/event/Z7r9jZ1A7JfPd"
+    },
+    {
+     "city": "Houston",
+     "venue": "Crighton Theatre",
+     "title": "Freaky Friday",
+     "start": "2027-07-03T19:30:00-05:00",
+     "category": "other",
+     "url": "https://www.ticketmaster.com/event/Z7r9jZ1A7JfPa"
+    },
+    {
+     "city": "Houston",
+     "venue": "Crighton Theatre",
+     "title": "Freaky Friday",
+     "start": "2027-07-04T14:00:00-05:00",
+     "category": "other",
+     "url": "https://www.ticketmaster.com/event/Z7r9jZ1A7JfPA"
     }
    ],
-   "count": 1
+   "count": 3
   }
  ]
 }
