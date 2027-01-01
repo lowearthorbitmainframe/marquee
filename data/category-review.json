@@ -1,27 +1,7 @@
 {
- "generatedAt": "2027-01-01T20:20:45+00:00",
- "corrected": 5487,
+ "generatedAt": "2027-01-01T22:20:29+00:00",
+ "corrected": 5486,
  "questions": [
-  {
-   "key": "nicksmith",
-   "name": "Nick Smith",
-   "suggested": "comedy",
-   "listedAs": {
-    "comedy": 2,
-    "music": 1
-   },
-   "shows": [
-    {
-     "city": "Nashville",
-     "venue": "Bootleggers Inn",
-     "title": "Nick Smith",
-     "start": "2027-01-01T10:00:00-06:00",
-     "category": "music",
-     "url": "https://bootleggersnashville.com/events/nick-smith-2027-01-01-10-00"
-    }
-   ],
-   "count": 1
-  },
   {
    "key": "lizardloungepoetryjam2027mvpslamsemifinal1",
    "name": "Lizard Lounge Poetry Jam 2027 MVP (Most Valuable Poet) Slam Semifinal #1",
@@ -241,34 +221,6 @@
    "count": 1
   },
   {
-   "key": "vsself",
-   "name": "Vs Self",
-   "suggested": "comedy",
-   "listedAs": {
-    "comedy": 1,
-    "music": 2
-   },
-   "shows": [
-    {
-     "city": "Denver",
-     "venue": "Marquis",
-     "title": "Vs Self",
-     "start": "2027-01-20T19:00:00-07:00",
-     "category": "music",
-     "url": "https://www.ticketmaster.com/vs-self-denver-colorado-01-20-2027/event/1E00656903DC7B02"
-    },
-    {
-     "city": "Omaha",
-     "venue": "Reverb Lounge",
-     "title": "Vs Self",
-     "start": "2027-01-22T19:00:00-06:00",
-     "category": "music",
-     "url": "https://reverblounge.com/event/vs-self/reverb-lounge/"
-    }
-   ],
-   "count": 2
-  },
-  {
    "key": "mrjeff",
    "name": "Mr Jeff",
    "suggested": null,
@@ -300,26 +252,6 @@
      "start": "2027-01-23T19:30:00-06:00",
      "category": "other",
      "url": "https://events.timely.fun/i81wh1wz/event/78549886/20270123193000"
-    }
-   ],
-   "count": 1
-  },
-  {
-   "key": "breerunway",
-   "name": "Bree Runway",
-   "suggested": "comedy",
-   "listedAs": {
-    "comedy": 1,
-    "music": 1
-   },
-   "shows": [
-    {
-     "city": "Los Angeles",
-     "venue": "The Regent Theater",
-     "title": "Bree Runway Presents Club Je Suis.",
-     "start": "2027-01-23T21:00:00-08:00",
-     "category": "music",
-     "url": "https://www.ticketmaster.com/bree-runway-presents-club-je-suis-los-angeles-california-01-23-2027/event/090065399A6D8724"
     }
    ],
    "count": 1
