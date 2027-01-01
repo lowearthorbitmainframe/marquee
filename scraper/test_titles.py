@@ -285,5 +285,31 @@ class Cities(unittest.TestCase):
         self.assertEqual(set(FOUND_VENUES) - set(ids), set())
 
 
+class JanuaryRepairs(unittest.TestCase):
+    def test_last_weeks_shows_stay_in_the_past(self):
+        new_year = date(2027, 1, 1)
+        self.assertEqual(adapters.infer_year(12, 31, new_year), 2026)
+        self.assertEqual(adapters.infer_year(1, 8, new_year), 2027)
+        self.assertEqual(adapters.infer_year(11, 20, new_year), 2027)
+        self.assertEqual(adapters.infer_year(1, 8, date(2026, 12, 23)), 2027)
+
+    def test_no_lineup_reads_the_title(self):
+        event = normalize({"venue": "v", "title": "Queen Nation", "start": datetime(2027, 1, 8, 20), "artists": None,
+                           "category": "music"}, ZoneInfo("America/Los_Angeles"))
+        self.assertEqual(event["artists"], ["Queen Nation"])
+
+    def test_yoshis_reads_every_night_once(self):
+        link = "https://yoshis.com/events/buy-tickets/act-1/detail"
+        night = '<li><div class="desc"><p class="date">January %d, 2027</p><h2><a\nhref="' + link + '">THE ACT</a></h2></div></li>'
+        pages = {"https://yoshis.com/": '<li class="event-indv"><h3><a aria-label="THE ACT January 8, 2027 - 7:30PM - Buy Tickets" '
+                                        'href="%s">THE ACT</a></h3><a href="https://www.etix.com/ticket/p/1/act">Tickets</a>' % link,
+                 "https://yoshis.com/events/": night % 8 + night % 8 + night % 9}
+        with mock.patch("time.sleep"):
+            shows = adapters.yoshis({"url": "https://yoshis.com/", "venue": "yoshis"}, pages.get, date(2027, 1, 1))
+        self.assertEqual([(s["title"], s["start"]) for s in shows],
+                         [("The Act", datetime(2027, 1, 8, 19, 30)), ("The Act", datetime(2027, 1, 9, 19, 30))])
+        self.assertEqual(shows[0]["ticket_url"], "https://www.etix.com/ticket/p/1/act")
+
+
 if __name__ == "__main__":
     unittest.main()

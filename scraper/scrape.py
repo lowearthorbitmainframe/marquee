@@ -28,7 +28,7 @@ import adapters
 import enrich as enricher
 import links as linker
 from titles import artist_key, classify, display_title, is_cancelled, is_sold_out, merge_artists, parse_artists, title_category, VENUE_NIGHTS
-from venues import CITIES, MERGED_VENUES, MERGE_VENUES
+from venues import CITIES, MERGED_VENUES, MERGE_VENUES, VENUE_ADDRESSES
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
@@ -99,7 +99,8 @@ def normalize(raw, zone):
     category = raw.get("category") or classify(title)
     # Sources that give a lineup, even an empty one, are trusted over guessing from the title.
     # Film and theater titles are never band names.
-    if "artists" in raw:
+    # None means the source had no lineup to give, so the title is read instead.
+    if raw.get("artists") is not None:
         artists = merge_artists(raw["artists"])
     else:
         artists = parse_artists(title) if category in ("music", "party", "comedy") else []
@@ -274,6 +275,10 @@ def scrape_city(city, run_enrich, budget, minutes, link_minutes=0):
         sources.append(status)
         print("%-30s %s" % (label, status.get("count", "FAILED: %s" % status.get("error"))))
         time.sleep(PAUSE_BETWEEN_SOURCES)
+
+    for venue_id, address in VENUE_ADDRESSES.get(city["id"], {}).items():
+        if venue_id in venues:
+            venues[venue_id].setdefault("address", address)
 
     if MERGE_VENUES:
         merge_venues(events, venues, MERGED_VENUES.get(city["id"], {}))

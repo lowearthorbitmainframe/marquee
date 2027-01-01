@@ -111,6 +111,9 @@ def infer_year(month, day, today):
     candidate = date(today.year, month, day)
     if (today - candidate).days > 60:
         return today.year + 1
+    # In January, a show from last week is still on some pages: "Dec 31" isn't next New Year's Eve.
+    if (candidate - today).days > 335:
+        return today.year - 1
     return today.year
 
 
@@ -1584,39 +1587,71 @@ def roxie(source, fetch, today):
     return events
 
 
-def yoshis(source, fetch, today):
-    """Yoshi's Oakland. Dates are in the Etix ticket link, like sun11826."""
-    events = []
-    for card in fetch(source["url"]).split('class="event-indv"')[1:]:
-        title = re.search(r'class="headliner">\s*<a\s+href="([^"]+)"[^>]*>(.*?)</a>', card, re.S)
-        tickets = re.findall(r'href="(https://www\.etix\.com/[^"]+)"', before)
-        if not (title and ticket):
+def punchup(source, fetch, today):
+    """Comedy clubs whose site is run by Punchup (The Comedy Chateau). The calendar page carries its
+    shows, with local start times, in the data its scripts load from."""
+    page = "".join(json.loads('"%s"' % part) for part in
+                   re.findall(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)', fetch(source["url"]), re.S))
+    events, seen = [], set()
+    decoder = json.JSONDecoder()
+    for found in re.finditer(r'\{"id":"[0-9a-f-]{36}","created_at":', page):
+        try:
+            item, _ = decoder.raw_decode(page, found.start())
+        except ValueError:
             continue
-        stamp = re.search(r"-(mon|tue|wed|thu|fri|sat|sun)(\d{3,4})(\d{2})-", ticket.group(1))
-        if not stamp:
+        if not item.get("datetime") or not item.get("title") or item["id"] in seen or item.get("deleted_at"):
             continue
-        # "sun11826" could be 11/8 or 1/18; the weekday says which.
-        weekday = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"].index(stamp.group(1))
-        digits, year = stamp.group(2), 2000 + int(stamp.group(3))
-        when = None
-        for cut in (1, 2):
-            try:
-                candidate = date(year, int(digits[:cut]), int(digits[cut:]))
-            except ValueError:
-                continue
-            if candidate.weekday() == weekday:
-                when = candidate
-        if not when:
-            continue
-        image = re.search(r'<img src="([^"]+)"', card)
+        seen.add(item["id"])
+        comedian = (item.get("comedian") or {}).get("display_name")
         events.append({
             "venue": source["venue"],
-            "title": clean_text(title.group(2)).title() if clean_text(title.group(2)).isupper() else clean_text(title.group(2)),
-            "start": combine(when, None),
-            "url": title.group(1),
-            "ticket_url": ticket.group(1),
-            "image": urllib.parse.urljoin(source["url"], image.group(1)) if image else None,
+            "title": clean_text(html.unescape(item["title"])),
+            "start": datetime.fromisoformat(item["datetime"][:19]),
+            "artists": [comedian] if comedian else None,
+            "url": source["url"],
+            "ticket_url": item.get("ticket_link") or source["url"],
+            "image": item.get("poster_img"),
+            "sold_out": bool(item.get("is_sold_out")),
         })
+    return events
+
+
+def yoshis(source, fetch, today):
+    """Yoshi's Oakland. The events page has every night of each run but no times; the home page
+    labels each show with its first night's date, time and ticket link."""
+    times, tickets = {}, {}
+    for card in fetch(source["url"]).split('class="event-indv"')[1:]:
+        label = re.search(r'<h3><a\s+aria-label="[^"]* - (\d{1,2}:\d{2}\s*[AP]M) - Buy Tickets"\s+href="([^"]+)"', card)
+        if label:
+            times.setdefault(label.group(2), parse_clock(label.group(1)))
+        link = re.search(r'href="(https://yoshis\.com/events/[^"]+)"', card)
+        ticket = re.search(r'href="(https://www\.etix\.com/[^"]+)"', card)
+        if link and ticket:
+            tickets.setdefault(link.group(1), ticket.group(1))
+    time.sleep(1)
+    events, seen = [], {}
+    for card in fetch(urllib.parse.urljoin(source["url"], "/events/")).split("<li")[1:]:
+        found = re.search(r'class="date">\s*(\w+ \d{1,2}, \d{4})</p>\s*<h2>\s*<a\s+href="([^"]+)"[^>]*>(.*?)</a>', card, re.S)
+        if not found:
+            continue
+        day, link = datetime.strptime(found.group(1), "%B %d, %Y").date(), found.group(2)
+        image = re.search(r'<img\s+src="([^"]+)"', card)
+        image = urllib.parse.urljoin(source["url"], image.group(1)) if image else None
+        # Some nights are listed twice, with and without the picture.
+        if (day, link) in seen:
+            seen[day, link]["image"] = seen[day, link]["image"] or image
+            continue
+        title = clean_text(re.sub(r"<[^>]+>", "", html.unescape(found.group(3))))
+        seen[day, link] = {
+            "venue": source["venue"],
+            "title": string.capwords(title) if title.isupper() else title,
+            "start": combine(day, times.get(link)),
+            "url": link,
+            "ticket_url": tickets.get(link, link),
+            "image": image,
+            "sold_out": "/sold-out/" in link,
+        }
+        events.append(seen[day, link])
     return events
 
 
@@ -1867,7 +1902,7 @@ def vbotickets(source, fetch, today):
     performance with its local start time. The per-show checkout pages sit under /v5.0/, which
     robots.txt disallows, so links go to the venue's own tickets page."""
     start_page = fetch("https://plugin.vbotickets.com/plugin/loadplugin?siteid=%s&page=ListEvents" % source["site_id"])
-    session = re.search(r"events\?s=([0-9a-f-]{36})", start_page).group(1)
+    session = re.search(r'(?:[?&]s=|"userSessionID".*?value: ")([0-9a-f-]{36})', start_page, re.S).group(1)
     last = today + timedelta(days=source.get("days", 75))
     query = urllib.parse.urlencode({"startDate": today.strftime("%A, %B %d, %Y"),
                                     "endDate": last.strftime("%A, %B %d, %Y"), "s": session})
@@ -2728,7 +2763,7 @@ def timely_pages(source, fetch, today):
 
 def thundertix(source, fetch, today):
     """Venues selling through ThunderTix (the Baked Potato, Ground Floor Theatre). The public event
-    list gives each show's name and date; times are on the show's own page, so they're left as TBA
+    list gives each show's name and date; where it leaves the time to the show's own page, that's TBA
     unless "follow" is set. A box office with one show on sale redirects straight to that show's
     page, whose performance list gives every night with its time."""
     page = fetch(source["url"])
@@ -2737,7 +2772,7 @@ def thundertix(source, fetch, today):
     events = []
     for box in page.split("event_box")[1:]:
         title = re.search(r"<h1>(.*?)</h1>", box, re.S)
-        when = re.search(r'class="event_date">\s*\w+\s+(\w+\s+\d{1,2},\s+\d{4})', box)
+        when = re.search(r'class="event_date">\s*\w+,?\s+(\w+\s+\d{1,2},\s+\d{4})(?:\s*-\s*(\d{1,2}:\d{2} [AP]M))?', box)
         link = re.search(r'href="(/events/\d+)"', box)
         if not (title and when):
             continue
@@ -2752,7 +2787,8 @@ def thundertix(source, fetch, today):
         events.append({
             "venue": source["venue"],
             "title": clean_text(title.group(1)),
-            "start": datetime.strptime(re.sub(r"\s+", " ", when.group(1)), "%B %d, %Y"),
+            "start": combine(datetime.strptime(re.sub(r"\s+", " ", when.group(1)), "%B %d, %Y").date(),
+                             parse_clock(when.group(2)) if when.group(2) else None),
             "url": url,
             "ticket_url": url,
             "image": image.group(1) if image else None,
