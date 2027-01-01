@@ -1,6 +1,6 @@
 {
- "generatedAt": "2027-01-01T07:22:12+00:00",
- "corrected": 5500,
+ "generatedAt": "2027-01-01T10:25:02+00:00",
+ "corrected": 5488,
  "questions": [
   {
    "key": "nicksmith",
@@ -18,6 +18,23 @@
      "start": "2027-01-01T10:00:00-06:00",
      "category": "music",
      "url": "https://bootleggersnashville.com/events/nick-smith-2027-01-01-10-00"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "lizardloungepoetryjam2027mvpslamsemifinal1",
+   "name": "Lizard Lounge Poetry Jam 2027 MVP (Most Valuable Poet) Slam Semifinal #1",
+   "suggested": null,
+   "listedAs": {},
+   "shows": [
+    {
+     "city": "Boston",
+     "venue": "Lizard Lounge",
+     "title": "Lizard Lounge Poetry Jam 2027 MVP (Most Valuable Poet) Slam Semifinal #1",
+     "start": "2027-01-03T19:00:00-05:00",
+     "category": "other",
+     "url": "https://lizardloungeclub.com/event/lizard-lounge-poetry-jam-2027-mvp-most-valuable-poet-slam-semifinal-1/"
     }
    ],
    "count": 1
@@ -90,6 +107,23 @@
      "start": "2027-01-08T19:00:00-06:00",
      "category": "other",
      "url": "https://www.ticketweb.com/event/krewe-of-the-rolling-elvi-gasa-gasa-tickets/15108833"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "lizardloungepoetryjammvpmostvaluablepoetslamsemifinal2",
+   "name": "Lizard Lounge Poetry Jam MVP Most Valuable Poet Slam Semifinal #2",
+   "suggested": null,
+   "listedAs": {},
+   "shows": [
+    {
+     "city": "Boston",
+     "venue": "Lizard Lounge",
+     "title": "Lizard Lounge Poetry Jam MVP Most Valuable Poet Slam Semifinal #2",
+     "start": "2027-01-10T19:00:00-05:00",
+     "category": "other",
+     "url": "https://lizardloungeclub.com/event/lizard-lounge-poetry-jam-mvp-most-valuable-poet-slam-semifinal-2/"
     }
    ],
    "count": 1
@@ -190,6 +224,51 @@
    "count": 1
   },
   {
+   "key": "lizardloungepoetryjamregiegibson",
+   "name": "Lizard Lounge Poetry Jam-Regie Gibson",
+   "suggested": null,
+   "listedAs": {},
+   "shows": [
+    {
+     "city": "Boston",
+     "venue": "Lizard Lounge",
+     "title": "Lizard Lounge Poetry Jam-Regie Gibson",
+     "start": "2027-01-17T19:00:00-05:00",
+     "category": "other",
+     "url": "https://lizardloungeclub.com/event/lizard-lounge-poetry-jam-regie-gibson-2/"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "vsself",
+   "name": "Vs Self",
+   "suggested": "comedy",
+   "listedAs": {
+    "comedy": 1,
+    "music": 2
+   },
+   "shows": [
+    {
+     "city": "Denver",
+     "venue": "Marquis",
+     "title": "Vs Self",
+     "start": "2027-01-20T19:00:00-07:00",
+     "category": "music",
+     "url": "https://www.ticketmaster.com/vs-self-denver-colorado-01-20-2027/event/1E00656903DC7B02"
+    },
+    {
+     "city": "Omaha",
+     "venue": "Reverb Lounge",
+     "title": "Vs Self",
+     "start": "2027-01-22T19:00:00-06:00",
+     "category": "music",
+     "url": "https://reverblounge.com/event/vs-self/reverb-lounge/"
+    }
+   ],
+   "count": 2
+  },
+  {
    "key": "mrjeff",
    "name": "Mr Jeff",
    "suggested": null,
@@ -226,6 +305,26 @@
    "count": 1
   },
   {
+   "key": "breerunway",
+   "name": "Bree Runway",
+   "suggested": "comedy",
+   "listedAs": {
+    "comedy": 1,
+    "music": 1
+   },
+   "shows": [
+    {
+     "city": "Los Angeles",
+     "venue": "The Regent Theater",
+     "title": "Bree Runway Presents Club Je Suis.",
+     "start": "2027-01-23T21:00:00-08:00",
+     "category": "music",
+     "url": "https://www.ticketmaster.com/bree-runway-presents-club-je-suis-los-angeles-california-01-23-2027/event/090065399A6D8724"
+    }
+   ],
+   "count": 1
+  },
+  {
    "key": "makingmoviesunavidaalbumreleaseshow",
    "name": "Making Movies: 'Una Vida' Album Release Show",
    "suggested": "music",
@@ -240,6 +339,23 @@
      "start": "2027-01-24T18:00:00-06:00",
      "category": "other",
      "url": "https://events.timely.fun/i81wh1wz/event/78549887/20270124180000"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "lizardloungepoetryjammvpmostvaluablepoetslamfinals",
+   "name": "Lizard Lounge Poetry Jam MVP Most Valuable Poet Slam Finals",
+   "suggested": null,
+   "listedAs": {},
+   "shows": [
+    {
+     "city": "Boston",
+     "venue": "Lizard Lounge",
+     "title": "Lizard Lounge Poetry Jam MVP Most Valuable Poet Slam Finals",
+     "start": "2027-01-24T19:00:00-05:00",
+     "category": "other",
+     "url": "https://lizardloungeclub.com/event/lizard-lounge-poetry-jam-mvp-most-valuable-poet-slam-finals/"
     }
    ],
    "count": 1
@@ -331,6 +447,23 @@
     }
    ],
    "count": 2
+  },
+  {
+   "key": "lizardloungepoetryjam2027lizardblizzardregionalslam",
+   "name": "Lizard Lounge Poetry Jam 2027 Lizard Blizzard Regional Slam",
+   "suggested": null,
+   "listedAs": {},
+   "shows": [
+    {
+     "city": "Boston",
+     "venue": "Lizard Lounge",
+     "title": "Lizard Lounge Poetry Jam 2027 Lizard Blizzard Regional Slam",
+     "start": "2027-01-31T19:00:00-05:00",
+     "category": "other",
+     "url": "https://lizardloungeclub.com/event/lizard-lounge-poetry-jam-2027-lizard-blizzard-regional-slam/"
+    }
+   ],
+   "count": 1
   },
   {
    "key": "williamshakespearesromeojulietfilminconcert",
@@ -889,6 +1022,23 @@
      "start": "2027-03-21T18:00:00-05:00",
      "category": "other",
      "url": "https://events.timely.fun/i81wh1wz/event/78549906/20270321180000"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "key": "johnoliver",
+   "name": "John Oliver",
+   "suggested": null,
+   "listedAs": {},
+   "shows": [
+    {
+     "city": "Providence",
+     "venue": "Providence Performing Arts",
+     "title": "John Oliver",
+     "start": "2027-03-21T19:30:00-04:00",
+     "category": "other",
+     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAAVO9"
     }
    ],
    "count": 1
