@@ -1,6 +1,6 @@
 {
- "generatedAt": "2027-01-01T10:25:02+00:00",
- "corrected": 5488,
+ "generatedAt": "2027-01-01T12:24:29+00:00",
+ "corrected": 5485,
  "questions": [
   {
    "key": "nicksmith",
@@ -644,7 +644,40 @@
      "url": "https://www.ticketmaster.com/new-york-fashion-week-new-york-new-york-02-11-2027/event/0000659EDFFAB5F5"
     }
    ],
-   "count": 4
+   "count": 13
+  },
+  {
+   "key": "newyorkfashionweek",
+   "name": "New York Fashion Week",
+   "suggested": null,
+   "listedAs": {},
+   "shows": [
+    {
+     "city": "New York City",
+     "venue": "Webster Hall",
+     "title": "NEW YORK FASHION WEEK TITUS RUNWAY FEB 2027 - All Ages (under 16 with adult)",
+     "start": "2027-02-11T16:00:00-05:00",
+     "category": "other",
+     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAkeGb"
+    },
+    {
+     "city": "New York City",
+     "venue": "Webster Hall",
+     "title": "NEW YORK FASHION WEEK TITUS RUNWAY FEB 2027 - All Ages (under 16 with adult)",
+     "start": "2027-02-11T18:00:00-05:00",
+     "category": "other",
+     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAkeGO"
+    },
+    {
+     "city": "New York City",
+     "venue": "Webster Hall",
+     "title": "NEW YORK FASHION WEEK TITUS RUNWAY FEB 2027 - All Ages (under 16 with adult)",
+     "start": "2027-02-11T20:00:00-05:00",
+     "category": "other",
+     "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAkeG-"
+    }
+   ],
+   "count": 3
   },
   {
    "key": "folkallyalldomflemons",
